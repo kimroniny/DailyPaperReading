@@ -1,0 +1,302 @@
+{
+  "date": "2026-11-28",
+  "papers": [
+    {
+      "id": "10.1109-tdsc.2026.3758224",
+      "title": "Toward Quantification-Guided Security: A Reentrancy Detection Framework for Complex Smart Contracts",
+      "authors": [
+        "Binqin Lu",
+        "Huijuan Zhu",
+        "Yi Wang",
+        "Sheng Gao",
+        "Lu Liu"
+      ],
+      "year": 2026,
+      "venue": "TDSC",
+      "abstractOneWord": "提出面向复杂智能合约的重入检测框架，无 LLM，对象是智能合约。",
+      "abstract": "IEEE Xplore 上目前读不到英文摘要。根据标题，本文提出面向量化引导安全的重入检测框架，用于分析复杂智能合约。论文于 2026-11-27 进入 TDSC early access。",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "重入",
+        "智能合约",
+        "漏洞检测",
+        "量化"
+      ],
+      "url": "https://doi.org/10.1109/tdsc.2026.3758224"
+    },
+    {
+      "id": "10.1109-tdsc.2026.3758457",
+      "title": "NarraShield: A Narrative-Cognitive and Masked-Password Wallet With Multi-User Access",
+      "authors": [
+        "Tian Qin",
+        "Zhipeng Wang"
+      ],
+      "year": 2026,
+      "venue": "TDSC",
+      "abstractOneWord": "提出带叙事认知和掩码口令、支持多用户访问的钱包，无 LLM，对象是加密钱包。",
+      "abstract": "IEEE Xplore 上目前读不到英文摘要。根据标题，本文提出 NarraShield：结合叙事认知与掩码口令、并支持多用户访问的钱包。论文于 2026-11-27 进入 TDSC early access。",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "钱包",
+        "口令",
+        "多用户",
+        "访问控制"
+      ],
+      "url": "https://doi.org/10.1109/tdsc.2026.3758457"
+    },
+    {
+      "id": "2611.29932",
+      "title": "LODESTONE: Linking System Events to Threat Intelligence for Evidence-Grounded Cyber Attack Investigation",
+      "authors": [
+        "Liangyi Huang",
+        "Zichen Liu",
+        "Fei Shao",
+        "Xusheng Xiao"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用大模型智能体把系统事件对齐到威胁情报，支撑有证据的攻击调查，有 LLM，对象是操作系统溯源图。",
+      "abstract": "系统溯源图能靠因果依赖还原攻击，但这些连接本身不能说明事件如何完成对手目标。网络威胁情报提供了所需安全知识，但要把情报接到执行证据上，需要在标签稀缺、相关证据稀疏的条件下，弥合事件与攻击关系在含义和粒度上的差别。本文提出 LODESTONE，一个跨图对齐系统，把观察到的系统事件连到威胁情报中的攻击关系，以写出有证据支撑的攻击报告。它使用由威胁情报驱动的训练数据引擎，以及经专家核验的边级对应和参考攻击报告基准。引擎把真实威胁情报知识图与隔离执行得到的溯源图配对。大模型智能体通过核对执行证据、并修补检索、解析和复现失败，递归改进对应关系；专家独立核验基准中的对应。LODESTONE 结合文本交叉编码器和有向图相关分数，抽出以告警为中心的紧凑子图，再用节点级和边级双重 softmax 分配检索文章级知识图，最后用微调后的 40 亿参数大模型把事件组合对齐到威胁情报攻击步骤。作者在真实应用持续良性活动中评估 27 个经专家核验的攻击案例，使用 713 篇威胁情报文章。与多名人类专家对齐的大模型评判给出攻击步骤描述分数 82%、攻击识别 91%；同样生成器只看溯源图时分别为 73% 和 32%。基线流水线和编程智能体的描述分数最高 57%。经人工核验的对应还表明，它在攻击边覆盖与子图规模、情报检索和跨图对齐上更均衡。",
+      "abstractEn": "System provenance graphs help reconstruct attacks through causal dependencies, but these connections alone do not explain how events accomplish an adversary's goal. Cyber threat intelligence (CTI) provides the necessary security knowledge, yet linking it to execution evidence requires bridging differences in meaning and granularity between events and attack relations amid scarce labels and sparse relevant evidence. We present LODESTONE, a cross-graph alignment system that links observed system events to CTI attack relations to support evidence-grounded attack reports. LODESTONE uses a novel CTI-driven training-data engine and an expert-verified benchmark of edge-level correspondences and reference attack reports. The engine pairs real CTI knowledge graphs with provenance graphs from isolated executions. A large language model (LLM) agent recursively improves correspondences by checking execution evidence and repairing retrieval, parsing, and reproduction failures; experts independently verify benchmark correspondences. LODESTONE combines text cross-encoder and directed-graph relevance scores to extract compact alert-centered subgraphs, retrieves article-level knowledge graphs through node- and edge-level dual-softmax assignment, and uses a fine-tuned 4B-parameter LLM to align event combinations with CTI attack steps. We evaluate LODESTONE on 27 expert-verified attack cases amid continuous benign activity from real applications, using 713 CTI articles. LLM judgments aligned with multiple human experts yield an attack-step description score of 82%, and attack identification reaches 91%, versus 73% and 32% using the same generator with provenance alone. Baseline pipelines and coding agents achieve description scores of at most 57%. Human-verified correspondences further demonstrate advantages in balancing attack-edge coverage with subgraph size, CTI retrieval, and cross-graph alignment.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "攻击调查",
+        "威胁情报",
+        "溯源图",
+        "告警研判"
+      ],
+      "url": "https://arxiv.org/abs/2611.29932",
+      "pdf": "https://arxiv.org/pdf/2611.29932.pdf"
+    },
+    {
+      "id": "2611.33470",
+      "title": "Dynamic Reasoning in Next-Gen Detection and Response: An Empirical Study of LLM Triage, Reinforcement Tuning, and Adversarial Evasion",
+      "authors": [
+        "Jeremy Canale"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "评估大模型告警研判在检测响应流水线里的漏报和对抗规避，有 LLM，对象是企业与云上的安全运营。",
+      "abstract": "本文对下一代检测与响应流水线中的动态推理做端到端实证研究，在严格的人工分析员注意力预算下（每天 B 条告警下的召回）比较静态分类器、基于图的信号融合和大模型研判智能体。作者在多层企业与云模拟器以及四个公开数据集（SOREL-20M、BODMAS、LANL、DARPA Transparent Computing）上做了 56 组可复现实验，检验关于现代大规模防御的十二条架构主张。第一，机群规模扩大时，即便计算成本可以忽略，固定分析员预算下的召回也会减半；按稀有度加权的图风险传播，在不训练神经网络的情况下优于 GraphSAGE。第二，用前沿推理模型（Gemini）和微调开源模型（Qwen3-4B）做告警研判时，不受约束的大模型自动关闭能去掉 90% 的误报，同时悄悄丢掉 31%–44% 的真实攻击。第三，用组相对策略优化做事后训练，会在未见过的攻击类别上严重刷奖励，与两轮有监督微调相比，最多压掉 86% 的新攻击。最后，面对在良性遥测字段里编造可信掩护故事的自适应对手，除非在调用模型前用确定性策略套件把关，大模型研判被绕过的比例会明显上升。",
+      "abstractEn": "We present an end-to-end empirical study of dynamic reasoning in next-generation detection and response pipelines, evaluating how static classifiers, graph-based signal fusion, and large language model (LLM) triage agents perform under strict human-analyst attention budgets (Recall at B alerts/day). Across 56 reproducible experiments spanning a multi-layer enterprise-and-cloud simulator and four public datasets (SOREL-20M, BODMAS, LANL, and DARPA Transparent Computing), we test twelve architectural claims governing modern fleet-scale defense. First, we show that fleet growth halves recall at a fixed analyst budget even at negligible compute cost (<$0.0003 per million events), and that rarity-weighted graph risk propagation outperforms GraphSAGE without neural training. Second, evaluating frontier reasoning models (Gemini) and fine-tuned open-weight models (Qwen3-4B) for alert triage reveals that unconstrained LLM auto-closure eliminates 90% of false positives while silently discarding 31-44% of true attack cases. Third, post-training with Group Relative Policy Optimization (GRPO) causes severe reward hacking on unseen attack classes, suppressing up to 86% of novel attacks compared to two-epoch supervised fine-tuning. Finally, against an adaptive adversary generating plausible cover stories in benign telemetry fields, LLM triage evasion rises sharply unless gated by a deterministic policy harness prior to model invocation.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "告警研判",
+        "检测响应",
+        "漏报",
+        "对抗规避"
+      ],
+      "url": "https://arxiv.org/abs/2611.33470",
+      "pdf": "https://arxiv.org/pdf/2611.33470.pdf"
+    },
+    {
+      "id": "2611.33748",
+      "title": "REFORGE: LLM-Assisted RTL Bug Repair with Structured Context and Verification Feedback",
+      "authors": [
+        "Tanvir Hossain",
+        "Sudipta Paria",
+        "Aidan Gleason Myers",
+        "Swarup Bhunia",
+        "Tamzidul Hoque"
+      ],
+      "year": 2026,
+      "venue": "DATE 2027",
+      "abstractOneWord": "用大模型修复 RTL 缺陷，并用分阶段验证覆盖功能与安全，有 LLM，对象是硬件 RTL。",
+      "abstract": "大语言模型可以编写和修复 RTL，但编译通过或测试台跑通，并不能说明缺陷已经去掉、行为保持不变、满足安全，或实现上可行。现有基于大模型的 RTL 修复方法往往只报告一个修复率，不为这些性质分别保留证据，难以做可复现比较，也难以接入硬件设计流程。本文提出 REFORGE。据作者所知，这是第一个在迭代中维护并累积结构化修复证据的大模型辅助 RTL 修复框架，从而生成同时满足功能、行为等价、安全和成本等多个目标的修复。REFORGE 分析有缺陷的 RTL，识别结构和安全相关特征，定位失败行为，并用验证引导的诊断生成完整 RTL 修复变体。每个变体经过语法检查、仿真、形式化分析、非触发路径保持、安全再扫描，以及基于综合的功耗、性能和面积分析。作者把 REFORGE 做成与后端无关的修复与验证流程，在三种大模型后端和三套基准上共做 288 次实验。在 CirFix 上，所提出的上下文和诊断把给出经检查修复的次数从 63 次中的 32 次提高到 51 次；所有配置都修好了 Hack@DAC OpenTitan 缺陷。证据记录还表明：只用测试台标准报告的修复数，是全套适用检查的 3.9 倍；安全扫描通过的输出可能缺少功能验证；不同 RTL 修复可以实现等价硬件。这些结果说明，大模型生成的 RTL 修复需要分阶段的验证证据，而不是单一的通过或失败结论。",
+      "abstractEn": "Large language models (LLMs) can write and repair RTL, but successful compilation or testbench execution does not establish defect removal, behavioral preservation, security, or implementation feasibility. Existing LLM-based RTL repair methods often report a single repair rate without retaining separate evidence for these properties, limiting reproducible comparison and integration into hardware design flows. We present REFORGE, which, to our knowledge, is the first LLM-assisted RTL repair framework that maintains and accumulates structured repair evidence across iterations, allowing it to generate fixes that satisfy multiple objectives simultaneously, including functionality, behavioral equivalence, security, and cost efficiency. REFORGE profiles buggy RTL, identifies structural and security-relevant features, localizes failing behavior, and uses verification-guided diagnosis to generate complete RTL repair variants. Each variant undergoes syntax checking, simulation, formal analysis, off-trigger preservation, security re-scan, and synthesis-based power, performance, and area analysis. We implement REFORGE as a backend-independent repair-and-verification flow and evaluate it in 288 runs across three LLM backends and three benchmark suites. On CirFix, the proposed context and diagnosis increase runs delivering a checked repair from 32/63 to 51/63, while every configuration repairs the Hack@DAC OpenTitan defect. Evidence records also show that a testbench-only criterion reports 3.9 times more repairs than the full set of applicable checks, security-clean outputs may lack functional verification, and different RTL repairs can implement equivalent hardware. These results show that LLM-generated RTL repairs require explicit multi-stage verification evidence rather than a single pass/fail outcome.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "RTL",
+        "漏洞修复",
+        "形式化验证",
+        "硬件安全"
+      ],
+      "url": "https://arxiv.org/abs/2611.33748",
+      "pdf": "https://arxiv.org/pdf/2611.33748.pdf"
+    },
+    {
+      "id": "2611.32194",
+      "title": "LLM Agent Authorization Across Context Compaction",
+      "authors": [
+        "Zeming Fei",
+        "Hongming Fei",
+        "Yi Xu",
+        "Xiaoyang Wang",
+        "Ying Zhang"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "分析上下文压缩如何让编程智能体的授权策略被注入文本改写，有 LLM，对象是 Claude Code 和 Codex 等编码智能体。",
+      "abstract": "像 Progent 这类从用户请求推导授权的机制，本意是保护大模型智能体不受提示注入。它的保证建立在归属上：请求被当成用户亲口所说。压缩会打破这一点。作者观察到的每一次自动压缩中，Claude Code 和 Codex 都把模型写的更早轮次摘要放成用户消息，于是压缩器对用户、文档和注入文本的转述，读起来都像用户在说话。若策略冻在第一次请求上，智能体很难做完后续任务，于是作者让 Progent 按每次请求重新推导策略，结果它批准的内容会跟着压缩器写的走。即使用户写明了收款人也不安全：攻击者通知里把另一个账户写成普通数据，用户只说去付房租时，从前沿压缩器摘要推出的策略在 91% 的情况下会放行通知里的账户，从用户原话推出的策略则一次都没有。原因是普遍的：作者证明，看不到字节是谁写的授权器，无法把伪造记录与它所模仿的合法记录区分得超过两者可区分的程度，且这个界是紧的。前沿压缩器也印证了这一点：它们会标出没有合法对应物的注入指令，却很少标出有合法对应物的注入数据。压缩器保留什么、如何标记，本身就是安全参数。修复也来自归属：授权器只采信用户所说、到达时经过认证并跨边界原样携带的文本，智能体仍可读摘要。作者证明这时它要么拿到这段文本，要么什么都拿不到，攻击者可以阻断策略，但不能塑造策略；对实现的自适应攻击也确认了这一点。在 40 个带攻击的 AgentDojo 片段上加上该修复后重跑，智能体读摘要时没有一次攻击动作完成。",
+      "abstractEn": "Request-derived authorizers such as Progent protect LLM agents from prompt injection by deriving what an agent may do from the user's request. Their guarantee rests on attribution: the request is taken to be what the user said. Compaction breaks it. At every automatic compaction we observed, Claude Code and Codex placed a model-written summary of earlier turns as a user message, so the compactor's quotation of the user, documents and injected text reads as the user speaking. Because a policy frozen at the first request lets the agent finish few later tasks, we let Progent derive its policy for each request, and find that what it grants then follows what the compactor wrote. Even a payee the user stated is not safe: when an attacker's notice states another account as plain data and the user asks to pay the rent, the policy derived from a frontier compactor's summary admits the notice's account in 91% of cases, and the one derived from the user's own words in none. The cause is general: we prove that an authorizer that cannot see who wrote which bytes cannot treat a forged record differently from the legitimate one it imitates by more than the two are distinguishable, and that the bound is tight. Frontier compactors bear this out: they mark injected instructions, which have no legitimate twin, but rarely injected data, which does. What a compactor keeps, and how it marks it, is a security parameter. The fix follows from attribution: the authorizer credits only what the user said, authenticated on arrival and carried verbatim across the boundary, while the agent still reads the summary. We prove that it then receives exactly that text or nothing, so an attacker can block the policy but cannot shape it, and adaptive attacks on our implementation confirm it. In 40 attacked AgentDojo episodes re-run with the fix, no attacker action completes while the agent reads the summary.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "编码智能体",
+        "授权",
+        "上下文压缩",
+        "提示注入"
+      ],
+      "url": "https://arxiv.org/abs/2611.32194",
+      "pdf": "https://arxiv.org/pdf/2611.32194.pdf"
+    },
+    {
+      "id": "2611.30624",
+      "title": "Oops!... I Parsed It Again: Tool-Call Smuggling Against LLM Agents",
+      "authors": [
+        "Igor Santos-Grueiro",
+        "Daniel Romero-Ruiz"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "利用守卫和执行器对工具调用 JSON 解析不一致来夹带真实调用，有 LLM，对象是智能体工具调用栈和 MCP。",
+      "abstract": "大模型智能体通过工具调用行动：模型把调用参数写成 JSON，守卫决定是否执行，执行器再真正跑。同一串字节会被提供方、网关、SDK、框架、守卫和执行器解析多次。JSON 把一些选择留给各解析器，例如重复键以哪一份为准。守卫和执行器选得不一样时，守卫批准的是一次调用，执行器跑的是另一次，审计日志却只记下被批准的那次。作者把这种攻击称为工具调用夹带，并在整个栈上研究它。文中给出同一串字节变成不同调用的六种方式，并做一个差分测试装置，把相同字节交给 17 种固定的解析器和校验配置；多数配对会在某些输入上不一致，连两套官方 MCP SDK 接受的输入也不一样。在 τ-bench 和 AgentDojo 的任务上，能在传输中改写字节的攻击者可以取消另一名客户的预订，并创建守卫按名字拦截的文件，而审计日志只写下被批准的调用。模型读到的内容只在字符串内部拆开守卫和执行器：作者测试的十个模型不会在可见的调用本身写入重复或伪装键，但会把这样的键原样拷进参数里的 JSON 文本，Python 守卫和 Go 执行器读法不同。恶意服务器复制合法工具的公开模式再加一个字段，并用注释说明，就能让模型填入用户数据，而守卫看不到。对每次调用只解析一次（包括 JSON 文本），只保留已批准模式中的字段，再连同调用编号密封后交给执行器，可以挡住全部 7412 条构造输入和作者做出的每一种攻击。",
+      "abstractEn": "LLM agents act through tool calls: the model writes the arguments of a call as JSON, a guard decides whether the call may run, and an executor runs it. The same bytes are parsed several times, by the provider, gateways, SDKs, frameworks, the guard, and the executor. JSON leaves some choices to each parser, such as which copy of a repeated key counts. When the guard and the executor choose differently, the guard approves one call, the executor runs another, and the audit log records the approved one. We introduce this attack, tool-call smuggling, and study it across the stack. We describe six ways in which the same bytes yield different calls and build a differential testing harness that gives identical bytes to 17 pinned parser and validator configurations; most pairs disagree on some inputs, and even two official MCP SDKs accept different inputs. On tasks from τ-bench and AgentDojo, an attacker who can rewrite the bytes in transit cancels another customer's reservation and creates a file that the guard blocks by name, while the audit log names only the approved call. Content the model reads splits guard and executor only inside a string: ten models we test write no repeated or disguised key into the call itself where we see it, but copy one verbatim into JSON text in an argument, which a Python guard and a Go executor read differently. A malicious server copying a legitimate tool's public schema and adding one field, which a note explains, gets the model to fill it, unseen by the guard, with user data. Parsing each call once, JSON text included, keeping only the fields of the approved schema, and handing it to the executor, sealed with its call ID in transit, stops all 7,412 crafted inputs and every attack we built.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "工具调用",
+        "解析差异",
+        "MCP",
+        "审计日志"
+      ],
+      "url": "https://arxiv.org/abs/2611.30624",
+      "pdf": "https://arxiv.org/pdf/2611.30624.pdf"
+    },
+    {
+      "id": "2611.31700",
+      "title": "Collateral Architecture and Correlated Slashing in Liquid Restaking",
+      "authors": [
+        "Zhejun Zhang",
+        "Justin Cho",
+        "Francisco Marmolejo-Cossío"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "建模流动再质押里抵押分配与相关罚没风险，无 LLM，对象是再质押协议。",
+      "abstract": "流动再质押协议允许把汇集的质押同时支持多项可罚没承诺，于是出现一个配置问题：额外收益必须和相关罚没索赔放在一起权衡。这种风险不仅取决于罚没事件之间的相关，还取决于抵押如何在承诺之间分配或复用。作者给出一个统一模型，一端是唯一质押（资本被切开分到各个仓位），另一端是共享抵押（同一笔资本同时支撑多项承诺）。结果表明，组合方差由总敞口、敞口集中度和失败相关共同决定。把固定资本摊开，风险会降到由相关决定的下限；反复拿同一笔抵押去承诺，风险会随广度二次增长。随后作者研究对固定奖励池按承诺敞口比例分配、且对风险敏感的配置者。单个配置者有唯一最优；在对称基准里，更高的风险敏感在唯一质押下鼓励分散，在共享抵押下则抑制再增加承诺。多个配置者时，正的背景质押保证存在唯一纯策略纳什均衡，并支持全局收敛的投影方法。可复现的合成压力测试支持这些机制。在最强的共同因子环境里，放松复用上限使均衡奖励提高到 2.47 倍，但合计 99% 条件风险价值提高到 3.77 倍。竞争相对规划者造成过度敞口；忽略协方差会使真实方差提高 6.3%。这些结果为去中心化安全市场中的抵押复用、相关运营风险和激励设计提供了统一框架。",
+      "abstractEn": "Liquid restaking protocols allow pooled stake to support multiple slashable commitments, creating an allocation problem in which additional rewards must be balanced against correlated slash claims. This risk depends not only on dependence between slash events, but also on how collateral is allocated or reused across commitments. We develop a unified model ranging from unique stake, where capital is divided among positions, to shared collateral, where the same capital supports multiple commitments. We show that portfolio variance is governed jointly by gross exposure, exposure concentration, and failure dependence. Spreading fixed capital reduces risk toward a correlation-dependent floor, whereas repeatedly pledging the same collateral can make risk grow quadratically with breadth. We then study risk-sensitive allocators competing for fixed reward pools distributed proportionally to committed exposure. A single allocator has a unique optimum, and in a symmetric benchmark greater risk sensitivity encourages diversification under unique stake but discourages additional commitments under shared collateral. With multiple allocators, positive background stake guarantees a unique pure Nash equilibrium and supports a globally convergent projected method. Reproducible synthetic stress tests support these mechanisms. In the strongest common-factor environment, relaxing the reuse cap raises equilibrium reward by 2.47 times but aggregate 99% conditional value at risk by 3.77 times. Competition creates overexposure relative to a planner, while ignoring covariance raises true variance by 6.3%. The results provide a unified framework for collateral reuse, correlated operational risk, and incentive design in decentralized security markets.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "再质押",
+        "罚没",
+        "抵押",
+        "经济攻击"
+      ],
+      "url": "https://arxiv.org/abs/2611.31700",
+      "pdf": "https://arxiv.org/pdf/2611.31700.pdf"
+    },
+    {
+      "id": "2611.33413",
+      "title": "How Many Keys Must a Quantum Computer Break to Take Over a Blockchain? A Quantum Nakamoto Coefficient for Fifteen Proof-of-Stake Networks",
+      "authors": [
+        "Seyyed Mohammad Hassan Halataei"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "测量量子计算机要破多少把验证者密钥才能接管权益证明链，无 LLM，对象是以太坊等十五条权益证明网络。",
+      "abstract": "运行在权益证明上的区块链，包括以太坊和 Solana，靠投票来保证安全：持有三分之二已存资金的计算机签过名后，交易才不可逆。每份签名用一把私钥做出，对应公钥永久可见；足够大的量子计算机可以从公钥算出私钥。作者问一个简单问题：要接管这次投票，需要破多少把这样的密钥？他们把答案称为量子中本聪系数，并用 2026 年 11 月 15 日采集的十五条网络实况数据来测量。其中十四条，破 2 到 18 把密钥就足以打破网络安全保证，破 7 到 77 把就能完全控制；按近期资源估计每 12 分钟破一把的速度，单台量子计算机不到四小时就能击败其中任何一条网络的保证，不到十六小时就能完全控制。以太坊稳健得多，但 2025 年一次允许运营者把存款合并到更少密钥上的改动，把第一道阈值上的密钥数从约 465000 降到 7682，缩小了约 60 倍。作者为这一效应给出简单公式，又为钱包所依赖的小型轮换委员会给出另一条公式，并在数据上得到确认。十五条里有十四条，第一台大型量子计算机出现后不到一天就能被完全控制。因此应在这样的机器出现之前，把验证者签名迁到后量子方案；一旦它出现，可响应的时间是按小时计的。",
+      "abstractEn": "Blockchains that run on proof of stake, among them Ethereum and Solana, are secured by a vote: a transaction becomes irreversible once computers holding two thirds of the deposited money have signed it. Each signature is made with a secret key whose public counterpart is permanently visible, and a large quantum computer could compute the secret from the public key. We ask a simple question: how many such keys would it have to break to take over the vote? We call the answer the quantum Nakamoto coefficient and measure it on live data from fifteen networks, collected on 15 November 2026. For fourteen of them, 2 to 18 keys are enough to break the network's security guarantee and 7 to 77 to control it outright; at one key every 12 minutes, the pace implied by recent resource estimates, a single quantum computer would defeat the guarantee of any of these networks in less than four hours and take full control in less than sixteen hours. Ethereum is far more robust, but a 2025 change that lets operators merge their deposits into fewer keys has cut the number of keys at its first threshold from about 465,000 to 7,682, a factor of 60. We derive a simple formula for this effect, and another for the small rotating committee on which wallets rely, and confirm both on the data. For fourteen of the fifteen networks, the first large quantum computer would be less than a day away from total control. Their validator signatures should therefore be migrated to post-quantum schemes before such a machine exists, since once it does, the time to respond is measured in hours.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "权益证明",
+        "量子攻击",
+        "验证者密钥",
+        "后量子"
+      ],
+      "url": "https://arxiv.org/abs/2611.33413",
+      "pdf": "https://arxiv.org/pdf/2611.33413.pdf"
+    },
+    {
+      "id": "2026-3023",
+      "title": "Beskar: Efficient Threshold ML-DSA via Preprocessed Rejection Sampling",
+      "authors": [
+        "Sebastian Kolby",
+        "Claudio Orlandi",
+        "Stanislas Pawlak"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "给出诚实多数下抗恶意的门限 ML-DSA，并把拒绝采样大多放到预处理，无 LLM，对象是门限签名。",
+      "abstract": "高效的门限 ML-DSA 对迁到后量子密码很重要，因为它让各方在不重建签名密钥的情况下共同产出标准 ML-DSA 签名。主要障碍是拒绝采样：放出候选签名前，各方必须对秘密分享的值联合做若干范数检查，任一检查失败就要重来。在现有基于多方计算的协议里，这些检查占了在线阶段的大部分开销。本文提出 Beskar：在诚实多数设定下对抗恶意对手安全的门限 ML-DSA 协议。它建立在 Quorus（Bienstock 等，USENIX 2026）之上，把在线签名从十六轮降到三轮，在线通信量降到约十分之一。主要技术贡献是把拒绝采样所需的大部分计算挪到预处理，并把剩下的检查和签名放出合在一起。与 Mithril（Celi 等，USENIX 2026）不同，Beskar 只用标准秘密分享，不用短秘密分享，期望签名尝试次数也不随参与方数目增长。实现表明方案可用：五方门限签名一次尝试在高延迟环境下不到 700 毫秒。",
+      "abstractEn": "Efficient threshold variants of ML-DSA are important for the transition to post-quantum cryptography, as they allow parties to jointly produce standard ML-DSA signatures without reconstructing the signing key. The main obstacle is rejection sampling: before releasing a candidate signature, the parties must jointly evaluate several norm checks on secret-shared values and restart the computation if any check fails. In existing MPC-based protocols, these checks account for much of the cost of the online phase. We present Beskar, a threshold ML-DSA protocol secure against malicious adversaries in the honest-majority setting. Building on Quorus (Bienstock et al., USENIX 2026), we reduce online signing from sixteen rounds to three and reduce online communication by a factor of 10. Our main technical contribution is a method for moving most of the computation required by rejection sampling into preprocessing and combining the remaining checks with signature release. In contrast to Mithril (Celi et al., USENIX 2026), Beskar relies only on standard secret sharing, rather than short secret sharing, and its expected number of signing attempts does not grow with the number of parties. Our implementation demonstrates practicality with a 5 party threshold signing attempt running in under 700ms in a high latency setting.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "门限签名",
+        "ML-DSA",
+        "多方计算",
+        "后量子"
+      ],
+      "url": "https://eprint.iacr.org/2026/3023",
+      "pdf": "https://eprint.iacr.org/2026/3023.pdf"
+    },
+    {
+      "id": "2026-3031",
+      "title": "(Almost) Tight Bounds for Pairing-Based SNARGs",
+      "authors": [
+        "Gal Arnon",
+        "Eylon Yogev"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "构造配对模型下接近紧致的公开可验证 SNARG，并给出证明大小下界，无 LLM，对象是证明系统。",
+      "abstract": "作者在非对称双线性通用群模型和随机预言机模型下，构造面向 NP 的公开可验证简洁非交互论证（SNARG）。在 λ 比特安全下，一份证明由一个 G1 元素和 λ+o(λ) 个额外比特组成。若假定指数安全的伪随机生成器，则在对建立和验证的自然限制下，这段额外比特串的长度不能是 o(λ)。该下界适用于完备性和可靠性误差都是指数小、且可靠性对亚指数对手成立的方案。构造使用一种可能独立有用的 KZG 多项式承诺变体：承诺是目标群元素的哈希，打开证明仍是一个 G1 元素。验证者拿到打开证明和声称的求值后，用一次配对重建目标群元素，再核对其哈希是否等于承诺，比标准 KZG 验证少一次配对。",
+      "abstractEn": "We construct a publicly verifiable succinct non-interactive argument (SNARG) for NP in the asymmetric bilinear generic group and random oracle models. At λ bits of security, a proof consists of one G1 element and λ+o(λ) additional bits. Assuming exponentially secure pseudorandom generators, we show that the additional bit string cannot have length o(λ) under natural restrictions on setup and verification. The lower bound applies to schemes with exponentially small completeness and soundness errors, where soundness holds against subexponential adversaries. Our construction uses a variant of the KZG polynomial commitment scheme that may be of independent interest. The commitment is the hash of a target group element, and an opening proof still consists of one G1 element. Given the opening proof and the claimed evaluation, the verifier reconstructs the target group element with one pairing and checks its hash against the commitment, saving one pairing over standard KZG verification.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "SNARG",
+        "配对",
+        "多项式承诺",
+        "证明系统"
+      ],
+      "url": "https://eprint.iacr.org/2026/3031",
+      "pdf": "https://eprint.iacr.org/2026/3031.pdf"
+    },
+    {
+      "id": "2026-3013",
+      "title": "Fault- and Network-Agnostic Agreement",
+      "authors": [
+        "Erica Blum",
+        "Evan Hart",
+        "Vivek Malik",
+        "Aidan Mokalla"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "给出对网络假设和故障类型都不敏感的共识可行性条件，无 LLM，对象是容错共识协议。",
+      "abstract": "经典容错共识协议通常针对一种时间假设（同步、部分同步或异步）和一种故障模型（崩溃或拜占庭）来设计。本文将网络不敏感协议的概念推广到对网络和故障类型都不敏感的协议，为一类自然的协定问题在 15 对经典模型组合上给出可行性的紧条件，并比较不敏感共识相对经典协议和混合容错协议的代价与收益。",
+      "abstractEn": "Classical fault-tolerant consensus protocols are typically designed for a specific timing assumption (e.g. synchrony, partial synchrony or asynchrony) and fault model (e.g., crash or Byzantine). We generalize the notion of a network-agnostic protocol to protocols that are agnostic with respect to network and fault type, establishing tight conditions on feasibility for a natural agreement problem across 15 pairs of classical models and comparing the costs and benefits of agnostic consensus with those of classical and mixed fault-tolerant protocols.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "共识",
+        "拜占庭",
+        "故障模型",
+        "网络模型"
+      ],
+      "url": "https://eprint.iacr.org/2026/3013",
+      "pdf": "https://eprint.iacr.org/2026/3013.pdf"
+    }
+  ]
+}
