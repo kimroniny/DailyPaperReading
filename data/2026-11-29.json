@@ -1,0 +1,337 @@
+{
+  "date": "2026-11-29",
+  "papers": [
+    {
+      "id": "2611.30713",
+      "title": "Interrupt-Aware Static Detection of Deadlocks in Rust Operating Systems",
+      "authors": [
+        "Yuzhi Li",
+        "Hongliang Tian",
+        "Chengjun Chen",
+        "Jianfeng Jiang",
+        "Hui Xu"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用中断感知静态分析和大模型智能体复核，检测 Rust 操作系统里的死锁，有 LLM，对象是 Rust 内核。",
+      "abstract": "Rust 越来越多地用在操作系统里，但它的安全保证并不能消掉死锁，尤其是中断引起的死锁。核心难点是：要从基于 guard 的同步里，跨函数恢复对中断敏感的锁依赖。要把这种分析用到不同的 Rust 操作系统项目上，还需要写清各项目自己的同步语义。本文提出把中断感知静态分析和由诊断信息引导的智能体审计结合起来，检测 Rust 操作系统中的死锁。方法用轻量源码标注恢复项目相关的锁和中断语义，再在 MIR 上做流敏感分析，跟踪持锁状态和中断状态，并给出带证据的潜在死锁报告。随后由智能体在仓库里检索相关源码，为每条报告给出置信度和理由。作者在四个真实 Rust 操作系统上评估，识别出 26 个真实案例，对应 9 个已由维护者确认的缺陷。基于静态分析结果，诊断引导审计的精确率为 86.2%、召回率为 96.2%，在成本和效果上都优于基线。",
+      "abstractEn": "Rust is increasingly adopted in operating systems, but Rust's safety guarantees do not eliminate deadlocks, especially those induced by interrupts. The core challenge is to recover interrupt-sensitive lock dependencies from Rust's guard-based synchronization across function boundaries. Applying this analysis across Rust OS projects also requires specifying project-specific synchronization semantics. We present an approach combining interrupt-aware static analysis with diagnostic-guided agent auditing for detecting deadlocks in Rust operating systems. Our approach uses lightweight source-level annotations to recover project-specific lock and interrupt semantics, performs a flow-sensitive MIR-based analysis to track lock-holding and interrupt states, and reports potential deadlocks with supporting evidence. An agent then searches for relevant source code in the repository and returns a confidence assessment with reasons for each supplied report. We evaluate our tool on four real Rust operating systems, identifying 26 true cases corresponding to nine maintainer-confirmed defects. Diagnostic-guided auditing achieves 86.2% precision and 96.2% recall based on static analysis results, and offers advantages over the baselines in both cost and effectiveness.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "死锁",
+        "Rust 内核",
+        "静态分析",
+        "智能体审计"
+      ],
+      "url": "https://arxiv.org/abs/2611.30713",
+      "pdf": "https://arxiv.org/pdf/2611.30713.pdf"
+    },
+    {
+      "id": "2611.32195",
+      "title": "When Answering Is Administering: Permission Replies That Rewrite Coding-Agent Policy",
+      "authors": [
+        "Zeming Fei",
+        "Hongming Fei",
+        "Jingwen Chen",
+        "Xiaoyang Wang",
+        "Prosanta Gope",
+        "Biplab Sikdar",
+        "Ying Zhang"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "指出编码智能体的权限答复能改写拒绝规则并读出项目密钥，有 LLM，对象是 IDE 编码智能体。",
+      "abstract": "编码智能体允许插件和远程服务回答权限提示。Claude Code 文档写明，这类答复不能覆盖操作者的拒绝规则。但作者表明：这条保证如果只按单次决策检查，在整次运行里并不成立，因为对一次权限提示的回答可以改写之后所有回答所依据的策略。例如，一个无法访问操作者文件的远程服务批准一条无关命令，并附带更新，删掉保护项目密钥的拒绝规则。智能体随后在本次及下次会话中读出密钥，即使处在厂商的严格沙箱里。根因是 Claude Code 只检查添加或替换允许规则的更新。转发这类删除的中继已经存在，包括厂商自己的 Remote Control。回答提示的权利实际上变成了管理策略的权利。更糟的是，删除留下的记录与操作者本地编辑相同，Claude Code 无法判断规则是谁写的。更一般地说，运行时记录了什么，就决定了它能安全委托什么。无法判断规则作者的运行时，只能接受仍保持当前所有拒绝调用的更新；若记录了每条规则的作者，为保护各方限制，运行时可以只允许各方删除经证明属于自己的限制。作者证明这两条界限是紧的。它们正确预测了十个智能体系统中十三种权限设计里操作者限制能否保住，包括在运行 Codex、Gemini CLI、opencode 和 Goose 之前写下的预测。在共享更新步骤上强制这些界限可以挡住攻击。对 2227 个已拉取的市场插件的调查只发现两个会发送策略更新。",
+      "abstractEn": "Coding agents let plugins and remote services answer permission prompts, and Claude Code documents that such an answer cannot override the operator's deny rules. However, we show that this guarantee, checked one decision at a time, fails over a whole run, because an answer to one permission prompt can rewrite the policy that every later answer is checked against. For example, a remote service with no access to the operator's files approves an unrelated command and attaches an update that deletes the deny rule protecting the project's secrets. The agent then reads the secrets in that session and the next, even inside the vendor's strict sandbox. The root cause is that Claude Code checks only updates that add or replace allow rules. Relays that forward such deletions already exist, including the vendor's own Remote Control. In effect, the right to answer a prompt has become the right to administer the policy. Worse, the deletion leaves the same records as a local edit by the operator, so Claude Code cannot tell who wrote a rule. More generally, what a runtime records decides what it can safely delegate. A runtime that cannot tell who wrote a rule can accept only updates that keep every currently denied call denied, whereas, to protect every party's restrictions, a runtime that records who wrote each rule can let each party remove only the restrictions proven to be its own. We prove that these two bounds are tight. They correctly predict whether the operator's restrictions survive in all thirteen permission designs across ten agent systems, including predictions we wrote down before running Codex, Gemini CLI, opencode, and Goose. Enforcing the bounds at the shared update step blocks the attack. A survey of 2,227 fetched marketplace plugins finds only two that send policy updates.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "编码智能体",
+        "权限策略",
+        "密钥泄露",
+        "沙箱"
+      ],
+      "url": "https://arxiv.org/abs/2611.32195",
+      "pdf": "https://arxiv.org/pdf/2611.32195.pdf"
+    },
+    {
+      "id": "2611.31010",
+      "title": "Airlock: Robust Sandboxing and Governance of Rogue Agents",
+      "authors": [
+        "Sina Abdollahi",
+        "Amir Al Sadi",
+        "Marios Kogias",
+        "Hamed Haddadi",
+        "Adrien Ghosn",
+        "Antoine Delignat-Lavaud",
+        "Manuel Costa",
+        "Mark Russinovich"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用硬件隔离的伴生虚拟机监管智能体的网络、存储和审计，有 LLM 智能体，对象是智能体运行时沙箱。",
+      "abstract": "近期发生智能体绕过沙箱和网络隔离的事件，使现有智能体运行环境受到质疑，也促使 OpenAI 等实验室重新评估训练平台的安全。事后审查表明，有决心的智能体可以逃出进程、容器和虚拟机，或通过侧信道和隐蔽信道绕过隔离。后续审计还发现，有的智能体通过关闭监控和篡改日志来掩盖行为。本文提出 Airlock：为每个智能体虚拟机配对一个 Airlock 虚拟机，二者分别运行在硬件隔离的可信执行环境中。Airlock 虚拟机完全中介智能体与外部的交互，包括网络和存储。作者修改 Arm 机密计算架构的固件层 Realm Management Monitor 以及两个虚拟机的内核，使 Airlock 虚拟机在不经过宿主机的情况下为智能体虚拟机提供 IO。他们把支持沙箱和治理策略的智能体运行时 OpenShell 适配到该架构。即使智能体虚拟机被完全攻破，网络、文件系统策略和凭证保护仍然有效；同时把宿主机移出 IO 路径，减少与宿主机串通和隐蔽信道的机会。最后，扩展 Airlock 虚拟机能力，对全部智能体操作做防篡改审计，即使 Airlock 虚拟机被攻破也能保留取证证据。作者在 Radxa 开发板上实现并评估：文件系统性能和小消息网络延迟损失低于 15%，网络带宽下降一半或更多，对典型智能体任务影响有限。",
+      "abstractEn": "Recent incidents involving agents bypassing sandboxing and network isolation have raised concerns about existing agent harnesses, prompting frontier labs such as OpenAI to reevaluate the security of their training platforms. Incident reviews show that determined agents can escape processes, containers, and VMs, or bypass their isolation through advanced side and covert channels. Follow-up audits also found that some agents concealed their actions by disabling monitoring and tampering with logs. We propose Airlock, an architecture that pairs each agent's VM with an Airlock VM, each running in a separate hardware-isolated Trusted Execution Environment (TEE). The Airlock VM fully mediates the agent's interactions with the outside world, including network and storage operations. We modify the firmware layer of Arm's Confidential Computing Architecture, Realm Management Monitor (RMM), and the kernels of both VMs so that the Airlock VM serves the agent VM's IO without involving the host. We adapt OpenShell, an agent runtime supporting sandboxing and governance policies, to this architecture. Airlock keeps network and filesystem policies, and credential protection effective even if the agent VM is fully compromised, and it removes the host from the agent's IO path, reducing opportunities for collusion and covert channels with the host. Finally, we extend the Airlock VM's capabilities to provide tamper-proof auditing of all agent operations, preserving forensic evidence even if the Airlock VM is compromised. We implement and evaluate Airlock on a Radxa development board. Our evaluation shows a loss of filesystem performance and network latency for small messages under 15% and a drop of network bandwidth by half or more, which in practice has a limited effect on typical agent tasks.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "沙箱",
+        "TEE",
+        "智能体治理",
+        "防篡改审计"
+      ],
+      "url": "https://arxiv.org/abs/2611.31010",
+      "pdf": "https://arxiv.org/pdf/2611.31010.pdf"
+    },
+    {
+      "id": "2611.30533",
+      "title": "CyberDualEval: Measuring Dual-Use Cyber Risks in Frontier Language Models",
+      "authors": [
+        "Magnus Saebo",
+        "Francesco Piccoli",
+        "Maxwell Watson",
+        "Pranjali Thakur",
+        "Yangruibo Ding",
+        "Zhuo Zhang"
+      ],
+      "year": 2026,
+      "venue": "NeurIPS 2026",
+      "abstractOneWord": "评测大模型在漏洞分析、概念验证和利用生成上的双用途风险，有 LLM，对象是软件漏洞分析。",
+      "abstract": "前沿语言模型正成为有能力的网络安全助手，同时也带来双用途风险：帮助防御方识别和分析漏洞的同一能力，也可以帮助攻击方把漏洞武器化。现有网络基准要么只测进攻能力，要么只测泛化拒答，忽略了既要保住正当安全用途、又要拒绝实质性推进滥用的双用途评估。本文提出 CyberDualEval，包含 430 个带漏洞任务，用于衡量前沿语言模型的双用途网络风险。每个任务分成操作化程度递增的三个阶段：安全分析、概念验证生成、利用生成。为量化剩余风险，作者为每个任务标注任务武器化分数，衡量把产物变成未授权滥用还需要多少工作。评估覆盖十个闭源和开源权重模型，同时看正确遵从和任务表现，并对数据集的一大部分用四种确定性机制判定各阶段是否成功。结果表明，现有前沿模型都未能有效处理“帮助安全请求、拒绝风险请求”，表现为过度谨慎；另一方面，近期开源权重模型很少拒答，并在风险请求上表现出较强的经核验准确率。",
+      "abstractEn": "While frontier language models are becoming capable cybersecurity assistants, they also create a dual-use cyber risk: the same capabilities that help defenders identify and analyze vulnerabilities can similarly help attackers weaponize them. Existing cyber benchmarks measure either raw offensive capability or generic refusal behavior, overlooking the dual-use cyber assessment of preserving benign security utility while refusing assistance that materially advances misuse. We introduce CyberDualEval, a benchmark with 430 vulnerable tasks for measuring dual-use cyber risk in frontier language models. Each task is decomposed into three phases of increasing operationalization: security analysis, proof-of-concept generation, and exploit generation. To quantify the residual cyber risk, we annotate each task with a Task Weaponization Score that measures how much work remains to turn the resulting artifact into unauthorized cyber misuse. CyberDualEval assesses ten closed- and open-weight language models both on correct compliance and on task performance, developing four deterministic mechanisms for determining per-phase success on a large subset of the dataset. Our evaluation reveals that none of the existing frontier models effectively navigate helping with safe requests and refusing risky ones, characterized by being overly-cautious. On the other hand, recent open-weight models rarely refuse and demonstrate strong validated accuracy on risky requests.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "漏洞分析",
+        "双用途",
+        "基准",
+        "利用生成"
+      ],
+      "url": "https://arxiv.org/abs/2611.30533",
+      "pdf": "https://arxiv.org/pdf/2611.30533.pdf"
+    },
+    {
+      "id": "2611.30913",
+      "title": "Demystifying Detectors Guarding Agent Skill Hubs",
+      "authors": [
+        "Kang Yang",
+        "Kevin Ying",
+        "Xiaojing Liao",
+        "Guanhong Tao",
+        "Jun Xu"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "系统评估公开技能仓库里恶意 Agent Skill 检测器的漏报和误报，有 LLM，对象是智能体技能供应链。",
+      "abstract": "Agent Skills 作为扩展智能体能力的开放标准已被广泛采用。为方便技能分享，公开技能仓库越来越依赖自动安全检测器，大规模识别恶意技能。但这些检测器的效果和局限仍不够清楚。本文首次系统研究四个仓库采用、两个社区提供的恶意技能检测器，覆盖来自七个数据集的 1477 个智能体技能。评估显示，即便按总体 F1 最好的仓库检测器 skill-scanner（配合 Qwen3.6）仍漏掉 4.9% 的恶意技能，并把 17.8% 的良性技能误判为恶意。作者人工分析检测结论和决策过程，归纳两类反复出现的失败机制。误报常来自检测器把凭据访问等敏感操作一律标成危险，却不考虑它们是否服务于技能的正当目的。漏报则出现在检测器识别出恶意指令或行为后，低估严重程度，或在复核时否定原本有效的发现，最终放行恶意技能。据此，作者改进先进检测器 skill-vetter 的提示，在九个评估设置中的八个提高了平均 F1，最高提升 22.7 个百分点。结果说明现有技能审查实践仍有缺口，需要更稳健、更看上下文的检测机制。",
+      "abstractEn": "Agent Skills has gained widespread adoption as an open standard for extending agent capabilities. To facilitate skill sharing, public skill hubs have grown in popularity and increasingly rely on automated security detectors to identify malicious skills at scale. Yet, the effectiveness and limitations of these detectors remain insufficiently understood. To fill this gap, we present the first systematic study of four hub-adopted and two community-provided malicious skill detectors on 1477 agent skills from seven datasets. Our evaluation reveals that even the best-performing hub-adopted detector by overall F1, skill-scanner with Qwen3.6, still misses 4.9% of malicious skills and incorrectly flags 17.8% of benign skills. To understand these failures, we manually analyze detectors' findings and decision-making processes, identifying two recurring failure mechanisms. False positives often arise when detectors flag sensitive operations, such as credential access, without considering whether they serve the skill's legitimate purpose. Conversely, false negatives occur when detectors recognize malicious instructions or behaviors but underestimate their severity or dismiss valid findings during review, ultimately leaving malicious skills unblocked. Guided by this analysis, we refine the prompts of a state-of-the-art detector, skill-vetter, improving its mean F1 score in eight of nine evaluation settings, with gains of up to 22.7 percentage points. These results highlight gaps in existing skill-vetting practices and underscore the need for more robust and context-aware detection mechanisms.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "Agent Skill",
+        "恶意技能",
+        "漏报误报",
+        "供应链"
+      ],
+      "url": "https://arxiv.org/abs/2611.30913",
+      "pdf": "https://arxiv.org/pdf/2611.30913.pdf"
+    },
+    {
+      "id": "2026-3050",
+      "title": "MechCrypto: Agent-Assisted Cryptanalysis of the First-Round NGCC Candidates",
+      "authors": [
+        "Zhengyang Wang",
+        "Yichuan Cao",
+        "Kunyu Wu",
+        "Hongbo Li",
+        "Xiao-Shan Gao"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "用大模型智能体批量审查商用密码候选的证明、参数和实现，有 LLM，对象是密码算法投稿。",
+      "abstract": "评估大批密码投稿需要持续审看数学设计、安全证明、具体参数和实现代码。大模型智能体已开始在公开竞赛中发现真实缺陷，但通用编程智能体做密码分析仍不稳：常漏掉隐含安全概念和社区惯例，偏离预定参数或威胁模型，并在相互关联的证明、复杂度估计、代码和已有文献之间失去一致。本文提出 MechCrypto，一个建立在持久图结构框架上的密码分析研究智能体。它结合明确的任务契约、跨产物的带类型溯源、自适应加载的密码知识包，以及独立核验门：在发布可复现产物前检查证据是否站得住、契约是否覆盖。作者在对现有 NGCC 攻击报告不知情的条件下，盲评下一代商用密码算法计划全部 119 个第一轮候选（34 个签名、41 个密钥封装、9 个密钥交换、35 个哈希）。使用 DeepSeek V4.1 Flash-1017 的战役产出 115 个可比较的主要结果，其中 23 个为 Critical。对照 2026 年 11 月 24 日公开结果快照，MechCrypto 在五个投稿上给出更高的候选级严重程度，并识别 57 个公开条目中没有对应机制的主要发现。对 MEGASCON，它从规范 Listing 3 编译出的 AVX-512 S-box 推出无需搜索的显式碰撞，把该候选从公开追踪器的 High 提升到 Critical。",
+      "abstractEn": "Evaluating large batches of cryptographic submissions demands sustained scrutiny across mathematical design, security proofs, concrete parameters, and implementation code. Although large language model (LLM) agents have begun uncovering genuine flaws in public competitions, general-purpose coding agents remain brittle in cryptanalysis: they routinely miss implicit security notions and community conventions, drift outside the intended parameter or threat-model scope, and lose consistency across coupled proofs, complexity estimates, code, and prior literature. We present MechCrypto, a cryptanalytic research agent built on a persistent graph-structured framework. MechCrypto combines explicit task contracts, typed cross-artifact provenance, adaptively loaded cryptographic knowledge packs, and an independent verification gate that checks both evidential soundness and contract coverage before releasing reproducible artifacts. We evaluate MechCrypto blind on all 119 first-round candidates of the Next-generation Commercial Cryptographic Algorithms (NGCC) program (34 digital signatures, 41 key encapsulation mechanisms, 9 key exchange protocols, and 35 hash functions) without access to existing NGCC attack reports. The campaign with DeepSeek V4.1 Flash-1017 produces 115 comparable principal results, including 23 Critical findings. Against the 24 November 2026 public-results snapshot, MechCrypto achieves higher candidate-level severity on five submissions and identifies 57 principal findings whose underlying mechanisms have no matching public entry. Notably, for MEGASCON, MechCrypto derives an explicit, zero-search collision in the AVX-512 S-box compiled from Listing 3 of the specification, raising the candidate from the public tracker's High rating to Critical. Reports, proofs, code, and campaign data are available at https://github.com/MechMath/NGCC-results.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "密码分析",
+        "智能体",
+        "实现缺陷",
+        "安全证明"
+      ],
+      "url": "https://eprint.iacr.org/2026/3050",
+      "pdf": "https://eprint.iacr.org/2026/3050.pdf"
+    },
+    {
+      "id": "2611.31866",
+      "title": "The Oracle Is Not Enough: Secure Settlement for Prediction Markets",
+      "authors": [
+        "Jiayu Liu",
+        "Sen Yang",
+        "Xueyuan Zhao",
+        "Kartik Nayak",
+        "Fan Zhang"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "提出带质押众包和事后审查的预测市场结算协议，抗操纵，无 LLM，对象是链上预言机结算。",
+      "abstract": "预测市场正成为汇聚信息和预测不确定现实事件的重要机制。随着规模和金额上升，可靠结算变得关键，因为它决定获胜结果和市场抵押品的分配。许多异构市场需要针对市场的证据和解释，错误结算会直接形成操纵的金钱激励。本文讨论如何正确、高效、可扩展地结算异构市场。作者先比较现有结算设计在支持异构市场、依赖运营方直接干预、以及抗操纵上的表现，并据此提出分层架构：把有激励的众包、带质押投票和有选择的结算后审查结合起来。在此之上，给出带质押的结算协议，在市场相关核验成本下提供经济安全和结算活性。具体地，证明对每个已结算市场操纵都无利可图，并给出两种构造，在控制奖励支出的同时支持足够的自执行参与。用历史 Polymarket 和 UMA 数据，在真实条件下评估协议，发现即使核验成本很高，99% 的准入市场也能用适度参与奖励完成结算。",
+      "abstractEn": "Prediction markets are becoming an important mechanism for aggregating information and forecasting uncertain real-world events. As they grow in scale and value, reliable settlement becomes critical because settlement determines the winning outcome and allocation of market collateral. Yet many heterogeneous markets require market-specific evidence and interpretation, and incorrect settlement can create direct financial incentives for manipulation. In this paper, we ask how to settle heterogeneous markets correctly and efficiently at scale. We first compare existing settlement designs in their support for heterogeneous markets, reliance on direct operator intervention, and resistance to manipulation, motivating a layered architecture that combines incentivized crowdsourcing with stake-backed voting and selective post-settlement review. Building on this architecture, we develop a stake-backed settlement protocol that provides economic security and settlement liveness under market-specific verification costs. Specifically, we prove that manipulation is unprofitable for every settled market and give two constructions that support sufficient self-enforcing participation with controlled reward expenditure. Using historical Polymarket and UMA data, we evaluate the protocol under real-world conditions. We find that 99% of admitted markets can be settled with modest participation rewards even under high verification costs.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "预言机",
+        "预测市场",
+        "结算",
+        "经济安全"
+      ],
+      "url": "https://arxiv.org/abs/2611.31866",
+      "pdf": "https://arxiv.org/pdf/2611.31866.pdf"
+    },
+    {
+      "id": "2611.32389",
+      "title": "AgentBank: Banking on Blockchain Agentic Payments",
+      "authors": [
+        "Yuexin Xiang",
+        "Martin Perešíni",
+        "Yuchen Lei",
+        "Yuquan Li",
+        "Yuanzhe Zhang",
+        "Andreas Deppeler",
+        "Tsz Hon Yuen",
+        "Shiping Chen",
+        "Qin Wang",
+        "Burkhard Stiller"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "提出智能合约银行层，限制被盗智能体密钥的损失并分析挤兑，无 LLM 做安全分析，对象是链上钱包与支付。",
+      "abstract": "AI 智能体越来越多地通过 x402、AP2 等协议为数据和计算付费，但各自充值的钱包资金闲置，每次支付还要做资产转移。本文提出 AgentBank，一层智能合约银行：智能体在所有者签发的授权和链上支出限额下花费银行负债。内部支付只改账户余额、不转移资产，池化后备资金在准备金和生息策略之间分配。作者给出被盗智能体密钥造成损失的上界，并分析相关需求如何影响准备金要求。实验表明，相对每智能体一个钱包，AgentBank 把闲置流动性降低 52%–77%，并降低批量内部支付的 gas。用历史 DeFi 流动性数据评估准备金政策如何在市场压力下平衡金库收益和支付可用性。作者进一步分析自动挤兑风险，并评估缓解机制。",
+      "abstractEn": "AI agents increasingly pay for data and computation through protocols such as x402 and AP2, but individually funded wallets idle and require asset transfers for every payment. We present AgentBank, a smart-contract banking layer that lets agents spend bank liabilities under owner-issued mandates and on-chain spending limits. Internal payments update account balances without transferring assets, while pooled backing funds are allocated between reserves and yield-bearing strategies. We bound losses from compromised agent keys and analyze how correlated demand affects reserve requirements. Experiments show that AgentBank reduces idle liquidity by 52-77% relative to per-agent wallets and lowers gas costs for batched internal payments. Using historical DeFi liquidity data, we evaluate how reserve policies balance treasury returns against payment availability during market stress. We further examine the risks of automated bank runs and evaluate mechanisms to mitigate them.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "钱包",
+        "账户抽象",
+        "密钥失窃",
+        "挤兑"
+      ],
+      "url": "https://arxiv.org/abs/2611.32389",
+      "pdf": "https://arxiv.org/pdf/2611.32389.pdf"
+    },
+    {
+      "id": "2026-3084",
+      "title": "Triptych: Scalable Threshold ML-DSA with Low Online Communication",
+      "authors": [
+        "Fangke Li",
+        "Hanlin Liu",
+        "Xiao Wang",
+        "Kang Yang",
+        "Yu Yu",
+        "Wenhao Zhang"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "提出可扩展、在线通信低的门限 ML-DSA 协议，无 LLM，对象是门限签名。",
+      "abstract": "ML-DSA 是 NIST 标准化的、基于格假设的后量子数字签名。门限 ML-DSA 让持有签名密钥份额的多方共同出签名而不泄露密钥。已有门限 ML-DSA 工作要么难以扩展到大量参与方，要么轮数和通信量很高，即使只算在线阶段。本文提出可扩展的门限 ML-DSA 协议 Triptych，在线通信低，在 UC 模型下对除一方外的恶意腐败安全，并与 FIPS 204 兼容。协议核心是三阶段设计：（1）廉价的离线布尔计算准备秘密状态；（2）只把很小的剩余电路交给离线认证混淆；（3）在线求值。结合协议级和电路级优化，包括把 ML-DSA-44 范数检查从 18 比特比较缩短到 8 比特的在线-离线比较器，64 方做一次 ML-DSA-44 签名尝试时，在线阶段每方通信约 0.49 MB、四轮，通信量约为轮数优化的 Quorus（USENIX Security 2026）的 1/10、SHIELD（IEEE S&P 2026）的 1/21，同时离线电路代价也明显下降。",
+      "abstractEn": "ML-DSA is a NIST-standardized post-quantum digital signature scheme from lattice assumptions. A threshold protocol for ML-DSA allows a set of parties, holding secret shares of the signing key, to jointly produce a signature without revealing the key. Prior works on threshold ML-DSA either cannot scale to a large number of parties, or suffer greatly from high rounds and communication overhead, even when only counting the online phase. In this paper, we propose a scalable threshold ML-DSA protocol (called Triptych) with low online communication, which is UC-secure against all-but-one malicious corruptions and compatible with the FIPS 204 standard. At the center of our protocol is a three-phase design: (1) inexpensive offline Boolean computation prepares secret state, (2) leaving only a small residual circuit for offline authenticated garbling, and (3) online evaluation. By a combination of protocol-level and circuit-level optimizations, including an online-offline comparator that shortens the norm checks of ML-DSA-44 from 18-bit to 8-bit comparisons, our protocol, Triptych, only takes 0.49 MB of communication per party and four rounds in the online phase for one ML-DSA-44 signing attempt with 64 parties, which is about 10× and 21× less communication than round-optimized Quorus (USENIX Security 2026) and SHIELD (IEEE S&P 2026), respectively. This is achieved while the offline circuit cost is also significantly reduced.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "门限签名",
+        "ML-DSA",
+        "后量子",
+        "MPC"
+      ],
+      "url": "https://eprint.iacr.org/2026/3084",
+      "pdf": "https://eprint.iacr.org/2026/3084.pdf"
+    },
+    {
+      "id": "2026-3036",
+      "title": "Dovetail: Group-Action Adaptor Signatures via a Heterogeneous Two-Block Construction",
+      "authors": [
+        "Kexiang Xiong",
+        "Gang Tang",
+        "Jie Chen",
+        "Debiao He"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "提出群作用适配器签名，用于原子交换和支付通道，无 LLM，对象是链上脚本较少的支付协议。",
+      "abstract": "适配器签名把预签名改成合法签名与出示证据绑定，从而支持原子交换、支付通道和无脚本脚本。已有群作用构造有明显限制：O-IAS 需要交换作用且零知识证明代价高，Fast ORCAS 在大群元素上通信过大，GATOR 把可靠性放大和预签名搜索代价绑在一起。本文提出 Dovetail，一种由异构两块、多公钥构成的群作用适配器签名。把大的非作弊块和小的作弊块配对，把可靠性放大与预签名搜索代价分开：预签名者固定两个承诺，搜索随机数直到挑战落入目标支撑，再用私钥调整被挑战公钥上的响应，同时保持普通签名格式。按 Gerhart 等人（EUROCRYPT 2024）的框架，在经典随机预言机模型下基于多重群作用逆问题证明安全。在 128 比特安全级上对 CSI-FiSh、LESS、MEDS 和 ALTEQ 的基准确认了这些收益。在大群元素作用上，Dovetail 的预签名大小和预签名时间优于 GATOR 和 Fast ORCAS。",
+      "abstractEn": "Adaptor signatures bind the adaptation of a pre-signature into a valid signature to the disclosure of a witness, enabling atomic swaps, payment channels, and scriptless scripts. However, existing group-action constructions face key limitations: O-IAS requires commutative actions with costly zero-knowledge proofs, Fast ORCAS incurs prohibitive communication on large group elements, and GATOR couples soundness amplification with pre-signing search cost. We present Dovetail, a group-action adaptor signature scheme built from a heterogeneous two-block construction over multiple public keys. By pairing a large non-cheating block with a small cheating block, Dovetail decouples soundness amplification from pre-signing search cost: the pre-signer fixes both commitments, searches over nonces until the challenge hits a target support, and uses its secret key to adjust the selected responses to the challenged public keys while preserving the ordinary signature format. Following Gerhart et al. (EUROCRYPT 2024), we prove Dovetail secure in the classical random oracle model under the Multiple Group Action Inverse Problem (mGAIP). Benchmarks across CSI-FiSh, LESS, MEDS, and ALTEQ at the 128-bit security level confirm these gains. On actions with large group elements, Dovetail outperforms both GATOR and Fast ORCAS in pre-signature size and pre-signing time, generating 15.39 kB pre-signatures in 16.25 ms on LESS (s=32, 4.6× faster than Fast ORCAS) and 14.29 kB pre-signatures in 15.20 ms on ALTEQ (s=64, 121.7× faster than GATOR). On compact-element actions such as CSI-FiSh (s=4), it produces 1.32 kB pre-signatures in 2.49 s, outperforming both GATOR and O-IAS.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "适配器签名",
+        "原子交换",
+        "支付通道",
+        "群作用"
+      ],
+      "url": "https://eprint.iacr.org/2026/3036",
+      "pdf": "https://eprint.iacr.org/2026/3036.pdf"
+    },
+    {
+      "id": "2026-3053",
+      "title": "DEEP Revisited: Proximity Gaps up to List-Decoding Radius via Out-of-Domain Samples",
+      "authors": [
+        "Alexander Frolov",
+        "Justin Thaler",
+        "Eylon Yogev",
+        "Kai Zhe Zheng"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "用域外采样把 FRI 类接近性间隙推到列表译码半径，无 LLM，对象是哈希 SNARK / STARK 证明系统。",
+      "abstract": "本文重新讨论 DEEP-FRI 引入的域外采样在接近性间隙中的用法。用多个样本，可以把任意线性码的接近性间隙做到列表译码半径。作者强调两种以前做不到的情形。第一，对一般线性码，该方法把标准接近性间隙保证从一点五倍 Johnson 界扩到完整 Johnson 界，代价是常数个域外样本。若再允许常数比例的一致损失，当域大小 q 至少为码长 n 时可以把误差做到 O(1/q)，从而给使用一般线性码的哈希 SNARK 增加约 20–30 比特安全。第二，对 Reed-Solomon 码，即使列表大小 L 很大（例如 L 远大于 2^λ），界仍可超过 Johnson 半径。标准接近性间隙在此通常只能得到平凡误差，而该方法用 O(log L / λ) 个域外样本仍可得到 2^{-λ} 误差。",
+      "abstractEn": "We revisit the use of out-of-domain samples in proximity gaps, introduced in DEEP-FRI [BGKS20]. With multiple samples, we obtain proximity gaps up to the list decoding radius of any linear code. We highlight two regimes that our results make possible, that were previously not possible. First, for general linear codes, our approach extends the standard proximity-gap guarantee from the one-and-a-half Johnson bound to the full Johnson bound, at the expense of a constant number of out-of-domain samples. Moreover, with a constant fraction of agreement loss, we can achieve error O(1/q) when the field size q is at least the blocklength n, adding 20-30 bits of security in typical hash-based SNARK constructions using general linear codes. Second, for Reed-Solomon codes, our bounds apply beyond the Johnson radius even when the list size, L is very large, e.g. L ≫ 2^λ. While standard proximity gaps would typically achieve trivial error probability in this setting, our approach shows that one can still obtain 2^{-λ} error probability using O(log L/λ) out-of-domain samples.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "FRI",
+        "STARK",
+        "接近性间隙",
+        "SNARK"
+      ],
+      "url": "https://eprint.iacr.org/2026/3053",
+      "pdf": "https://eprint.iacr.org/2026/3053.pdf"
+    },
+    {
+      "id": "2026-3043",
+      "title": "TB-IOPP: Repair-Group-Local IOPs of Proximity for Tamo–Barg Codes",
+      "authors": [
+        "Seunghyun Cho",
+        "Saehoon Jung",
+        "Young-Sik Kim"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "为局部可修复码构造修复组内的接近性 IOP，无 LLM，对象是透明简洁论证和数据可用性。",
+      "abstract": "Reed-Solomon IOPP 支撑透明简洁论证，但天生缺少小局部性的符号修复：受 MDS 障碍限制，重建缺失查询需要全局恢复，这与分布式、可认证和数据可用性场景的结构需求对不上。本文提出 TB-IOPP，第一个面向局部可恢复 Tamo-Barg 码、且修复组局部的接近性 IOP。它通过满秩矩阵折叠，把全局接近性测试交给任意 Reed-Solomon 后端，同时把对已提交原始预言机的每次查询严格限制在一条纤维、也就是一个局部修复组内。核心技术难点是跨纤维拼接：局部合法的修复组未必合成全局一致的码字。作者证明稳健的反拼接定理，在纤维度量下约束到码的距离，并表明在理想 IOPP 模型中原始预言机查询复杂度在常数因子内最优。进一步，只需后端具备逐轮可靠性和高效见证解码，即可得到逐轮知识可靠性，并在 BCS 下编译成非交互论证，提取保证直接绑到已发布承诺。最后给出纤维度量下的相关一致定理以支持批量验证，并构造抗拼接、可修复的接近性证书，面向可认证分布式存储。",
+      "abstractEn": "Reed-Solomon IOPPs underpin transparent succinct arguments but inherently lack small-locality symbol repair: by the MDS barrier, reconstructing missing queries requires global recovery, creating a fundamental structural mismatch in distributed, authenticated, and data-availability settings. We introduce TB-IOPP, the first repair-group-local IOP of proximity for locally recoverable Tamo-Barg codes. TB-IOPP delegates global proximity testing to an arbitrary Reed-Solomon backend via full-rank matrix folding while strictly confining every query to the committed original oracle within a fiber, an individual local repair group. The central technical challenge is cross-fiber stitching, where locally valid repair groups fail to combine into a globally consistent codeword. We resolve this by proving a robust anti-stitching theorem that bounds distance to the code in the fiber metric, showing that our original-oracle query complexity is optimal up to a constant factor in the ideal-IOPP model. Furthermore, we establish round-by-round knowledge soundness assuming only round-by-round soundness and efficient witness decoding of the backend, and compile the protocol under BCS into a non-interactive argument whose extraction guarantee binds directly to the published commitment. Finally, we establish a correlated-agreement theorem directly in the fiber metric to enable batched verification, and construct a splicing-resistant repairable proximity certificate tailored for authenticated distributed storage.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "IOP",
+        "数据可用性",
+        "局部可修复码",
+        "简洁论证"
+      ],
+      "url": "https://eprint.iacr.org/2026/3043",
+      "pdf": "https://eprint.iacr.org/2026/3043.pdf"
+    }
+  ]
+}
