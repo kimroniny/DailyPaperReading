@@ -1,0 +1,334 @@
+{
+  "date": "2026-11-30",
+  "papers": [
+    {
+      "id": "10.1007-s10515-026-00714-w",
+      "title": "An empirical study on fine-grained vulnerability localization via public disclosures and pre-trained LLMs",
+      "authors": [
+        "Yijun Shen",
+        "Hailong Sun",
+        "Xiang Gao"
+      ],
+      "year": 2026,
+      "venue": "Automated Software Engineering",
+      "abstractOneWord": "用公开披露文本和预训练大模型做细粒度漏洞定位，有 LLM，对象是真实软件源码。",
+      "abstract": "公开的漏洞披露往往缺少精确的代码位置，这会妨碍风险评估和修复。大模型已显示出定位漏洞的潜力，但现有研究多停留在文件级或函数级。现有精确定位方法又受制于人造数据集，以及把补丁位置当作真值的评估方式，精度不够。本文考察大模型能否借助公开披露里的语义信息，定位到漏洞代码块。作者手工重分析并发布了一个含 422 个真实漏洞、并标出漏洞代码块的高质量基准。基于该数据集，经验研究回答三点：（1）大模型能否解读文本信息并定位漏洞代码；（2）哪些信息类型对定位最关键，以便指导更完整的漏洞库；（3）跨语言知识迁移能否弥补数据不足、提高定位效果。主要发现包括：超过 18% 的漏洞代码逃出了补丁 diff 分析，现有数据集用于定位任务时效果可能打折；结合句法和语义特征后，大模型的 top-3 准确率超过 65%；受影响组件和根因等结构化细节与定位效果关联最强，值得作为未来漏洞库的优先补充项；加入跨语言漏洞知识可以提升大模型定位。尽管当前漏洞数据仍有局限，大模型可以只凭公开信息、不依赖补丁代码，在给定源文件内定位漏洞代码块。这一结果对漏洞检测和定位有直接参考价值。",
+      "abstractEn": "Public vulnerability disclosures often lack precise code locations, which hinders risk assessment and remediation. Although large language models (LLMs) have shown potential for localizing vulnerabilities, existing studies mostly remain limited to the file or function level. Existing methods for precise localization are constrained by artificial datasets and patch-based evaluation that treats patch locations as ground truth, which results in insufficient accuracy. We investigate whether LLMs can localize vulnerable code blocks by using semantic information from public disclosures. We manually reanalyze and release a high-quality benchmark of 422 real-world vulnerabilities with identified vulnerable code blocks. Using this dataset, we empirically study: (1) whether LLMs can interpret textual information to pinpoint vulnerable code; (2) which information types are crucial for localization, to guide more comprehensive future vulnerability databases; and (3) whether cross-language knowledge transfer can overcome the limitations of insufficient datasets and improve localization performance. Our study yields several main findings: (1) over 18% of vulnerable code escapes patch-diff analysis, which may reduce the effectiveness of existing datasets when used for vulnerability localization tasks; (2) leveraging LLMs with syntactic and semantic features achieves over 65% top-3 accuracy; (3) structured details such as affected components and root causes show the strongest association with localization performance and merit prioritization as high-value enrichment targets in future databases; and (4) augmenting the input with vulnerability knowledge across languages can improve LLM localization. Despite the observed limitations in current vulnerability data, LLMs can effectively localize vulnerable code blocks within a given source file by using public information without relying on patch code. This finding provides actionable guidance for vulnerability detection and localization and supports future research and practice.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "漏洞定位",
+        "公开披露",
+        "预训练大模型",
+        "经验研究"
+      ],
+      "url": "https://doi.org/10.1007/s10515-026-00714-w"
+    },
+    {
+      "id": "10.1007-s10515-026-00712-y",
+      "title": "SCALPEL: cutting to the vulnerable statement in healthcare software via LLM-guided weakly supervised code representation learning",
+      "authors": [
+        "Tianyu Zhang",
+        "Zhuzi Chen",
+        "Yanlong Yang",
+        "Jianhui Lyu"
+      ],
+      "year": 2026,
+      "venue": "Automated Software Engineering",
+      "abstractOneWord": "用大模型引导的弱监督，把医疗软件漏洞定位到语句级，有 LLM，对象是医疗影像与 HL7/FHIR 软件。",
+      "abstract": "医疗软件依赖开源组件来解析 DICOM 影像、路由 HL7 和 FHIR 消息，并存储受保护的健康信息。一条有漏洞的语句就可能暴露患者记录或中断临床流程，监管也要求厂商定位并说明所维护代码中的弱点。现有深度学习检测器通常只判断函数是否有漏洞，语句级检测器又需要医疗软件所缺少的行级标注。本文提出 SCALPEL：只需函数级标签，就能返回排序后的漏洞语句，并给出面向合规的解释。方法在三处接入大模型：用低秩适配的代码大模型做表示骨干，通过语句-token 关联矩阵对 token 状态做双重池化得到语句嵌入；再由检索到的医疗安全知识库上的大模型给出校准先验，与分类器分数按一致性加权融合，驱动多实例学习中的自适应伪标注；第三个大模型把定位到的语句转成解释，并引用 CWE 编号和监管义务。在作者构造的 MedVul 基准（12 个医疗项目中 1458 个有漏洞函数和 21870 个无漏洞函数）上，SCALPEL 的 Acc@1 为 0.347，首次命中平均秩为 4.73，优于基于注意力、有监督和提示的基线；知识先验把伪标注精确率从 0.438 提高到 0.612。",
+      "abstractEn": "Healthcare software relies on open-source components that parse digital imaging and communications in medicine images, route Health Level 7 and Fast Healthcare Interoperability Resources messages, and store protected health information. One vulnerable statement can expose patient records or halt clinical workflows, and regulators expect vendors to locate and justify reported weaknesses in the code they write and maintain. Existing deep learning detectors only report whether a function is vulnerable, while statement-level detectors require line annotations that medical software lacks. We present SCALPEL (Statement-level Clinical-software vulnerAbility Localization via large language model (LLM)-guided PsEudo-Labeling), a weakly supervised framework that requires only function-level labels yet returns ranked vulnerable statements with compliance-oriented explanations. SCALPEL integrates LLMs at three points. A code LLM, adapted with low-rank updates, serves as the representation backbone, with statement embeddings obtained via dual pooling over token states using a statement-token incidence matrix. An LLM grounded in a retrieved medical security knowledge base yields a calibrated prior that is fused with classifier scores via agreement weighting to drive adaptive pseudo-labeling in multiple-instance learning. A third LLM converts localized statements into explanations, citing common weakness enumeration identifiers and regulatory obligations. On MedVul, our benchmark comprising 1,458 vulnerable and 21,870 non-vulnerable functions from twelve healthcare projects, SCALPEL attains an Acc@1 of 0.347 and a mean first rank of 4.73, surpassing attention-based, supervised, and prompting baselines; knowledge-grounded priors raise pseudo-label precision from 0.438 to 0.612, with gains at every teacher sampling budget tested. MedVul, the knowledge base, and the code will be publicly released.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "语句级定位",
+        "医疗软件",
+        "弱监督",
+        "大模型"
+      ],
+      "url": "https://doi.org/10.1007/s10515-026-00712-y"
+    },
+    {
+      "id": "2611.37680",
+      "title": "Human Reviewers' Attitudes Toward LLM-generated Security Patches: A Controlled Experiment",
+      "authors": [
+        "Emanuele Iannone",
+        "Maria Camporese",
+        "Nicolás E. Díaz Ferreyra",
+        "Gábor Antal",
+        "Péter Hegedűs",
+        "Fabio Massacci",
+        "Riccardo Scandariato"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用对照实验看人如何看待大模型生成的安全补丁，有 LLM，对象是真实软件漏洞补丁。",
+      "abstract": "自动漏洞修复（AVR）已有研究主要关注如何生成更有效的补丁。随着生成式 AI 模型驱动 AVR 工具，了解人如何看待 AI 生成的安全补丁、认为它们是否有用和可信，就变得重要。本文报告一项对照实验：来自三所大学的 111 名硕士生，以及三家公司里从事软件开发和网络安全的 14 名专业人员。实验考察影响人接受 AI 生成安全补丁的因素和动机。参与者分析四个真实漏洞，为每个漏洞评估两个看似合理的补丁，选出自己认为最合适的修复，并解释选择。两个补丁分别由 GPT-4o 和 Claude 3.7 Sonnet 生成，但参与者事先不知道有大模型参与。每次选择后，实验人员告诉他们其中一个来自人类，并允许其重新选择并说明理由。结果显示：除正确性外，参与者更倾向能清楚说明如何修复漏洞、保留原有功能、并且看起来容易安装的补丁。还出现了来源偏差：即使全部补丁都来自生成式 AI，参与者也倾向改选被说成是人类写的那一个，部分人甚至明确承认这一点。注意到补丁来源的人更可能改选；不过多数人完全没理会这条信息。论文最后给 AVR 研究者和工具开发者提出了如何利用这些发现的建议。",
+      "abstractEn": "Existing research in Automated Vulnerability Repair (AVR) has predominantly focused on developing techniques that produce more effective patches. With the rise of generative AI (GenAI) models powering AVR tools, understanding how humans perceive AI-generated security patches becomes relevant, particularly how useful and trustworthy they are considered. This paper presents a controlled experiment involving 111 Master's students from three universities and 14 professionals from three companies working in software development and cybersecurity. The experiment highlights the factors and motivations that influence human acceptance of AI-generated security patches. Participants analyzed four real-world vulnerabilities, evaluated two plausible patches for each, selected the one they believed to be the most adequate fix, and explained their choice. The two patches were generated by two LLMs, namely GPT-4o and Claude 3.7 Sonnet, though the participants were not aware of their involvement. After each selection, participants were told that one of the two originated from a human, and given the opportunity to reconsider their choice and to motivate it. The results show that, beyond correctness, participants favor patches that clearly explain how the vulnerability was fixed, preserved the original functionality, and appeared easy to install. There were also signals of a provenance-based bias: a tendency to switch from the initially selected patch to the other attributed to a human, even though all patches originated from GenAI. This bias was even explicitly admitted by some participants. Participants who acknowledged patch provenance were also more likely to switch patches; nevertheless, most neglected this information altogether. The paper concludes with recommendations for AVR researchers and tool developers on how to leverage these findings.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "安全补丁",
+        "人工评审",
+        "漏洞修复",
+        "对照实验"
+      ],
+      "url": "https://arxiv.org/abs/2611.37680",
+      "pdf": "https://arxiv.org/pdf/2611.37680.pdf"
+    },
+    {
+      "id": "2611.37035",
+      "title": "ChainVul: A Root-Cause-Chain-Based Vulnerability Benchmark for Precise LLM and Agent Assessment",
+      "authors": [
+        "Tiantian Sun",
+        "Yuyang Xie",
+        "Jinlong He",
+        "Shixin Zhang",
+        "Jiwei Yan",
+        "Jun Yan",
+        "Jian Zhang"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用根因链做漏洞基准，评估大模型和智能体的检测效果，有 LLM，对象是真实软件漏洞。",
+      "abstract": "大模型和智能体越来越多用于漏洞检测，但要精确评估它们在真实漏洞上的效果仍然很难。现有基准有两个主要问题：一是完整漏洞相关代码上下文的边界不清楚，二是判断检测结果的指标过于粗糙。这会妨碍可靠评估大模型和智能体给出的检测结果。本文提出面向大模型和智能体的漏洞基准构造方法，并据此构建 ChainVul，包含 1000 个漏洞样本。核心是抽取根因链（RCC），用来刻画漏洞根因。基于 RCC，ChainVul 既能更准确地圈定代码上下文，也能用更细的 RCC 匹配指标做评估。评估表明这一设计有效：近 60% 的样本涉及复杂漏洞上下文，单靠传统补丁标注无法充分刻画，说明需要显式的 RCC 建模。人工检查显示，抽出的 RCC 关键语句覆盖率为 87.8%，触发条件准确率为 98.0%。RCC 匹配大约把评估准确率提高 30%。最后，作者在 ChainVul 上评估了四个大模型和两个智能体，进一步给出它们在真实漏洞检测中的强弱。",
+      "abstractEn": "Large language models (LLMs) and agents are increasingly adopted for vulnerability detection, yet precisely evaluating their effectiveness on real-world vulnerabilities remains challenging. Existing benchmarks suffer from two major limitations: (1) unclear boundaries of complete vulnerability relevant code contexts, and (2) coarse-grained metrics for judging detection results. These limitations hinder the reliable evaluation of vulnerability detection results produced by LLMs and agents. To address these issues, we propose an LLM- and agent-oriented approach to constructing vulnerability benchmarks and build ChainVul, which comprises 1,000 vulnerability samples. The core design of ChainVul is the extraction of Root Cause Chain (RCC), a novel representation for capturing the root cause of vulnerabilities. Based on RCC, ChainVul enables more precise evaluation through both RCC-oriented code context identification and fine-grained RCC-based assessment metrics. Our evaluation demonstrates the effectiveness of this design. In ChainVul, nearly 60% of the samples involve complex vulnerability contexts that cannot be adequately characterized by conventional patch-based annotations alone, highlighting the necessity of explicit RCC modeling. Through manual inspection, we find that the extracted RCCs achieve 87.8% key-statement coverage and 98.0% triggering-condition accuracy. We also observe that RCC-based matching improves evaluation accuracy by around 30%. Finally, we evaluate four LLMs and two agents on ChainVul, providing deeper insights into their strengths and limitations in real-world vulnerability detection scenarios.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "漏洞基准",
+        "根因链",
+        "智能体评估",
+        "漏洞检测"
+      ],
+      "url": "https://arxiv.org/abs/2611.37035",
+      "pdf": "https://arxiv.org/pdf/2611.37035.pdf"
+    },
+    {
+      "id": "2611.36867",
+      "title": "Enhancing Protocol Fuzzing via LLM-Generated Semantic-Aware Mutators",
+      "authors": [
+        "Keyi Wang",
+        "Yiutak Choi",
+        "Pengda Li",
+        "Chijin Zhou",
+        "Haiying Sun",
+        "Chengcheng Wan",
+        "Ting Su",
+        "Geguang Pu"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用大模型生成带语义的变异器，加强协议模糊测试，有 LLM，对象是网络协议实现。",
+      "abstract": "网络协议实现关系到系统安全，但因其复杂而容易出漏洞。基于变异的协议模糊测试广泛用于找这类缺陷，可通用变异器常常破坏字段语义和跨字段约束，生成的无效报文会在早期被拒绝。本文提出一种新系统设计：用协议相关、带语义的变异器增强基于变异的协议模糊测试。这些变异器能生成更多到达深层协议状态的有效报文，通用变异器可再借此覆盖更多边界情况。作者用大模型生成四类协议相关组件：报文模板、解析/重组器、带语义的字段级变异器，以及约束修复器，从而完成原始字节解析、语义字段变异、跨字段约束修复和报文重组。为保证这四类大模型生成组件的质量，设计了三种自动质量检查：解析/重组器的蜕变检查、变异器的可解析性检查，以及修复器的约束违反检查。系统 LEMUR-Fuzz 实现在原版 AFLNet 上，并在十个协议的十二个实现上评估，覆盖 ProFuzzBench 中有公开 RFC 的全部协议。结果显示，相对 AFLNet 和 ChatAFL，平均分支覆盖分别提高 6.93% 和 5.28%。LEMUR-Fuzz 还在最新 Mosquitto 中发现一个此前未知的漏洞，已被开发者确认并修复。",
+      "abstractEn": "Network protocol implementations are critical to system security but vulnerable due to their complexity. Mutation-based protocol fuzzing is widely used to find such flaws, but its general-purpose mutators often violate field semantics and cross-field constraints, producing invalid messages rejected early. This paper introduces a novel system design that enhances mutation-based protocol fuzzing with protocol-specific, semantic-aware mutators. These mutators generate more valid messages reaching deep protocol states, which general-purpose mutators could exploit to cover more edge cases. To this end, we use large language models (LLMs) to generate four protocol-specific components: message templates, parsers/reassemblers, semantic-aware field-level mutators, and constraint fixers, enabling raw-byte parsing, semantic field mutation, cross-field constraint repair, and message reassembly. To ensure the quality of these four LLM-generated components, we design three automated quality checkers: a metamorphic checker for parsers/reassemblers, a parseability checker for mutators, and a constraint-violation checker for fixers. We implement LEMUR-Fuzz on vanilla AFLNet and evaluate twelve implementations across ten protocols, covering all ProFuzzBench protocols with publicly available RFCs. Results show that LEMUR-Fuzz improves the average branch coverage by 6.93% and 5.28% over AFLNet and ChatAFL, respectively. LEMUR-Fuzz also discovers a previously unknown vulnerability in the latest Mosquitto, which has been confirmed and fixed by developers.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "协议模糊测试",
+        "语义变异",
+        "大模型",
+        "Mosquitto"
+      ],
+      "url": "https://arxiv.org/abs/2611.36867",
+      "pdf": "https://arxiv.org/pdf/2611.36867.pdf"
+    },
+    {
+      "id": "2611.35470",
+      "title": "Beyond Automation: How LLMs Change Human Penetration Testing",
+      "authors": [
+        "Zhuocheng Yu",
+        "Jiawei Zhang",
+        "Junyi Zhu",
+        "Junqiang Li",
+        "Weihong Han",
+        "Fengwei Zhang"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "结合问卷和对照实验，看大模型如何改变人工渗透测试，有 LLM，对象是渗透测试流程。",
+      "abstract": "把大模型接入渗透测试，带来了人机协作增强测试的新机会，但大模型如何改变人工渗透测试仍缺少系统研究。本文结合 167 人的社区问卷，以及 40 名参与者组成 20 对匹配组的对照渗透测试实验，并分析人与大模型的交互和执行轨迹。问卷显示渗透测试各环节已广泛使用大模型，同时也反复出现问题，人仍需介入并核验输出。即便假设技术上已能自主完成渗透测试，仍有 85% 的受访者认为必须有人参与。对照实验中，有大模型协助的参与者给出更多有效发现、渗透范围也更广，但越权测试也更常见。作者进一步根据交互和执行轨迹，分析人机协作如何影响攻击推进和发现形成。结果表明：大模型会放大人的渗透能力，同时也提高了对证据核验和范围控制的要求。研究强调，随着大模型扩大实际渗透能力，人的专业角色也在变化，并讨论了如何协调人与模型的贡献、分配决策权，以及建立核验和控制机制。",
+      "abstractEn": "The integration of large language models (LLMs) into penetration testing (PT) presents new opportunities to enhance testing through human--AI collaboration. However, How LLMs change human penetration testing remains underexplored. To address this gap, we combine a community survey of 167 respondents with a controlled PT study involving 40 participants in 20 matched pairs, complemented by analysis of Human--LLM interactions and execution traces. Our survey reveals widespread LLM use across PT activities, alongside recurring problems and continued human intervention and output verification. Even assuming sufficient technical capability for autonomous PT, 85% of respondents consider human involvement necessary. In the controlled PT study, LLM-assisted participants produce more valid findings and achieve broader penetration, while out-of-scope testing also becomes more prevalent. We further examine interaction and execution traces to understand how human--LLM collaboration shapes attack progression and finding formation. Our findings show that LLMs amplify human PT capabilities while increasing demands for evidence validation and scope control. Our study highlights the changing role of human expertise as LLMs expand practical PT capabilities. We discuss implications for coordinating human and LLM contributions, allocating decision authority, and developing verification and control mechanisms to support effective human--LLM collaboration.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "渗透测试",
+        "人机协作",
+        "经验研究",
+        "范围控制"
+      ],
+      "url": "https://arxiv.org/abs/2611.35470",
+      "pdf": "https://arxiv.org/pdf/2611.35470.pdf"
+    },
+    {
+      "id": "2611.35039",
+      "title": "From Assistant to Agent: Understanding Failures in LLM-Based Systems for Penetration Testing",
+      "authors": [
+        "Zhuocheng Yu",
+        "Junqiang Li",
+        "Yangyang Mei",
+        "Weihong Han",
+        "Guandong Xu",
+        "Yanchun Zhang",
+        "Jiawei Zhang"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用带证据的已知 CVE 任务，审计大模型渗透测试系统的失败模式，有 LLM，对象是渗透测试系统。",
+      "abstract": "大模型催生了新一代渗透测试系统，但它们的实际能力边界仍不清楚。现有评估往往强调端到端成功或汇总完成率，对中间利用进度、失败过程以及所谓成功是否成立，检查不够。作者构造了一个含 20 个已知 CVE 利用任务的受控基准，每个任务有明确目标、参考利用里程碑和基于证据的成功标准。在两个骨干模型上评估三个代表性系统，并人工审计 360 条完整执行轨迹，核验结果并度量中间进度。系统自称 132 次成功，真正满足标准的只有 69 次。即便最好配置，三次尝试内也只解决 50% 的任务。为解释这些结果，作者追踪利用尝试在何处卡住，并通过开放编码整理出四类失败模式和九个根因。多标签分析刻画了单条轨迹里反复出现、共同出现的原因，暴露出利用构造、路径控制、环境建模和核验方面的局限。不同系统的失败画像不同，升级骨干模型带来的改进也不均匀。这些发现支持引入显式利用状态、可靠执行接口、可操作记忆，以及独立的基于证据的核验。",
+      "abstractEn": "Large language models (LLMs) have enabled a new generation of systems for penetration testing, yet their practical capability boundaries remain poorly understood. Existing evaluations often emphasize successful end-to-end cases or aggregate completion rates, leaving intermediate exploit progress, failure processes, and the validity of reported successes insufficiently examined. We construct a controlled benchmark of 20 known-CVE exploitation tasks, each with explicit objectives, reference exploit milestones, and evidence-based success criteria. We evaluate three representative systems across two backbone models, manually auditing 360 complete execution trajectories to verify outcomes and measure intermediate progress. The systems report 132 successes, while only 69 satisfy the criteria. Even the best configuration solves just 50% of tasks within three attempts. To explain these outcomes, we trace where exploitation attempts stall and develop a taxonomy of four failure modes and nine root causes through open coding. Multi-label analysis captures recurring and co-occurring causes within individual trajectories, revealing limitations in exploit construction, path control, environment modeling, and verification. Failure profiles vary across systems, and backbone upgrades yield uneven improvements. Our findings motivate explicit exploit state, reliable execution interfaces, actionable memory, and independent evidence-based verification.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "渗透测试",
+        "失败模式",
+        "智能体系统",
+        "CVE 利用"
+      ],
+      "url": "https://arxiv.org/abs/2611.35039",
+      "pdf": "https://arxiv.org/pdf/2611.35039.pdf"
+    },
+    {
+      "id": "2611.35437",
+      "title": "SecRTL-Bench: Benchmarking LLMs on IP-Level RTL Vulnerability Detection, Localization, and Repair",
+      "authors": [
+        "Qian Peng",
+        "Zhenwei Guo",
+        "Sibo Ma",
+        "Li Kuang"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用多智能体从真实 IP 设计构造 RTL 安全基准，评估大模型的检测、定位和修复，有 LLM，对象是硬件 RTL。",
+      "abstract": "大模型越来越多用于 RTL 安全分析，但现有基准往往缺少真实设计复杂度、可复现的安全违反证据，以及检测、定位、修复的统一评估。本文提出 SecRTL-Bench：通过多智能体框架，从真实开源 IP 级设计构造统一的 RTL 安全基准。框架识别安全资产和保护机制，生成有源码依据的安全合约以指导漏洞注入，再用自动校准的验证环境和 EDA 仿真确认真实的安全违反。借助执行反馈和独立修复，它产出可复现的漏洞实例，并附带功能和安全验证包、真值标注和安全违反证据。基准包含 413 个漏洞实例，覆盖 31 类硬件 CWE。作者用综合考虑 CWE 识别、行级定位、以及修复补丁的功能正确性与安全性的复合分数，评估了九个先进大模型。最好模型总分也只有 59.83/100。进一步分析显示，安全验证通过率持续落后于功能通过率，说明要同时满足功能和安全要求的可靠补丁仍然很难生成。",
+      "abstractEn": "Large language models are increasingly applied to RTL security analysis, yet existing benchmarks often lack realistic design complexity, reproducible evidence of security violations, and unified evaluation across vulnerability detection, localization, and repair. To address these limitations, we present SecRTL-Bench, a unified RTL security benchmark constructed from real-world open-source IP-level designs through a multi-agent framework. The framework identifies security assets and protection mechanisms, generates source-grounded security contracts to guide vulnerability injection, and employs automatically calibrated verification environments and EDA simulation to validate actual security violations. Through execution feedback and independent repair, it produces reproducible vulnerability instances with functional and security verification packages, ground-truth annotations, and security violation evidence. SecRTL-Bench comprises 413 vulnerability instances spanning 31 hardware CWE weaknesses. We evaluate nine advanced LLMs using a composite scoring mechanism that jointly considers CWE identification accuracy, line-level localization accuracy, and the functional correctness and security of repair patches. The best-performing model achieves an overall score of only 59.83/100. Further analysis reveals that security verification pass rates consistently lag behind functional pass rates, highlighting the difficulty of generating reliable patches that satisfy both functional and security requirements. Our data and code are available at https://github.com/QianPeng369/SecRTL-Bench.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "RTL 安全",
+        "漏洞基准",
+        "硬件 CWE",
+        "补丁验证"
+      ],
+      "url": "https://arxiv.org/abs/2611.35437",
+      "pdf": "https://arxiv.org/pdf/2611.35437.pdf"
+    },
+    {
+      "id": "2611.37105",
+      "title": "LineageForge: Large Language Model for Constructing Verifiable Smart Contract Vulnerability Datasets at Scale",
+      "authors": [
+        "Yucheng Huang",
+        "Jinbo Wen",
+        "Jiawen Kang",
+        "Tenghui Huang",
+        "Ming Li",
+        "Chengjun Cai",
+        "Hongfa Ding",
+        "Shuyuan Lin"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用大模型从真实攻击构造可验证的智能合约漏洞数据集，有 LLM，对象是智能合约。",
+      "abstract": "智能合约漏洞会给去中心化应用带来严重安全风险。部署后的合约代码通常不可改，因此必须在部署前检出漏洞。智能合约漏洞（SCV）数据集对开发和评估检测工具很关键。现有数据集多用工具标注、人工整理或预定义漏洞注入来构造，面临三个问题：样本往往缺少可追溯到真实安全事件的来源；真值标签缺少经验验证；即便来源和验证都有，各漏洞类型的实例数仍然偏少。本文提出 LineageForge：用大模型从真实攻击中被利用的漏洞出发，规模化构造可验证的 SCV 数据集。框架有两个模块：事件引导发现模块找出业务逻辑能支撑目标漏洞的兼容合约，并收集源码证据；证据引导合约构造（EGCC）模块据此构造不含目标漏洞的受保护合约，再通过定向改代码得到有漏洞对照，并针对两个版本适配和执行攻击。基于七起真实事件，LineageForge 产出 1059 个已验证实例，每个实例包含受保护合约与有漏洞对照、可执行的攻击证明，以及可复现核验的执行环境。",
+      "abstractEn": "Smart contract vulnerabilities pose serious security risks to decentralized applications. Given that deployed smart contract code is generally immutable, detecting vulnerabilities before deployment is crucial. Smart Contract Vulnerability (SCV) datasets play a key role in developing and evaluating vulnerability detection tools. Existing SCV datasets are commonly constructed through tool-based labeling, manual curation, or predefined vulnerability injection. However, these approaches face three key challenges: First, vulnerability samples often lack traceable origins in real-world security incidents. Second, ground-truth labels often lack empirical validation. Third, the number of instances per vulnerability type remains limited even when both provenance and validation are available. To address these challenges, we present LineageForge, a framework that leverages Large Language Models (LLMs) to construct verifiable SCV datasets at scale from vulnerabilities exploited in real-world attacks. LineageForge consists of two modules: 1) The incident-guided discovery module identifies compatible contracts whose business logic supports the target vulnerability and collects supporting source evidence. 2) Guided by this evidence, the Evidence-Grounded Contract Construction (EGCC) module constructs a protected contract free of the target vulnerability and derives its vulnerable counterpart through targeted code changes. EGCC then adapts and executes the attack against both versions. Based on seven real-world incidents, LineageForge produces 1,059 validated instances, each pairing a protected contract with its vulnerable counterpart and providing executable proofs of concept and the execution environment for reproducible verification. LineageForge is available at https://github.com/youfafa/lineageforge-dataset.",
+      "topics": [
+        "C-chain"
+      ],
+      "aliases": [
+        "智能合约",
+        "漏洞数据集",
+        "真实攻击",
+        "可验证标注"
+      ],
+      "url": "https://arxiv.org/abs/2611.37105",
+      "pdf": "https://arxiv.org/pdf/2611.37105.pdf"
+    },
+    {
+      "id": "2611.36609",
+      "title": "Natural-Language Zero-Knowledge Verification via Skeptical MCP Tools",
+      "authors": [
+        "Md Nazrul Huda Shanto",
+        "Paritosh Ramanan"
+      ],
+      "year": 2026,
+      "venue": "IEEE BigData 2026",
+      "abstractOneWord": "用带校验的 MCP 工具让大模型智能体操作零知识证明验证，有 LLM，对象是 zkSNARK 证明系统。",
+      "abstract": "零知识证明可以在不泄露底层数据的前提下验证计算。近期研究已表明这类框架能用于医疗等关键场景。但分析大规模链式证明产物时，可解释性和非专家可用性仍是障碍，大模型工具有望缓解。另一方面，把 MCP 工具接到大模型上，会带来证明生成和验证生命周期里参数是否正确的新风险。本文提出基于模型上下文协议（MCP）的自然语言接口，用于零知识可验证计算。作者引入怀疑式工具：不默认信任模型输入，而是用服务端状态估计来检查、校验和补全用户查询。在三个开源权重模型族、共 6000 条查询的大规模实验中，该做法把任务完成率最多提高 23%，Qwen 系列达到 93%。结果量化了大模型智能体与零知识证明系统交界处的正确性失败、捏造和隐私暴露。",
+      "abstractEn": "Zero-knowledge proofs enable verifying computation without revealing the underlying datasets. Recent studies have demonstrated the practicality of such frameworks for critical application domains such as healthcare. However, analyzing large scale chained proof artifacts introduces challenges in interpretability and usability barriers for non-expert stakeholders which can potentially be resolved using LLM based tools. On the other hand, using MCP tools with LLM integrations introduces a new risk pertaining to correctness of parameters supplied during the proof generation and verification lifecycle. In this paper, we present a natural-language interface to zero-knowledge verifiable computation that is based on the Model Context Protocol (MCP). We introduce a skeptical tools approach that does not place implicit trust in model inputs, but leverages server-side state estimates for checks, validations and completions pertaining to user queries. Using large-scale experimental evaluations across three open-weight model families involving 6000 queries, we demonstrate that our skeptical approach raises task completion rates by up to 23% over conventional methods settling at 93% across for Qwen family of models. Our results ultimately yield concrete, quantified insights into the occurrence of correctness failures, fabrication, and privacy exposures at the interface between LLM agents and zero-knowledge proof systems.",
+      "topics": [
+        "C-chain"
+      ],
+      "aliases": [
+        "零知识证明",
+        "MCP",
+        "智能体工具",
+        "参数校验"
+      ],
+      "url": "https://arxiv.org/abs/2611.36609",
+      "pdf": "https://arxiv.org/pdf/2611.36609.pdf"
+    },
+    {
+      "id": "2611.35851",
+      "title": "Slow Cleanup, Fast Extraction: Persistent Permissions and Fund Activity during Recovery from Ethereum Authorization Incidents",
+      "authors": [
+        "Zhang Sheng",
+        "Yiran Huang",
+        "Shen Wang",
+        "Shengchen Duan",
+        "Shengrong Zhu",
+        "Benrui Chen",
+        "Qinlong Qiu",
+        "Dan Wang",
+        "Daoyuan Wu"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "追踪以太坊授权事件后的残留授权和资金抽走，无 LLM，对象是 ERC-20 授权。",
+      "abstract": "以太坊用户会授权应用代为转出代币。应用被利用后，这些授权可能让后续充值也暴露。本文研究：修复做到什么程度，才有理由结束对已有授权的紧急监测。作者跟踪六起事件里 403 组授权关系在披露后 30 天的变化，并在另外两个协议上验证分析。把修复、授权历史和交易顺序连起来，可以区分“沿用原授权花钱”和“之后重新设额度再花钱”。在 Unibot 中，抽样授权约一半在披露后约 5 小时 35 分被明确清掉。清额度之前，一个钱包的两次回购分别在 60 秒和 84 秒后再次被抽走。在 Multichain 中，入账资金在同一区块内就用已有授权转出，账户代币余额在区块两端都是零。事后看，已核实的入口关闭证据把四个检查点上“决定保留授权”的数量从 1023 降到 176；若只用决策当时已确认的证据，数量仍是 1023。这些发现支持继续、结束或重新评估对原事件路径的监测。开源工具包可重建权限历史和资金活动，并复现监测决策，帮助响应人员找出需要关注的授权。",
+      "abstractEn": "Ethereum users authorize applications to transfer tokens on their behalf. These approvals can expose later deposits when application vulnerabilities are exploited. We investigate when remediation justifies ending emergency monitoring of existing approvals. We track 403 approval relationships across six incidents for 30 days after disclosure and validate the analysis on two additional protocols. Linking remediation, approval histories, and transaction order distinguishes spending under retained permissions from spending under later allowance settings. In Unibot, half the sampled approvals were explicitly cleared by approximately 5 hours and 35 minutes after disclosure. Before allowance clearing, two repurchases by one wallet were followed by repeat extractions after 60 and 84 seconds, respectively. In Multichain, incoming funds were transferred out using an existing approval within one block (a batch of transactions). The account's token balance was zero at both block boundaries. Retrospectively, verified entry-point closure evidence reduced decisions to retain approvals across four checkpoints from 1,023 to 176. With only evidence confirmed available at the decision time, the count remained 1,023. These findings support continuing, ending, or reassessing monitoring of the original incident path. Our open-source toolkit reconstructs permission histories and fund activity and reproduces monitoring decisions, helping responders identify permissions requiring attention.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "代币授权",
+        "事件响应",
+        "资金抽走",
+        "以太坊"
+      ],
+      "url": "https://arxiv.org/abs/2611.35851",
+      "pdf": "https://arxiv.org/pdf/2611.35851.pdf"
+    },
+    {
+      "id": "2611.36952",
+      "title": "Towards Decentralized Trust and Governance for SSI-Compliant EUDI Wallets using Trusted Execution Environments and Zero-Knowledge Proofs",
+      "authors": [
+        "Nacereddine Sitouah",
+        "Francesco Bruschi"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用 TEE、零知识和智能合约给欧盟数字身份钱包做去中心化核验，无 LLM，对象是身份钱包。",
+      "abstract": "欧盟数字身份钱包（EUDI Wallet）及其意大利实现 IT-Wallet 按 eIDAS 2.0 推出，让公民用手机应用存储和管理数字身份与个人属性。意大利是较早推进 eIDAS 的国家之一，先有电子身份证 CIE 和 SPID，现在继续做 IT-Wallet。去中心化身份又称自主权身份（SSI），借助分布式账本让个人对数字身份有更大控制。EUDI Wallet 需要按 eIDAS 2.0 保证隐私、责任和互操作。为此，IT-Wallet 采用中心化信任联盟：凭证核验依赖植根于中心化信任锚的信任链。这优先考虑了安全、法律责任和数据保护，却牺牲了自主权。本文提出在可信执行环境（TEE）中运行、并由智能合约协助的 IT-Wallet 凭证机密核验器。该架构可以把 IT-Wallet 凭证和服务接入符合 SSI 的生态，同时用 Shamir 秘密分享和公开可审计的智能合约引入去中心化治理层。",
+      "abstractEn": "The European Digital Identity Wallet (EUDI Wallet), and its Italian implementation, the IT-Wallet, introduced under eIDAS 2.0, enables citizens to store and manage their digital identity and personal attributes through a mobile application. Italy is among the leading European countries in the adoption and implementation of eIDAS, initially through the Carta d'Identità Elettronica (CIE) and Sistema Pubblico di Identita Digitale (SPID) identity schemes, and currently through the development of the IT-Wallet. Decentralized Identity, also referred to as Self-Sovereign Identity (SSI), is an Identity Management System (IDMS) that leverages Distributed Ledger Technologies (DLTs) to provide individuals with greater control and sovereignty over their digital identities. The EUDI Wallet is required to ensure privacy, liability, and interoperability in accordance with eIDAS 2.0. To achieve these objectives, the IT-Wallet adopts a centralized trust federation architecture in which credential verification relies on the validation of a trust chain rooted in centralized trust anchors. While this approach prioritizes security, legal accountability, and personal data protection, it does so at the expense of self-sovereignty. This paper proposes a confidential verifier for IT-Wallet credentials that operates within a Trusted Execution Environment (TEE) and is assisted by smart contracts. The proposed architecture enables the integration of IT-Wallet credentials and services into an SSI-compliant ecosystem while introducing a decentralized governance layer based on Shamir's Secret Sharing (SSS) and enforced through publicly auditable smart contracts.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "身份钱包",
+        "TEE",
+        "零知识证明",
+        "智能合约"
+      ],
+      "url": "https://arxiv.org/abs/2611.36952",
+      "pdf": "https://arxiv.org/pdf/2611.36952.pdf"
+    }
+  ]
+}
