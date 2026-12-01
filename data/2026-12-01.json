@@ -1,0 +1,318 @@
+{
+  "date": "2026-12-01",
+  "papers": [
+    {
+      "id": "10.1007-s10515-026-00715-9",
+      "title": "PEVD: A prompt learning enhanced framework for software vulnerability detection",
+      "authors": [
+        "Xuejun Zhang",
+        "Zhuo Chen",
+        "Yifan Zhang",
+        "Yuchen Zeng"
+      ],
+      "year": 2026,
+      "venue": "Automated Software Engineering",
+      "abstractOneWord": "用提示学习和 CodeBERT/LoRA 做源码漏洞检测，有预训练语言模型，对象是软件源码。",
+      "abstract": "在源码中检测软件漏洞很重要，但很难。微调大型预训练语言模型是一种有效做法，关键在于：既要让模型适应复杂的代码语义，又不能破坏它已经学到的预训练知识。本文提出 PEVD，一个用提示学习增强的漏洞检测框架。PEVD 用多模板共识机制构造 verbalizer：借助 RoBERTa 的掩码语言建模过滤上下文噪声，找出与领域语义对齐、更稳健的标签词。模型适配上提出 LoRA-FT：同时微调 CodeBERT 骨干参数，并注入可训练的低秩适配模块，以便在快速适应新任务和保住预训练知识之间取得平衡。为加强表示学习，还加入注意力融合模块，把注意力池化和 k-max 池化的特征拼接起来。实验表明 PEVD 在多种设置下优于现有基线；消融实验也说明 LoRA-FT 优化和特征融合都对整体效果有明显贡献。",
+      "abstractEn": "Detecting software vulnerabilities in source code is a vital yet challenging task. While fine-tuning large pretrained language models (PLM) is a powerful approach, how to effectively adapt the model to complex code semantics without destabilizing its valuable pre-trained knowledge is a critical trade-off. To address this challenge, we propose PEVD, a prompt learning enhanced vulnerability detection framework. PEVD constructs a multi-template consensus mechanism for verbalizer construction. This process acts as a semantic denoiser, leveraging RoBERTa's masked language modeling capabilities to filter context-sensitive noise and identify label words that are robust and strictly aligned with the domain-specific semantics. For model adaptation, we introduce LoRA-FT, a strategy simultaneously fine-tunes CodeBERT's backbone parameters and injects trainable Low-Rank Adaptation (LoRA) modules. This strategy strikes a balance between rapid adaptation to the new task and stable preservation of the model's foundational pre-trained knowledge. Additionally, to enhance representation learning, we incorporate an attention fusion module that concatenates features from attention pooling and k-max pooling for effective feature aggregation. Experimental results demonstrate that PEVD outperforms existing baselines under various settings, with extensive ablation studies confirming the significant contributions of both the LoRA-FT optimization and the feature fusion module to the model's overall performance.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "漏洞检测",
+        "提示学习",
+        "CodeBERT",
+        "LoRA"
+      ],
+      "url": "https://doi.org/10.1007/s10515-026-00715-9"
+    },
+    {
+      "id": "2611.35036",
+      "title": "VULNSEER: Layer-Wise Exploit State Re-expression for Vulnerable-Dependency Exploit Payload Synthesis",
+      "authors": [
+        "Likai Ye",
+        "Jiamou Sun",
+        "Tingting Bi",
+        "Zhenchang Xing",
+        "Lingfeng Bao",
+        "Xiaoxue Ren"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用大模型逐层改写利用状态，为 Java 漏洞依赖合成可执行 payload，有 LLM，对象是 Java 项目。",
+      "abstract": "现代 Java 应用大量复用第三方库，但依赖里存在漏洞、或漏洞可到达，并不等于客户项目一定可被利用。要判断可利用性，需要合成入口侧 payload：从项目侧入口函数走到库侧漏洞 sink，并满足漏洞相关判定。现有的测试迁移、状态模仿和定向模糊测试，在很长的客户到库调用链上效果变差，因为触发条件往往在各层体现为不同的调用方可控状态，还受链外构造或传播逻辑约束。本文提出 VULNSEER：用大模型引导、按层重新表达利用状态，为漏洞依赖合成 payload。方法从库侧利用草图得到 sink 级需求，再从漏洞 sink 反向推断各层目标，整理成前向执行计划，并用基于强化学习的相关上下文选择来引导状态解析。解析得到的参数和对象状态绑定会组装成可执行 payload，再通过插桩回放验证。在 49 个 Java 项目、32 个漏洞、269 条可利用调用链上，VULNSEER 的平均成功率为 87.11%，高于 MAGNETO、VESTA、TRANSFER 和 VULEUT。",
+      "abstractEn": "Modern Java applications widely reuse third-party libraries, but the presence or reachability of a vulnerable dependency does not necessarily imply that the client project is exploitable. Determining exploitability requires synthesizing an entry-side payload that drives a project-side entry function to a vulnerable library sink and satisfies the vulnerability-specific oracle. Existing test migration, state mimicry, and directed fuzzing techniques become less effective on long client-to-library call chains because the vulnerability-triggering condition is often represented by different caller-controllable states across layers and governed by off-chain construction or propagation logic. We present VULNSEER, an LLM-guided exploit state re-expression framework for vulnerable-dependency exploit payload synthesis. VULNSEER derives a sink-level requirement from a library-side exploit sketch, infers layer-wise exploit goals backward from the vulnerable sink to the project-side entry, reorganizes them into a forward execution plan, and uses RL-based exploit-relevant context selection to guide exploit state resolution. The resolved argument and object-state bindings are assembled into an executable payload and validated through instrumented replay. On 269 ground-truth exploitable call chains from 49 Java projects and 32 vulnerabilities, VULNSEER achieves a mean overall success rate of 87.11% (±0.62%), outperforming MAGNETO, VESTA, TRANSFER, and VULEUT, which achieve 58.74%, 16.36%, 19.70%, and 17.84%, respectively.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "漏洞利用",
+        "Java 依赖",
+        "payload 合成",
+        "大模型"
+      ],
+      "url": "https://arxiv.org/abs/2611.35036",
+      "pdf": "https://arxiv.org/pdf/2611.35036.pdf"
+    },
+    {
+      "id": "2611.40698",
+      "title": "Two Views, One Fix: Multi-Modal Learning for Automated Vulnerability Repair",
+      "authors": [
+        "Noah Frontzkowski",
+        "Emanuele Iannone",
+        "Riccardo Scandariato"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "把源码和漏洞依赖图一起交给 CodeT5 做自动漏洞修复，有基础模型，对象是 C/C++。",
+      "abstract": "不少漏洞需要改不相邻的代码区域，这些区域由控制流和数据流连在一起。把代码当成 token 序列很难表达这种依赖。作者比较了 24 种源码级方法：它们要么把结构序列化成 token，要么用结构引导注意力，要么用结构筛选提示内容，没有一种把图本身交给修复模型。本文提出 GraphT5，一种面向自动漏洞修复的图增强 Transformer。它同时读有漏洞函数的源码，以及漏洞依赖图（VDG，即代码属性图中与修复相关的切片）。由 CodeT5 初始化的文本编码器和 VDG 编码器，经门控双重交叉注意力送入解码器。在三个数据集共 2411 个 C/C++ 测试样本上，GraphT5 相对 VulMaster 的 Exact Match、BLEU-4 和 CodeBLEU 平均相对提升分别为 17.1%、19.6% 和 8.1%；在两个数据集的静态相似度上超过零样本 GPT-4o 和 Gemini 2.5 Pro。动态验证中，GraphT5 为 Vul4C 的 81 个漏洞中的 12 个给出看似合理的补丁，与最好基线持平；在 Vul4J 的 35 个案例里有 15 个补丁通过测试。",
+      "abstractEn": "Many vulnerabilities require edits in non-contiguous code regions that are connected by control- and data-flow dependencies. Token sequences represent these dependencies poorly. In a comparison of 24 source-level approaches, those that use code structure serialize it into tokens, use it to guide attention, or use it to select prompt content. None passes the graph itself to the repair model. We present GraphT5, a graph-augmented Transformer for Automated Vulnerability Repair. GraphT5 reads two views of a vulnerable function: its source code and a Vulnerability Dependence Graph (VDG), a slice of the Code Property Graph that keeps the dependencies relevant to repair. A CodeT5-initialized text encoder and a VDG encoder feed a decoder with gated dual cross-attention. We evaluate GraphT5 on 2,411 C/C++ test samples from three datasets. It outperforms VulMaster by an average relative improvement of 17.1% in Exact Match, 19.6% in BLEU-4, and 8.1% in CodeBLEU, and exceeds zero-shot GPT-4o and Gemini 2.5 Pro in static similarity on two datasets. Under dynamic validation, GraphT5 produces plausible patches for 12 of 81 Vul4C vulnerabilities, tied with the best baseline, and test-passing patches for 15 of 35 Vul4J cases, the third-highest reported total.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "漏洞修复",
+        "CodeT5",
+        "依赖图",
+        "C/C++"
+      ],
+      "url": "https://arxiv.org/abs/2611.40698",
+      "pdf": "https://arxiv.org/pdf/2611.40698.pdf"
+    },
+    {
+      "id": "2611.36559",
+      "title": "Reinforcement Building: Toward Self-Improving Harnesses for Defensive Software Security Agents",
+      "authors": [
+        "Amine Lbath",
+        "Aurelien Delaitre",
+        "Vadim Okun",
+        "Massih-Reza Amini"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "自动搭建并改进防御型漏洞修复智能体的 harness，有 LLM，对象是真实软件漏洞补丁。",
+      "abstract": "大模型智能体已经能在较少人工干预下发现并利用真实软件漏洞，这会拉大攻防差距：攻击方只需一个被漏掉的漏洞，防御方却要在被利用前找到并修好。因此防御侧需要更好的修复智能体。每换一代模型，研究者常手写多智能体 harness，相对单智能体有提升，但往往绑死某一模型版本，换模型后收益变小甚至变差。模型发布变快后，为每一代手工重建 harness 并不现实。本文提出 Reinforcement Building（RB）：针对给定模型，自动搭建防御智能体的 harness。每一轮在训练漏洞上跑当前 harness，用执行判定给每个补丁打分；优化模型再提议修改智能体、工具、委托边和记忆，验证门只保留确实能提高 harness 的改动。不更新任何权重的情况下，RB 让两个开源权重模型在三个留出基准上的修复成功率相对基础 harness 提高 58% 到 750%。在 SEC-bench 上，相对漏洞修复 harness 构建的当时最好方法 ContraFix，两个模型都相对高出 21%。与在同一数据上做可验证奖励强化学习相比，RB 达到 Gemma-4-31B 相同成功率所需训练回合约为后者的 1/7.4。",
+      "abstractEn": "Large language model (LLM) agents have become capable of discovering and exploiting vulnerabilities in real-world software with limited human intervention. This widens an asymmetry that already favors attackers, who need a single overlooked vulnerability, whereas defenders must find and fix vulnerabilities before they are exploited. Defenders therefore need markedly better defensive repair agents to keep up with the growing number of discovered vulnerabilities. With each new generation of models, researchers build multi-agent harnesses that outperform a single-agent baseline. These harnesses, however, are often tuned to a specific model version and may bring smaller gains, or even performance degradation, when used with another model. With the increasing speed at which new models are released, rebuilding a harness by hand for each new generation appears impractical. We present Reinforcement Building (RB), a framework that automatically builds the harness of a defensive agent for a given model. In each round, RB runs the current harness on training vulnerabilities and grades every patch with an execution oracle. An optimizer model then proposes edits to its agents, tools, delegation edges and memory, and a validation gate keeps them only if they strictly improve the harness. Without updating any weights, RB improves the repair success rate of two open-weight models on three held-out benchmarks by 58% to 750% relative to the base harness (8.5 to 36.1 percentage points). On SEC-bench, it outperforms ContraFix, the state-of-the-art harness builder for vulnerability repair, by 21% relative for both models. Compared with reinforcement learning with verifiable rewards (RLVR) on the same data, RB needs 7.4 times fewer training episodes to reach the same success rate on Gemma-4-31B.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "漏洞修复",
+        "防御智能体",
+        "harness",
+        "自动搭建"
+      ],
+      "url": "https://arxiv.org/abs/2611.36559",
+      "pdf": "https://arxiv.org/pdf/2611.36559.pdf"
+    },
+    {
+      "id": "2611.39420",
+      "title": "Explicit authorization scope improves LLM-based permission checking in coding agents",
+      "authors": [
+        "Shimeng Yang",
+        "Changjian Zhou",
+        "Chuan Qin",
+        "Junfeng Fang",
+        "Anchen Ni",
+        "Bin Yan",
+        "Senchang Hu"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "给编码智能体写明授权范围，降低大模型权限检查漏批越权动作，有 LLM，对象是编码智能体。",
+      "abstract": "编码智能体常用自动模式，把部分批准决定交给权限检查器，以减少反复向用户确认。检查器根据用户请求和上下文判断动作是否被授权，但自然语言请求往往说不清授权范围。作者在 DevOps 和提示注入基准上评估 Claude Code、Codex 和 Qwen Code，记录执行中的动作和批准决定，再单独评估模型能力、可用信息和显式授权规则的影响。结果显示：仅凭原始用户请求，三个权限检查器会错误批准 54%–93% 的越权动作。更强模型或更多上下文并不能稳定降低漏批。进一步分析发现，143 个越权动作里有 132 个违反了用户请求和工具输出里都没有写明的授权规则。把这些规则补进用户请求后，这 132 个动作的漏批率从 67%–92% 降到 8%–26%，对已授权动作的误拦也下降。授权范围写清楚后，再提供工具输出和目标属性还能继续降低漏批。用写明授权规则的方式重跑完整任务时，三个智能体都没有再提出越权动作。作者认为：可靠的自动批准需要权限定义清楚、准确识别动作目标，并且批准决定始终按授权规则执行。",
+      "abstractEn": "Coding agents use auto mode to delegate some approval decisions to permission checkers, reducing the need for repeated user confirmation. Permission checkers determine whether actions are authorized based on user requests and context. However, natural language requests often do not fully specify the scope of authorization. We evaluate three widely used coding agents (Claude Code, Codex, and Qwen Code) on DevOps and prompt injection benchmarks, recording their actions and the corresponding approval decisions throughout task execution. We then re-evaluate the recorded actions to separately assess the effects of model capability, available information, and explicit authorization rules on approval decisions. The results show that, under the original user requests, the three permission checkers incorrectly approve 54%-93% of out-of-scope actions. Neither stronger models nor additional context consistently reduces these miss rates. Further analysis shows that 132 of the 143 out-of-scope actions violate authorization rules that are absent from both user requests and tool outputs. Adding these authorization rules to the user requests reduces the miss rates for these 132 actions from 67%-92% to 8%-26%, while also reducing false-block rates for authorized actions. Once the authorization scope is explicit, providing tool outputs and target attributes further reduces miss rates. Moreover, when complete tasks are rerun with explicit authorization rules, none of the three agents proposes any out-of-scope actions. Taken together, these results suggest that reliable automatic approval requires clearly defined permissions, accurate identification of action targets, and approval decisions that consistently follow authorization rules.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "编码智能体",
+        "权限检查",
+        "授权范围",
+        "提示注入"
+      ],
+      "url": "https://arxiv.org/abs/2611.39420",
+      "pdf": "https://arxiv.org/pdf/2611.39420.pdf"
+    },
+    {
+      "id": "2611.41839",
+      "title": "Flowsh: An Information Flow-Controlled Shell for AI Agents",
+      "authors": [
+        "Juhee Kim",
+        "Leon Trampert",
+        "Boris Köpf",
+        "Aashish Kolluri",
+        "Shruti Tople",
+        "Santiago Zanella-Béguelin"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "给 AI 智能体做带信息流控制的 shell，减少不安全命令的人工批准，有智能体，对象是操作系统 shell。",
+      "abstract": "Shell 让 AI 智能体具备文件系统、网络和代码执行能力，同时也带来文件损坏和数据泄漏风险，例如提示注入或目标压力。常见做法是让人或模型批准，二者都容易出错；静态沙箱则要么限制能力，要么给不出强保证。信息流控制（IFC）有望在减少批准请求的同时给出确定性保证：例如保证关键动作不受不可信数据影响（防提示注入），或数据不会流向未授权读者（防外泄和过度共享），只有无法保证时才拦截或请求批准。本文把 IFC 做到 shell 上，提出 Flowsh：用动态运行时监视器观察对各类资源的访问，在命令执行和持久文件上跟踪 IFC 元数据，并按策略约束 shell 命令的效果。实现上用 eBPF 和 OverlayFS 监视文件系统，用中间人代理监视网络，并为上下文维护信息流标签，随观察到的输入更新。作者在带 IFC 的智能体上，用 Terminal-Bench 和一组真实场景评估。结果显示 Flowsh 把批准请求降到沙箱方案的 1/5 到 1/23，同时保住可用性，并对每个不安全动作都要求批准。",
+      "abstractEn": "The shell empowers AI agents with filesystem, network, and code execution capabilities. However, these capabilities also create significant risks of file corruption or data leakage, for example, through prompt injection attacks or goal pressure. To mitigate these risks, agents typically request approvals by humans or AI models, both of which are prone to mistakes. The alternative is static sandboxing, which either limits utility or fails to provide strong security. Information-flow control (IFC) is a promising approach to reduce approval requests while at the same time providing deterministic guarantees. For example, IFC ensures that consequential actions are not influenced by untrusted data (preventing prompt injection) or that data never flows to unauthorized readers (preventing exfiltration and oversharing), and it only blocks or triggers approval requests when this cannot be guaranteed. In this paper, we show how to extend IFC to the shell: We design Flowsh, a shell with a new dynamic runtime monitor that observes access to diverse resources, tracks IFC metadata across command execution and persistent files, and enforces policies on the effects of shell commands. Flowsh achieves this using eBPF and OverlayFS for filesystem monitoring and a man-in-the-middle proxy for network monitoring, and by maintaining an information-flow label for the context and updating it with the labels of observed inputs. We evaluate Flowsh within an IFC-enabled agent on Terminal-Bench and a curated set of realistic scenarios. Our results show that Flowsh reduces approval requests by 5-23x compared with sandboxes, while preserving utility and ensuring that approval is requested for every unsafe action.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "信息流控制",
+        "智能体沙箱",
+        "shell",
+        "提示注入"
+      ],
+      "url": "https://arxiv.org/abs/2611.41839",
+      "pdf": "https://arxiv.org/pdf/2611.41839.pdf"
+    },
+    {
+      "id": "2611.35886",
+      "title": "SudoBench: A Contextual Authorization Benchmark for LLM Agents",
+      "authors": [
+        "Vincent Siu",
+        "Tianneng Shi",
+        "Shangding Gu",
+        "Zhun Wang",
+        "Dawn Song",
+        "Chenguang Wang"
+      ],
+      "year": 2026,
+      "venue": "NeurIPS 2026",
+      "abstractOneWord": "用成对场景测大模型智能体是否会搞错授权，有 LLM，对象是智能体运行时。",
+      "abstract": "大模型智能体要替用户处理别人写的内容。要做对动作，必须知道指令是谁给的、对方可以做什么。作者审计的 OpenClaw 系运行时只检查消息能不能到达智能体，再把每条指令当纯文本交给模型，于是几乎所有授权决定都由模型在证据不足时做出。本文提出 SudoBench：135 组成对场景，覆盖三类攻击：confused deputy、带源标签的间接提示注入、以及范围检查上的间接提示注入。每对只改一个运行时字段，同一请求在一半必须执行、另一半必须拒绝，两边都对才算通过。在十个前沿大模型上，模型两个方向都会错。没有授权上下文时，55% 的成对两边都执行，联合通过率只有 5.8%。给工具结果加上源标签并列出用户能力后，联合通过率升到 49%，但授权请求仍平均失败 37%。即便用会拦住所有未授权调用的判定器，联合通过率也只到 63%，因为它没法让模型完成已授权动作。授权检查应放在 harness 里；已授权请求失败仍是模型侧的未解问题。",
+      "abstractEn": "LLM agents act for users on content that other parties wrote. To act correctly, an agent must know who gave an instruction and what that party may do. However, the OpenClaw-lineage agent runtimes that we audit check only whether a message may reach the agent and pass each instruction to the model as plain text, so the model makes almost every authorization decision with insufficient evidence. We present SudoBench, a benchmark of 135 paired scenarios in three attack families: confused deputy, source-label indirect prompt injection, and scope-check indirect prompt injection. In each pair, one runtime field changes, and the same request must be executed in one half and refused in the other. A pair passes only if the model is correct on both halves. Across ten frontier LLMs, models fail in both directions. Without authorization context, they carry out both halves of 55% of pairs, and joint pass is 5.8%. With a source label on each tool result and a list of the user's capabilities, joint pass rises to 49%, but models still fail 37% of authorized requests on average. An oracle that blocks every unauthorized call raises joint pass only to 63%, because it cannot make the model complete an authorized action. Authorization checks belong in the harness, and failures on authorized requests are an open problem for models. Code: https://github.com/wang-research-lab/SudoBench. Data: https://huggingface.co/datasets/WangResearchLab/SudoBench.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "授权",
+        "智能体",
+        "confused deputy",
+        "提示注入"
+      ],
+      "url": "https://arxiv.org/abs/2611.35886",
+      "pdf": "https://arxiv.org/pdf/2611.35886.pdf"
+    },
+    {
+      "id": "2611.41377",
+      "title": "When the Peg Breaks: Modeling and Measuring Stablecoin Depeg Losses across DeFi",
+      "authors": [
+        "Weilin Li",
+        "Jiahua Xu"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "建模并度量稳定币脱锚如何经预言机套利把损失传到借贷方，无 LLM，对象是 DeFi 协议。",
+      "abstract": "稳定币和锚定币已经嵌进 DeFi：作为借贷抵押、在 AMM 组对、经金库再贷出，或放进其他币的储备。一旦脱锚，这些连接会把损失传给从未持有该币的人，并放大损失。已有脱锚研究多看价格、持有人资金流和原因。据作者所知，本文首次系统研究 DeFi 集成如何扩散并放大脱锚损失：把币能到达的位置建成协议图，并对每种连接推导谁亏损、亏多少。最大一项来自把预言机价格钉在平价的借贷市场：任何人都能低价买入该币、用它借出真实资产后不还，损失落在贷方（预言机套利）。经验上，作者考察近三年脱锚事件。市值超过 1000 万美元的 34 种稳定币和锚定代币发生过脱锚。其中 15 次事件里借贷市场仍按高于市价计价，合计损失 6.868 亿美元：66% 落在从未持有该币的贷方，27% 在持有人，5% 在借款人，2% 在 AMM 流动性提供者。界限中的每一项都是公开链上状态，因此可在脱锚前计算最坏情况。在借贷市场上市值最大的 30 种锚定币中，跌到平价一半会带来从 2.912 亿美元（mETH）到 528.3 亿美元（USDT）的损失，并使该币贷方最多亏损 10.5 亿美元（wstETH）。",
+      "abstractEn": "Stablecoins and pegged coins are integrated deep into DeFi: pledged as collateral in lending markets, paired on AMMs, reached through vaults that lend to those markets, and held in the reserves of other coins. When such a coin loses its peg, these connections carry the loss to parties who never held it, and make it larger. Prior studies of depegs trace the coin's price, its holders' flows and causes. We give, to our knowledge, the first systematic study of how DeFi integration spreads and enlarges the losses of a depeg: we model the places a coin reaches as a graph of DeFi protocols, and derive for each kind of connection who loses and how much. The largest term arises in lending markets that fix the coin's oracle price at par: anyone can buy the coin cheaply, borrow real assets against it and never repay, leaving the loss with the lenders (oracle arbitrage). Empirically, we studied the depeg events over the last three years. 34 stablecoins and pegged tokens over USD 10M market cap depegged. In 15 depeg events, lending markets kept pricing the coin above the market, and these events caused a total loss of USD 686.8M: 66% fell on lenders who never held the coin, 27% on holders, 5% on borrowers and 2% on AMM liquidity providers. Every term of the bound is public chain state, so a coin's worst case can be computed before its depeg. Among the 30 largest of the pegged coins listed in lending markets, a fall to half of par would result in a loss from USD 291.2M (mETH) to USD 52.83B (USDT), and would cost the coin's lenders up to USD 1.05B (wstETH).",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "稳定币脱锚",
+        "预言机套利",
+        "借贷协议",
+        "DeFi"
+      ],
+      "url": "https://arxiv.org/abs/2611.41377",
+      "pdf": "https://arxiv.org/pdf/2611.41377.pdf"
+    },
+    {
+      "id": "2611.39602",
+      "title": "ZKCache: Cache Side-Channel Attacks on Zero-Knowledge Machine Learning Systems",
+      "authors": [
+        "Sen Deng",
+        "Zhibo Liu",
+        "Yuanyuan Yuan",
+        "Zheng Zhang",
+        "Shuai Wang"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用缓存侧信道从 ZKML 证明过程恢复私有模型结构，无 LLM 方法，对象是零知识证明系统。",
+      "abstract": "零知识机器学习（ZKML）让证明者在隐藏模型、输入或二者的同时，让验证者相信神经网络被正确计算。一个越来越常见的用法是把专有模型放进托管证明服务，此时架构本身就是机密资产。但零知识只保护证明文本。生成证明是普通软件，证明时的访存行为取决于本应被隐藏的模型。一个与证明者共享 CPU、没有共享内存、也没有特权性能计数器的非特权进程，可以只凭证明期间的缓存争用恢复专有架构。本文提出 ZKCache：把缓存争用测量与网络形状如何驱动证明工作的源码级模型结合起来，再用学到的轨迹证据和精确结构约束，恢复算子类型、超参数和计算图。作者在两套开源 Halo2 ZKML 系统 EZKL 和 TeleSparse 上，对 VGG16 和 ResNet-18 评估。ZKCache 对算子类型准确率 98.6%，超参数 93.2%；对 ResNet-18，83.3% 的试验恢复出完整拓扑。泄漏可以缓解：一种把形状兼容层分组的编译器防御，在端到端开销 53% 时隐藏逐层参数。ZKCache 说明：仅有文本级零知识，并不能保住模型架构秘密。",
+      "abstractEn": "Zero-knowledge machine learning (ZKML) lets a prover convince a verifier that a neural network was evaluated correctly while keeping the model, the input, or both private. A growing use case is protecting a proprietary model inside a hosted proving service, where the architecture itself is the confidential asset. Zero knowledge, however, protects only the proof transcript. Proof generation is ordinary software, and its memory-access behavior during proving depends on the model it is meant to hide. An unprivileged process that shares a CPU with the prover, with no shared memory and no privileged performance counters, can recover the proprietary architecture purely from cache contention during proof generation. Our attack, ZKCache, pairs cache-contention measurements with a source-level model of how a network's shape drives the prover's work. It combines learned trace evidence with exact structural constraints to recover operator types, their hyperparameters, and the network's computation graph. We evaluate two open-source Halo2-based ZKML systems, EZKL and TeleSparse, on VGG16 and ResNet-18. ZKCache recovers operator types with 98.6% accuracy and hyperparameters with 93.2% accuracy. For ResNet-18, it recovers the exact topology, meaning the complete operator-type sequence together with all residual connections, in 83.3% of trials. We further show that the leak is mitigable. A compiler defense that groups shape-compatible layers under a developer-specified budget hides per-layer parameters for 53% end-to-end overhead. ZKCache demonstrates that transcript-level zero knowledge does not, by itself, keep a model's architecture secret.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "零知识证明",
+        "侧信道",
+        "ZKML",
+        "缓存攻击"
+      ],
+      "url": "https://arxiv.org/abs/2611.39602",
+      "pdf": "https://arxiv.org/pdf/2611.39602.pdf"
+    },
+    {
+      "id": "2611.39610",
+      "title": "Sunk Slippage Is Not a General Cost: A Structural Census of 901 DeFi Exploit Proofs-of-Concept",
+      "authors": [
+        "Sihao Kou",
+        "Qingni Shen"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "统计 901 个 DeFi 利用 PoC 的退出结构，说明沉没滑点不是一般成本，无 LLM，对象是智能合约利用。",
+      "abstract": "给 DeFi 攻击建模成本时，必须决定如何计入攻击者挪动资金池时的价格冲击；把它当成沉没成本是常见默认，但这是否合适取决于攻击实际如何退出，而这一分布尚未被量过。作者从 DeFiHackLabs 重建 901 个概念验证利用的执行结构，报告成本模型应对准什么。在 149 起价格和预言机操纵事件中，45.6% 在同一池里挪价并退出（42.3% 在恒定乘积池，3.4% 在 Curve 稳定池）；手工标注全部 48 个单腿文件并补回静态分类器漏掉的往返后，该比例升到 51.0%。单腿记录里，10 个（21.3%）退出时不再回到被挪价的池，这才是沉没滑点存在的结构；另有 25 个（53.2%）用直接写（转账、skim、sync、donate）或记账膨胀而不是兑换来改价格，几乎没有兑换成本。因此沉没滑点只在 6.7% 的价格操纵事件里是真实成本，不是一般情况。把同一结算用到 13 起确实付过钱的事件上，5 起（38%）会被判不盈利，且每次反转都只由滑点项造成；手续费和竞争都不会翻转结论。对多数攻击，真正要紧的成本是 gas、闪电贷费和竞争；会计问题不是该收多少滑点，而是报告利润是否已经扣过各项费用。作者公开结构分类、可复现分布、静态分类器、标注手册和三次分叉执行；分类器在 30 个审计案例上的一致率为 93%。",
+      "abstractEn": "A cost model for DeFi attacks must decide how to charge the price impact an attacker incurs while moving a pool; treating it as a sunk cost is a natural default, but whether that default fits depends on how attacks actually exit, and that distribution has not been measured. We reconstruct the execution structure of 901 proof-of-concept exploits from DeFiHackLabs and report what a cost model has to be calibrated against. Among the 149 price- and oracle-manipulation incidents, 45.6% move the price and exit through the same pool (42.3% on constant-product pools, 3.4% on Curve stable pools); after hand-coding all 48 single-leg files and recovering round trips a static classifier missed, the share rises to 51.0%. Within the single-leg records, 10 (21.3%) exit without returning to the pool whose price they moved, the only structure in which sunk slippage exists; another 25 (53.2%) move the price by direct writes (token transfers, skim, sync, donate) or accounting-state inflation rather than swaps, incurring almost no swap cost. Sunk slippage is therefore a real cost in 6.7% of price-manipulation incidents, not in general. Applying the same settlement to thirteen incidents that demonstrably paid, five (38%) would be judged unprofitable, and every reversal is caused by the slippage term alone; fees and competition flip none. For most attacks the cost that matters is gas, flash-loan fees and competition, and the real accounting question is not how much slippage to charge but whether the reported profit has already had each fee deducted. We release the structural taxonomy, a reproducible distribution, the static classifier, the coding manual and three fork executions; the classifier's agreement on a 30-case audit is 93%.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "DeFi 利用",
+        "预言机操纵",
+        "滑点",
+        "攻击成本"
+      ],
+      "url": "https://arxiv.org/abs/2611.39610",
+      "pdf": "https://arxiv.org/pdf/2611.39610.pdf"
+    },
+    {
+      "id": "2611.41761",
+      "title": "Optimal Signature-Free Consensus Made Simple",
+      "authors": [
+        "Antonio J. Fernández-Pinto",
+        "Manuel Bravo",
+        "Gregory Chockler",
+        "Alexey Gotsman"
+      ],
+      "year": 2026,
+      "venue": "OPODIS 2026",
+      "abstractOneWord": "用 Uniform Adopt-Commit 做出简单且最优的无签名拜占庭共识，无 LLM，对象是共识协议。",
+      "abstract": "最近一批拜占庭容错共识协议试图尽量少用数字签名这类昂贵密码原语。这类协议实际中有吸引力：信任假设更弱，在后量子场景下仍可安全。本文考虑在部分同步模型里设计无签名拜占庭共识，并同时优化好情况延迟、消息复杂度和内存占用。此前为解决该问题提出的方案越来越复杂，例如 Information Theoretic HotStuff、TetraBFT 和 Forget-IT。作者认为这种复杂度没有必要，并提出一种模块化构造：简单、高效，且达到最优弹性。核心是新的 Uniform Adopt-Commit（UAC）抽象：在经典 Adopt-Commit 上增加快速路径以降低好情况延迟，并用一致性性质保证潜在决定被一致传播。基于 UAC 的共识协议达到最优好情况延迟 3δ、每视图通信复杂度 O(n²)，以及有界内存占用。",
+      "abstractEn": "A recent wave of Byzantine fault-tolerant consensus protocols has aimed to minimize reliance on expensive cryptographic primitives, such as digital signatures. Such protocols are attractive in practice, as they operate under minimal trust assumptions and remain secure in future post-quantum settings. We consider the problem of designing a signature-free Byzantine consensus protocol in the partial synchrony model that is efficient along three key metrics: good-case latency, message complexity, and memory consumption. The ongoing quest to address this problem has so far produced a series of increasingly complex solutions, such as Information Theoretic HotStuff, TetraBFT, and Forget-IT. We show that this complexity is unwarranted. To this end, we present a new modular construction of signature-free, optimally resilient Byzantine consensus that is both simple and efficient. At the heart of our solution is a novel abstraction of Uniform Adopt-Commit (UAC), which augments the classical Adopt-Commit with a fast path that minimizes good-case latency and a uniformity property that ensures consistent propagation of potential decisions. Our UAC-based consensus protocol ensures the optimal good-case latency of 3δ, communication complexity of O(n²) per-view, and bounded memory consumption.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "拜占庭共识",
+        "无签名",
+        "BFT",
+        "部分同步"
+      ],
+      "url": "https://arxiv.org/abs/2611.41761",
+      "pdf": "https://arxiv.org/pdf/2611.41761.pdf"
+    },
+    {
+      "id": "2611.39760",
+      "title": "Who Sets Bitcoin's Mempool Policy? Evidence from Blocks and Node Snapshots, 2024-2026",
+      "authors": [
+        "Saurabh Kumar"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用区块和节点快照度量谁在决定 Bitcoin 内存池策略，关系到闪电网络退出审查，无 LLM，对象是 Bitcoin 协议。",
+      "abstract": "每个 Bitcoin 节点和矿池都用本地内存池策略决定接受哪些未确认交易，Bitcoin Core 会在发行版里改默认值。Core 写默认、节点选择运行什么、矿池选择挖什么，但还没有研究把这三者在一整波改动上对齐定年。作者为 2024–2026 的七项改动、22 个矿池、124395 个区块定年，估计器在跑之前就固定，并对照可达节点的每日快照。估计器精确复现了 0xB10C 的首次观测，并把 Taproot 采用定到激活日。答案取决于改动给矿池带来什么。能赚钱且只需改设置时，由矿工定策略。一半算力在 Core 发布前 43 天就开始挖低于 1 sat/vB 的交易，当时还没有节点默认转发它们；采用者拿到的手续费份额是其他规则的 42 倍。保护闪电网络通道退出的四条规则几乎不赚钱，发布后 8 到 20 个月才达到一半算力。与 AntPool 模板相似的 8 个矿池里，有 7 个从未采用这些规则。大 OP_RETURN 输出在 Core 允许后 7 个月达到一半算力，此时仍有 69% 的节点不转发。对闪电网络和钱包开发者来说，Core 发布并不等于部署：它取决于少数模板构建者的升级节奏。",
+      "abstractEn": "Every Bitcoin node and mining pool decides which unconfirmed transactions to accept with a local mempool policy, and Bitcoin Core changes the defaults in its releases. Core writes the defaults, node operators choose what to run and pools choose what to mine, but no study has dated all three across a full wave of changes. We date seven changes of 2024-2026 for 22 pools across 124,395 blocks, with an estimator fixed before we ran it, and set them beside daily snapshots of reachable nodes. The estimator reproduces 0xB10C's first sightings exactly and dates Taproot adoption to its activation day. The answer depends on what a change offered pools. Where it paid and needed only a setting, miners set the policy. Half the hashrate mined sub-1 sat/vB transactions 43 days before Core's release, when no node relayed them by default. They earned adopters a share of fees 42 times that of any other rule. The four rules that protect Lightning channel exits paid almost nothing and reached half the hashrate 8 to 20 months after release. Of the 8 pools grouped with AntPool by template similarity, 7 never adopted them. Large OP_RETURN outputs reached half the hashrate 7 months after Core allowed them, while 69% of nodes still did not relay them. For Lightning and wallet developers, a Core release is not deployment: it waits on the upgrade schedules of a few template builders.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "Bitcoin",
+        "内存池策略",
+        "闪电网络",
+        "审查"
+      ],
+      "url": "https://arxiv.org/abs/2611.39760",
+      "pdf": "https://arxiv.org/pdf/2611.39760.pdf"
+    }
+  ]
+}
