@@ -1,0 +1,311 @@
+{
+  "date": "2026-12-03",
+  "papers": [
+    {
+      "id": "10.1109-tdsc.2026.3759678",
+      "title": "P²BHub: Privacy-Preserving Bidirectional Payment Channel Hubs with Variable-Amount Payments",
+      "authors": [
+        "Xiaofeng Jia",
+        "Shuyu Zheng",
+        "Pubin Jiang",
+        "Jun Shao",
+        "Ruilong Deng",
+        "Cong Wang"
+      ],
+      "year": 2026,
+      "venue": "TDSC",
+      "abstractOneWord": "提出可变金额的隐私保护双向支付通道枢纽，无 LLM，对象是区块链支付通道。",
+      "abstract": "本文提出 P²BHub，一种支持可变金额支付的隐私保护双向支付通道枢纽。公开的 Crossref 与 OpenAlex 记录没有英文摘要，IEEE 页面打不开，因此中文摘要只按标题概括主题，不补充未读到的方法或实验细节。",
+      "abstractEn": "This paper presents P2BHub, a privacy-preserving bidirectional payment channel hub that supports variable-amount payments. Crossref and OpenAlex list the TDSC early-access record without an abstract, and the IEEE page was not readable.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "支付通道",
+        "通道枢纽",
+        "隐私保护",
+        "链下支付"
+      ],
+      "url": "https://doi.org/10.1109/tdsc.2026.3759678"
+    },
+    {
+      "id": "2612.03700",
+      "title": "Secure-Miner: Improving Secure Code Generation for LLMs by Mining Secure Coding Practices",
+      "authors": [
+        "Junjie Li",
+        "Jinqiu Yang"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用多智能体从真实仓库挖掘安全编码实践，用来改进 LLM 安全代码生成，有 LLM，对象是开源函数与低资源 CWE。",
+      "abstract": "现有面向大语言模型的安全代码生成研究，大多依赖已公开的漏洞报告或合成数据来做微调，往往忽略真实软件开发里自然出现的多样安全编码实践。本文提出一个框架，自动抽取并利用野外观察到的安全实践，以增强安全代码生成，并特别关注低资源的 CWE。方法是一个多智能体系统：（1）正则智能体根据 CWE 描述动态构造安全相关模式，并用迭代反馈优化；（2）验证智能体从开源仓库中准确识别真正安全的函数；（3）精炼智能体通过简化外部依赖，抽出核心安全模式，整理成高质量数据集。",
+      "abstractEn": "Most existing research on secure code generation for Large Language Models (LLMs) heavily relies on disclosed vulnerability reports or synthetic datasets for fine-tuning. This approach frequently overlooks the diverse, secure coding practices that emerge naturally during real-world software development. This paper bridges this gap by proposing a novel framework to automatically extract and leverage secure practices observed in the wild to enhance secure code generation, with a particular focus on low-resource Common Weakness Enumerations (CWEs). Our methodology utilizes a multi-agent system consisting of: (1) a RegEx Agent that dynamically formulates security-related patterns based on CWE descriptions, optimized through an iterative feedback loop; (2) a Verification Agent that precisely identifies genuine secure functions from open-source repositories; and (3) a Refinement Agent that isolates core secure patterns by simplifying external dependencies to compile a high-quality dataset.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "安全代码生成",
+        "CWE",
+        "多智能体",
+        "编码实践"
+      ],
+      "url": "https://arxiv.org/abs/2612.03700",
+      "pdf": "https://arxiv.org/pdf/2612.03700"
+    },
+    {
+      "id": "2612.03697",
+      "title": "Fast but Forgetful: Cross-Agent KV Reuse Breaks Decision Fidelity in LLM Security Review",
+      "authors": [
+        "Gurjot Singh",
+        "Shreyas Mahajan",
+        "Ishpuneet Singh",
+        "Maninder Singh"
+      ],
+      "year": 2026,
+      "venue": "NeurIPS 2026 Workshop",
+      "abstractOneWord": "评估跨智能体 KV 缓存复用会不会改写安全审查结论，有 LLM，对象是代码漏洞审查。",
+      "abstract": "多智能体软件工程常让不同智能体在不同上下文中处理同一段程序，存在重复计算。跨上下文复用 KV 缓存可以降本，但能否保住安全关键决策并不清楚。本文将此视为推理保真问题：固定模型、代码、提示和解码配置，比较近似复用与相同输入下的精确稠密推理。在三个开权模型、533 对命中门控的执行上，KVCOMM 让 65.8% 的校验调用进入复用，平均把首 token 时间加快 2.52 倍。但近似执行会改写 40.6%–85.7% 的安全报告，并压掉 21.7%–89.5% 的稠密推理漏洞发现，新发现最多只有 5.3%。被压掉的发现大多从 FAIL 变成 NOT APPLICABLE，说明保真失败有明确方向。另一种结构不同的 KV 复用方法 CacheBlend 也出现同样的决策偏离。PrimeVul 实验进一步显示，两种机制都可能压掉对应外部标注漏洞的稠密检测。因此，跨上下文 KV 复用可以提高推理效率，同时在下游安全行为上静默改写结论。",
+      "abstractEn": "Multi-agent software engineering increasingly relies on specialized agents to generate, review, and validate code, creating redundancy when the same program is processed across different contexts. Cross-context key-value (KV) cache reuse can reduce this cost, but whether it preserves security-critical decisions remains unclear. We study this as an inference-fidelity problem by holding the model, code, prompt, and decoding configuration fixed and comparing approximate reuse against identical-input exact dense inference. Across 533 paired gate-hit executions spanning three open-weight models, KVCOMM admits 65.8% of validator calls to reuse and achieves a mean 2.52x TTFT speedup. Yet approximate execution changes 40.6-85.7% of security reports and silences 21.7-89.5% of dense vulnerability findings while creating at most 5.3% new findings. Most suppressed findings transition from FAIL to NOT APPLICABLE, revealing a strongly directional fidelity failure. A structurally distinct KV-reuse method, CacheBlend, reproduces the same pattern of decision deviation. PrimeVul experiments further show that both mechanisms can suppress dense detections corresponding to externally labeled vulnerabilities. Cross-context KV reuse can therefore improve inference efficiency while silently altering downstream security behavior.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "安全审查",
+        "KV 缓存",
+        "漏报",
+        "多智能体"
+      ],
+      "url": "https://arxiv.org/abs/2612.03697",
+      "pdf": "https://arxiv.org/pdf/2612.03697"
+    },
+    {
+      "id": "2612.01207",
+      "title": "Blocked Is Not Fixed: Validating C/C++ Spatial Out-of-Bounds Patches with Counterexamples and Runtime Evidence",
+      "authors": [
+        "Yi Chen",
+        "HaiQuan Wang",
+        "Shihao Li",
+        "Yun Bian",
+        "Zhe Cui"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用 LLM 生成反例并在宿主机侧判定，验证 C/C++ 越界补丁是否修完，有 LLM，对象是 C/C++。",
+      "abstract": "如果只因为原来的漏洞证明输入不再崩溃就接受安全补丁，会放过仍有残留路径的不完整修复。经验研究表明，LLM 漏洞验证器给出的反驳理由里，只有 14.3% 能落到源码。本文将补丁接受表述为带弃权的选择性预测，并提出 Assay：一个无需重新编译的、面向过程间 C/C++ 空间越界补丁的验证器。与难以处理结构化格式、也不做接受判定的模糊测试不同，也与信任模型反驳的评审方法不同，Assay 把 LLM 限制在隔离容器里做输入生成，判定留在宿主机。它用二进制调试与链接元数据，确定地定位未保护的高风险调用点，再跑两轮带可达性反馈的隔离会话，合成可复放的残留反例。任何能在修复后的构建上、于目标汇点稳定崩溃的输入，都判定为修复不完整；否则由宿主机根据运行时证据（基线 PoV 差异验证、补丁行覆盖、探索步数、候选函数入口）决定接受或弃权。在 24 个未见过项目、带官方 PoV 的 42 对补丁上，仅重放 PoV 会 100% 误接受不完整修复，12 CPU 小时的有种子模糊测试只检出 15.4%，而 Assay 平均检出 76.9%、误接受 12.8%、对有效补丁接受 69.0%（无假阳性）。没有官方 PoV 时，Assay 平均检出 71.8%、误接受 2.6%、接受 58.6%（无假阳性），优于静态/评审基线（误接受 15.4%–46.2%）和感知补丁的编码智能体（检出 61.5%、误接受 23.1%），四个开权模型族的单次运行误接受都不超过 7.7%。在 2024–2026 年、无 PoV 的 17 对补丁上，Assay 检出 75.0% 的不完整修复，并发现 4 个上游仍未修的零日。",
+      "abstractEn": "Accepting security patches solely because the original proof-of-vulnerability (PoV) input no longer crashes admits incomplete fixes with residual paths, yet our empirical study shows only 14.3% of refutation rationales from LLM vulnerability verifiers are source-grounded. We formulate patch acceptance as selective prediction with abstention and present Assay, a recompilation-free validator for interprocedural C/C++ spatial out-of-bounds patches. Unlike fuzzing (which struggles with structured formats and makes no acceptance decisions) and review methods trusting model refutations, Assay confines the LLM to input generation in isolated containers while retaining host-side adjudication. It uses binary debug and linkage metadata to deterministically locate unprotected high-risk call sites, then runs two isolated sessions with reachability feedback to synthesize replayable residual counterexamples. Any input reliably crashing the fixed build at the target sink yields an incomplete-fix verdict; otherwise, the host decides acceptance versus abstention from runtime evidence (baseline PoV differential validation, patch-line coverage, exploration steps, and candidate function entry). On 42 patch pairs from 24 unseen projects with official PoVs, PoV replay admits all incomplete fixes (100.0% false acceptance rate, FAR) and 12 CPU-hours of seeded fuzzing detects 15.4%, whereas Assay averages 76.9% detection, 12.8% FAR, and 69.0% valid-patch acceptance (zero false positives). Without official PoVs, Assay averages 71.8% detection, 2.6% FAR, and 58.6% acceptance (zero false positives), outperforming static/review baselines (15.4%-46.2% FAR) and a patch-aware coding agent (61.5% detection, 23.1% FAR), with single-run FAR <= 7.7% across four open-weight model families. On 17 recent pairs (2024-2026) without PoVs, Assay detects 75.0% of incomplete fixes and discovers four unfixed upstream zero-days.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "补丁验证",
+        "越界",
+        "反例",
+        "C/C++"
+      ],
+      "url": "https://arxiv.org/abs/2612.01207",
+      "pdf": "https://arxiv.org/pdf/2612.01207"
+    },
+    {
+      "id": "2612.02995",
+      "title": "Separate What from How: Repairing Static Analyzer Summaries with a Typed Repair IR",
+      "authors": [
+        "Jinbao Chen",
+        "Zixiang Zhou",
+        "Yu Zhang"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用带类型的修复中间表示约束 LLM 修改静态分析器的 API 摘要，有 LLM，对象是 Clang Static Analyzer。",
+      "abstract": "静态分析器依赖 API 摘要来建模库调用。摘要有错会导致误报，或把真缺陷藏起来。修复时必须保住摘要事实之间的依赖，自由格式的 LLM 编辑容易破坏这些依赖。本文提出 OpCraft，用反例来验证对静态分析器 API 摘要的修复。OpCraft 把 LLM 选出的编辑写成 Summary Repair IR（SRI），这是一种带类型的中间表示，把算子是否可应用、效果、依赖、绑定和顺序都写清楚。确定性后端再把 SRI 序列翻译成验证代码和分析器补丁。只有生成的代码产生了预期的分析器行为，OpCraft 才接受这次修复。作者在 Clang Static Analyzer（CSA）的单缺陷和多缺陷基准上评估。三个 LLM 上，OpCraft 对单缺陷任务的 pass@1 至少 96%，自由格式修复只有 30%–37%。多缺陷任务上仍然有效。消融表明，可靠修复需要带类型的可应用性、效果和依赖语义，而不是只检查输出模式。由已接受 SRI 序列生成的 CSA C++ 补丁候选，能通过逐任务 LLVM 验证和完整 CSA 回归套件。",
+      "abstractEn": "Static analyzers rely on API summaries to model library calls. Flawed summaries can cause false alarms or hide real bugs. Repairing them requires preserving dependencies among summary facts, which free-form LLM edits can violate. We present OpCraft, a system that uses counterexamples to validate repairs to static-analyzer API summaries. OpCraft expresses LLM-selected edits in Summary Repair IR (SRI), a typed intermediate representation that makes operator applicability, effects, dependencies, bindings, and ordering explicit. Deterministic backends translate SRI sequences into validation code and analyzer patches. OpCraft accepts a repair only when the generated code produces the expected analyzer behavior. We evaluate OpCraft on single-defect and multi-defect benchmarks for the Clang Static Analyzer (CSA). Across three LLMs, OpCraft repairs at least 96% of single-defect tasks at pass@1, compared with 30% to 37% for free-form repair. It also remains effective on multi-defect tasks. Ablations show that reliable repair requires typed applicability, effects, and dependency semantics beyond output schema checks. CSA C++ patch candidates generated from accepted SRI sequences pass both per-task LLVM validation and the full CSA regression suite.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "静态分析",
+        "API 摘要",
+        "Clang",
+        "修复"
+      ],
+      "url": "https://arxiv.org/abs/2612.02995",
+      "pdf": "https://arxiv.org/pdf/2612.02995"
+    },
+    {
+      "id": "2612.01099",
+      "title": "Canopy: Automatic Symbolic Verification for Large-Scale Security Protocols",
+      "authors": [
+        "Ziyu Mao",
+        "Minghao Li",
+        "Daqian Ding",
+        "Xudong Sun",
+        "Yiming Qiu"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用编码智能体驱动 Tamarin 自动完成安全协议符号证明，有 agent，对象是 5G、WPA2、iMessage 等协议。",
+      "abstract": "符号协议验证一般不可判定。即便有 Tamarin 这类自动验证器，搜索卡住时仍需要专家提供证明引导，也就是搜索启发式和辅助引理。本文提出 Canopy，一个让编码智能体自动完成 Tamarin 验证的 agent 系统。给定协议模型和目标性质，Canopy 自动产出机器可检查的证明，覆盖源引理构造、辅助引理发现和证明搜索。核心做法是把 Tamarin 的交互模式从调试辅助变成完成证明的主路径，也就是把 Tamarin 当成由智能体驱动的交互定理证明器。为此 Canopy 提供：（1）面向智能体的接口，把证明状态暴露成结构化数据，让智能体用紧凑查询语言取证明上下文并应用策略；（2）异步协调器，安全地并发执行独立证明动作，让智能体推理与 Tamarin 后端计算重叠。作者在 22 个协议模型、141 条目标性质上评估，包括 5G AKA、5G 切换、SPDM、WPA2 和 Apple iMessage PQ3 等难例。Canopy 在合计 41.2 小时内验证了全部 141 条性质；历史上验证最难的协议往往需要专家数周到数月。据作者所知，此前没有方法展示过对同等复杂度安全协议的全流程证明自动化。Canopy 也揭示了困难 Tamarin 证明是如何形成的。基于这一理解，作者把反复出现的辅助引理模式整理成分类，并用案例追踪一条困难证明的推理过程。",
+      "abstractEn": "Symbolic protocol verification is undecidable in general. Therefore, even with automated verifiers such as Tamarin, hard proofs still require experts to provide proof guidance, i.e., search heuristics and helper lemmas, whenever automated proof search stalls. We present Canopy, an agentic system that enables coding agents to automate verification in Tamarin. Given a protocol model and a target property, Canopy automatically produces a machine-checked proof, covering source lemma construction, helper lemma discovery, and proof search. Our key insight is to turn Tamarin's interactive mode from a debugging aid into the primary means of completing proofs, i.e., to use Tamarin as an interactive theorem prover driven by an agent. To this end, Canopy provides (1) an agent-native interface that exposes the proof state as structured data and lets the agent retrieve proof context and apply proof tactics through a compact query language, and (2) an asynchronous coordinator that executes independent proof actions concurrently and safely, overlapping the agent's reasoning with Tamarin's backend computation. We evaluate Canopy on a comprehensive set of 22 protocol models and 141 target properties, including state-of-the-art, challenging ones such as 5G AKA, 5G Handover, SPDM, WPA2, and Apple's iMessage PQ3. Canopy verifies all 141 target properties in a total of 41.2 hours, whereas verifying the most challenging protocols historically required weeks to months of expert effort. To the best of our knowledge, no prior approach has demonstrated automation of the full proof process for security protocols of comparable complexity. Canopy also offers insight into how challenging Tamarin proofs are developed. Building on this understanding, we organize recurring helper-lemma patterns into a taxonomy and use a case study to trace the reasoning behind a challenging proof.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "协议验证",
+        "Tamarin",
+        "编码智能体",
+        "形式化证明"
+      ],
+      "url": "https://arxiv.org/abs/2612.01099",
+      "pdf": "https://arxiv.org/pdf/2612.01099"
+    },
+    {
+      "id": "2612.03557",
+      "title": "Living-off-the-Agent: Enforcing MCP-to-Kernel Capability Boundaries",
+      "authors": [
+        "Jeremy Canale",
+        "Fabien Soulis"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "在 Linux eBPF 和 Windows 上监控 MCP 调用到内核能力边界，针对编码智能体，对象是操作系统。",
+      "abstract": "经 Model Context Protocol（MCP）接入的自主编码智能体会起 shell、跑测试、改配置、开网络套接字，在终端检测与响应（EDR）看来，正常软件工程很像事后利用。本文将 Living-off-the-Agent（LotA）攻陷形式化，并区分两类：Class-I 跨边界攻击（无依据读秘密、持久化写入、异步子进程或 IPC 逃逸、休眠规则触发，可在操作系统和协议层观察）和 Class-II 信封内语义攻击（在已授权文件里的逻辑缺陷、经已批准端点夹带数据）。作者提出 LotAGuard，一个亚毫秒级跨层运行时监控器，面向 Linux eBPF 和 Windows Sysmon/ETW，包含三个机制：（1）可跨进程化身、内存有界的因果归因，把 MCP 工具调用连到操作系统进程树，覆盖响应后逃逸、快速 PID 复用、延迟服务端任务和数周在线，并配以按稀有度加权的契约和三档处置；（2）hunk-blame 差分谱系，跟踪持久规则文件（CLAUDE.md、.cursorrules）而不让污点爆炸；（3）任务级评估，避免成对操作系统的伪重复。在原文 AgentDojo 和 InjecAgent 基准上，LotAGuard 检出全部 Class-I 攻击（16/16）且无假阳性，Class-II 语义编辑（0/4）按设计落在其操作系统信封之外。在 100 个 SWE-bench Verified 工程任务上，LotAGuard 无阻断性假阳性，加问提示占 1%，14 天浸泡驻留状态低于 15 KB，并在真实开源仓库上明显优于签名 EDR、全图溯源和只看参数的守卫；同时也划出自适应语义规避仍需跨会话流门和代码差分审查的边界。",
+      "abstractEn": "Autonomous coding agents connected via the Model Context Protocol (MCP) routinely spawn shells, run test suites, edit configuration files, and open network sockets, making normal software engineering look like post-exploitation activity to Endpoint Detection and Response (EDR) tools. We formalize Living-off-the-Agent (LotA) compromises and establish a clear boundary between Class-I cross-boundary attacks (ungrounded secret reads, persistence writes, asynchronous child or IPC escapes, and dormant rule triggers observable at the OS and protocol layers) and Class-II in-envelope semantic attacks (logic bugs in authorized files and data piggybacking over approved endpoints). We present LotAGuard, a sub-millisecond cross-layer runtime monitor for Linux eBPF and Windows Sysmon/ETW built around three mechanisms: (1) incarnation-safe, memory-bounded causal attribution linking MCP tool calls to OS process trees across post-response escapes, rapid PID recycling, deferred server tasks, and multi-week uptime, paired with rarity-weighted contracts and three-tier dispositions; (2) hunk-blame differential lineage tracking persistent rule files (CLAUDE.md, .cursorrules) without taint explosion; and (3) task-level evaluation avoiding paired-OS pseudo-replication. Across verbatim AgentDojo and InjecAgent benchmarks, LotAGuard detects all Class-I attacks (16/16) with zero false positives while leaving Class-II semantic edits (0/4) outside its OS envelope by design. Across 100 SWE-bench Verified engineering tasks, LotAGuard incurs zero blocking false positives and 1% step-up prompts, keeps resident state under 15 KB over a 14-day soak, and substantially outperforms signature EDR, whole-graph provenance, and argument-only guards on real open-source repositories, while delineating where cross-session flow gates and code-diff review are required for adaptive semantic evasions.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "MCP",
+        "内核边界",
+        "编码智能体",
+        "运行时监控"
+      ],
+      "url": "https://arxiv.org/abs/2612.03557",
+      "pdf": "https://arxiv.org/pdf/2612.03557"
+    },
+    {
+      "id": "2612.03586",
+      "title": "Right Intent, Malicious Action: Intent-Bound Authorization for Model Context Protocol Tool Calls",
+      "authors": [
+        "Ridwan Amure",
+        "Precious Sanni"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "给 MCP 工具调用绑定用户任务护照并用本地模型检查是否跑题，有 LLM，对象是 MCP 智能体。",
+      "abstract": "LLM 智能体如果听从藏在工具结果里的指令，就可能滥用它本被授权调用的工具。MCP 授权挡不住这一点，因为它只在发令牌时决定客户端能调哪些工具，看不到用户要做的任务。本文将每次调用绑定到该任务。受信任的签发方签署一份按任务的护照，列出允许的工具和资源；MCP 代理 SemFW 拒绝护照外的调用，再问本地模型（检查器）其余调用是否服务于该任务，并把标出的高风险调用交给已认证的人。在固定语料上，护照检查拦住了所有测试过的范围与资源提升；检查器把范围内滥用的攻击成功率从 100% 降到至多 4.2%，同时放行 85.3%–88.2% 的良性调用。两种已有防御要么过严要么过宽。在 AgentDojo 的多步会话里，一旦代理跟踪目的参数来自何处，Gemma 检查器的误报从 32.4% 降到 6.9%。Tamarin 协议验证器中的模型证明了已签发护照的认证签发、约束和批准完整性，并表明标准持有证明若不覆盖请求体，就可以用观察到的证明去授权另一次调用。因此，在协议边界按任务检查调用可以补充模型层防御，前提是策略正确。已签发护照会不会让智能体把干净任务做完，仍未测试。",
+      "abstractEn": "An LLM agent that follows instructions hidden in a tool result can misuse a tool it is authorized to call. Model Context Protocol (MCP) authorization does not prevent this, because it decides at token issuance which tools a client may call and never sees the task the user asked for. We bind each call to that task. A trusted issuer signs a per-task passport listing the permitted tools and resources; SemFW, an MCP proxy, rejects any call outside the passport, asks a local model, the inspector, whether the remaining calls serve the task, and sends flagged high-risk calls to an authenticated human. On a fixed corpus, the passport checks stopped every tested scope and resource escalation, and the inspector cut attack success on in-scope misuse from 100% to at most 4.2% while passing 85.3-88.2% of benign calls. Two prior defenses were either too strict or too permissive. In multi-step sessions from the AgentDojo benchmark, the Gemma inspector's false alarms fell from 32.4% to 6.9% once the proxy tracked where destination arguments came from. A model in the Tamarin protocol verifier proves authenticated issuance, confinement and approval integrity for an issued passport, and shows that a standard proof of possession, which does not cover the request body, lets an observed proof authorize a different call. Checking calls against the task at the protocol boundary can thus complement model-level defenses, provided the policy is correct. Whether issued passports let agents finish clean tasks is still untested.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "MCP",
+        "授权",
+        "工具调用",
+        "任务绑定"
+      ],
+      "url": "https://arxiv.org/abs/2612.03586",
+      "pdf": "https://arxiv.org/pdf/2612.03586"
+    },
+    {
+      "id": "2612.03456",
+      "title": "SoK: Trust Boundaries Between Agent Commerce Protocols and Crypto Wallets",
+      "authors": [
+        "Shengwei You",
+        "Aditya Joshi",
+        "Andrey Kuehlkamp",
+        "Jarek Nabrzyski"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "梳理智能体支付协议与加密钱包之间的信任边界，有 agent，对象是稳定币钱包与链上转账。",
+      "abstract": "当 AI 智能体代人付款时，Google 的 Agent Payments Protocol（AP2）、Agentic Commerce Protocol（ACP）、Visa 的 Trusted Agent Protocol（TAP）和 Coinbase 的 x402 等商务协议承载购买批准，其中写有商户和价格。加密钱包随后签署一笔稳定币转账，其中写有地址和代币数量。作者问：钱转出去之前，有没有任何一方核对这两者是否一致。他们把收款人、金额等支付事实称为已绑定，当有权限的一方声明它、每次交接都保存或检查它、并且在转账前无法被改掉；审计记录还需要独立见证。做不到的事实则是未绑定、未观察、过期或无见证。在 6 种协议组合、41 份精确版本的规范和代码文件上，29 项事实分类里只有 4 项是已绑定的，而且四种携带收款地址的组合都没有绑定该地址。在 AP2×x402 样例中，代码库从用户授权里丢掉了商户收款地址；在签名前停下的合成检查中，选定的提供方代码准备的是配置好的地址和固定金额。阅读文件前记录的预测认为，另外 22 个 x402 scheme 文件里有 20 个把收款人留给服务器。201 条文献与事件条目中，139 条能归入这四类失败。本地测试包括 4096 个收款人门控案例和 3456 次模型判定：确定性比较能拒绝不匹配的收款人，而模型判定即便拿到已批准收款人，仍会漏掉部分替换。作者给出一份含 11 项检查的候选符合性配置。",
+      "abstractEn": "When an AI agent pays on a person's behalf, commerce protocols such as Google's Agent Payments Protocol (AP2), the Agentic Commerce Protocol (ACP), Visa's Trusted Agent Protocol (TAP), and Coinbase's x402 carry the purchase approval, which names a merchant and a price. A crypto wallet then signs a stablecoin transfer, which names an address and a token amount. We ask whether any party checks that the two match before money moves. We call a payment fact, such as the payee or the amount, bound when a party with authority states it, each hand-off preserves or checks it, and it cannot change before the transfer; an audit record also needs an independent witness. A fact that fails is unbound, unobserved, stale, or unwitnessed. Across 6 protocol combinations from 41 specification and code files at exact versions, only 4 of 29 fact classifications are bound, and none of the four combinations that carry a payee address binds it. In the AP2 x402 sample, the code library drops the merchant's payee address from the user's mandate; in synthetic checks that stopped before signing, selected provider code prepared a configured address and a fixed amount instead. A prediction recorded before reading the files found that 20 of 22 further x402 scheme files leave the payee to the server. Of 201 literature and incident entries, 139 fit one of the four failures. Local tests with 4096 recipient-gate cases and 3456 model judgments show that deterministic comparison rejects mismatched recipients, while model judges still miss some substitutions even when given the approved payee. We provide a candidate conformance profile of eleven checks.",
+      "topics": [
+        "C-chain"
+      ],
+      "aliases": [
+        "钱包",
+        "智能体支付",
+        "信任边界",
+        "稳定币"
+      ],
+      "url": "https://arxiv.org/abs/2612.03456",
+      "pdf": "https://arxiv.org/pdf/2612.03456"
+    },
+    {
+      "id": "2612.04147",
+      "title": "Assessing the Robustness of LLM-Based Oracles for Blockchain-Based Services",
+      "authors": [
+        "Gianluca Di Paola",
+        "Alessandro Vitobello",
+        "Elisabetta Di Nitto",
+        "Giovanni Quattrocchi"
+      ],
+      "year": 2026,
+      "venue": "ICSOC 2026",
+      "abstractOneWord": "评估基于 LLM 的区块链预言机在协同少数派攻击下是否稳健，有 LLM，对象是链上预言机。",
+      "abstract": "基于区块链的服务依赖预言机把外部信息写进链上执行。已有工作主要研究基于投票、声誉和真相发现的人工去中心化预言机，最近一条线则探索用 LLM 预言机回答复杂自然语言查询。这类系统按语义相似度聚合来自不同 LLM 节点的文本回答。它们在协同少数派攻击下是否稳健，仍基本没有研究。本文在恶意节点生成事实错误但语义一致回答的场景下评估代表性 LLM 预言机 C-LLM。语义聚合奖励的是一致而不是真实，因此协同回答可能比多样的诚实输出更有可信度。跨 LLM 族、解码设置、节点比例和请求类型，结果表明协同恶意节点会降低服务稳健性，并获得持续的可信度主导。与现有人工预言机对比后，作者指出需要对回答生成加以控制，并需要可验证推理。",
+      "abstractEn": "Blockchain-based services rely on oracles to incorporate external information into on-chain execution. While the literature has mainly studied human-based decentralized oracles based on voting, reputation, and truth discovery, a recent research line explores LLM-based oracles for answering complex natural-language queries. The resulting systems aggregate textual responses from different LLM-enabled nodes through semantic similarity. However, their robustness against coordinated minority attacks remains largely unexplored. In this paper, we evaluate C-LLM, a representative LLM-based oracle, under scenarios in which malicious nodes generate factually incorrect but semantically consistent responses. Since semantic aggregation rewards agreement rather than truth, coordinated responses may gain credibility over diverse honest outputs. Across LLM families, decoding settings, node ratios, and request types, our results show that coordinated malicious nodes can reduce service robustness and gain persistent credibility dominance. Comparison with state-of-the-art human-based oracles highlights the need for controls over response generation and verifiable inference.",
+      "topics": [
+        "C-chain"
+      ],
+      "aliases": [
+        "预言机",
+        "LLM",
+        "协同攻击",
+        "链上服务"
+      ],
+      "url": "https://arxiv.org/abs/2612.04147",
+      "pdf": "https://arxiv.org/pdf/2612.04147"
+    },
+    {
+      "id": "2026-3125",
+      "title": "Dynamic Distributed Key Generation for Schnorr-based Threshold Signatures",
+      "authors": [
+        "Will Wang",
+        "Syh-Yuan Tan",
+        "Ryan Chow",
+        "Chanson Chan",
+        "Martin Zhao"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "为 Schnorr 门限签名设计可增减签名者并改门限的动态分布式密钥生成，无 LLM，对象是区块链门限签名。",
+      "abstract": "门限签名广泛用于区块链应用和分布式系统，以支持对签名的分布式控制。现有 Schnorr 方案通常假定签名者集合固定，签名者加入或离开的动态环境适应性不足。本文提出动态分布式密钥生成（DDKG）协议，能高效支持签名者增减，并在每个周期灵活更新门限，同时保持共享私钥和对应的联合公钥。作者用该 DDKG 实例化 FROST2+，并在带主动刷新的 DKG 设定下，于随机预言机模型、一更多离散对数（OMDL）假设中证明其 TS-SUF-4 安全，即 PRTS-SUF-4。",
+      "abstractEn": "Threshold signatures are widely used in blockchain applications and distributed systems to support distributed control over signing. Existing Schnorr-based schemes assume a fixed signer set, which limits adaptability in dynamic environments where signers may join or leave. We introduce a dynamic distributed key generation (DDKG) protocol that efficiently supports signer additions and removals, and flexibly updates the threshold at each epoch while preserving the shared secret key and corresponding joint public key. We use the proposed DDKG to instantiate FROST2+ and prove its TS-SUF-4 security in the DKG setting with proactive refresh, namely PRTS-SUF-4, in the random oracle model under the one-more discrete logarithm (OMDL) assumption.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "门限签名",
+        "分布式密钥生成",
+        "Schnorr",
+        "FROST"
+      ],
+      "url": "https://eprint.iacr.org/2026/3125",
+      "pdf": "https://eprint.iacr.org/2026/3125.pdf"
+    },
+    {
+      "id": "2611.37502",
+      "title": "From Architectural Traces to Conditional Key-Recovery Bounds for Deterministic secp256k1 ECDSA",
+      "authors": [
+        "Ilia Prosianoi"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "分析 AArch64 上 Bitcoin Core 确定性 ECDSA 的指令与地址轨迹能否帮助恢复密钥，无 LLM，对象是 secp256k1 钱包签名。",
+      "abstract": "RFC 6979 通过 HMAC_DRBG，从签名密钥 d 和 32 字节摘要 h 导出 ECDSA 随机数。先前工作（arXiv:2611.18449）分离了 Z_n* 上多查询不可伪造性的假设 A*，并在理想压缩模型中把 A* 归约到带签名预言机的离散对数。本文问：在固定摘要 h、一条 low-s 签名 (r,s)，以及对 (d,h,z) 的先验 J 下，观察 AArch64 secp256k1 签名器的指令与内存地址轨迹 T，何时有助于恢复 d。对钉死的 Bitcoin Core v0.14.0 AArch64 构建，SLEIGH p-code 和 Z3 证明把至多 H 次尝试的运行划分成 M_H = 2(4^H-1)/3 个轨迹模板（当 h ≡ 0 (mod n) 时为 3^H-1）。在 secp256k1 均匀随机数下，T 可从 (r,s) 公开模拟，直到 H=2 时 E_J[q_X^H] < 1.395·10^{-77}。相对无签名恢复 S_Q^{native}，作者为 s 的 b 比特视图、验证点视图 (Q,r,T_ver) 以及两阶段有界次数多项式求解器给出 Lean 4 归约；元归约和 (n-1)/(2n) 可提升性测试排除了随机对称坐标表。转到 HMAC_DRBG 后，问题归约到随机数前缀不可区分（LR-PRF_Q）；在理想压缩下，它经 256 q_f 次密钥检查归约到 S_Q^{native,IC}，不需要签名预言机，也没有 (n-1)/|D_j| 损失，初始化后拆成 2 查询和 3 查询 HMAC-PRF 混合。物理侧信道、历史归因、一般全 s 本地归约，以及固定 SHA-256 初始化界仍未解决。",
+      "abstractEn": "RFC 6979 derives the ECDSA nonce from the signing key d and the 32-byte digest h via HMAC_DRBG. Earlier work (arXiv:2611.18449) isolated the assumption A* for multi-query unforgeability on Z_n* and reduced A* in the ideal-compression model to discrete logarithm with a signing oracle. Here we ask when the instruction and memory-address trace T of an AArch64 secp256k1 signer, observed with one low-s signature (r,s) on a fixed digest h under a prior J on (d,h,z) — such as D_j = [2^{j-1},2^j), where H(d|Q)=0 and restriction from Z_n* loses (n-1)/|D_j| ≈ 2^{257-j} — helps recover d. For a pinned AArch64 build of Bitcoin Core v0.14.0, SLEIGH p-code and Z3 proofs partition runs of at most H attempts into M_H = 2(4^H-1)/3 trace templates (3^H-1 when h ≡ 0 (mod n)). Under uniform nonces on secp256k1, T is publicly simulable from (r,s) up to E_J[q_X^H] < 1.395·10^{-77} at H=2. Relative to signature-free recovery S_Q^{native}, we prove Lean 4 reductions for b-bit views of s, verification-point views (Q,r,T_ver), and two-stage bounded-degree polynomial solvers; meta-reductions and a (n-1)/(2n) liftability test rule out random symmetric coordinate tables. Passing to HMAC_DRBG reduces to nonce-prefix indistinguishability (LR-PRF_Q), which under ideal compression reduces to S_Q^{native,IC} via 256 q_f key checks with no signing oracle and no (n-1)/|D_j| loss, and after initialization splits into 2- and 3-query HMAC-PRF hybrids. Physical side channels, historical attribution, general full-s native reductions, and fixed-SHA-256 initialization bounds remain open.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "ECDSA",
+        "secp256k1",
+        "密钥恢复",
+        "Bitcoin Core"
+      ],
+      "url": "https://arxiv.org/abs/2611.37502",
+      "pdf": "https://arxiv.org/pdf/2611.37502"
+    }
+  ]
+}
