@@ -1,0 +1,330 @@
+{
+  "date": "2026-12-09",
+  "papers": [
+    {
+      "id": "10.1109-tdsc.2026.3760777",
+      "title": "Blockchain Phishing: EIP-7702 Attacks in Delegated Accounts",
+      "authors": [
+        "Minfeng Qi",
+        "Qin Wang",
+        "Ruiqiang Li",
+        "Tianqing Zhu",
+        "Shiping Chen",
+        "Wanlei Zhou"
+      ],
+      "year": 2026,
+      "venue": "TDSC",
+      "abstractOneWord": "分析 EIP-7702 委托授权如何被钓鱼成持久接管账户，无 LLM，对象是以太坊委托账户。",
+      "abstract": "EIP-7702 引入基于委托的授权：外部账户（EOA）只需认证一次授权元组，之后的调用都会转到任意委托代码。本文指出，这种设计带来一类新的钓鱼：攻击者不必骗用户逐笔签名交易，只要诱使其签下一份授予无条件和持久执行权的授权元组，就能接管账户。受控实验找出三条可靠触发路径：用户驱动、攻击者驱动、协议触发，均可导致账户被完全接管并抽空资产。作者还给出两个扩展攻击面。其一，ERC-4337 的 EntryPoint 管道可在受害者不再参与的情况下远程、反复激活委托代码。其二，与链无关的授权模式允许在独立网络之间做类似重放的妥协。本文还给出以太坊主网上 EIP-7702 使用情况的首次实证测量：分析超过 15 万条授权与执行事件，涉及 2.6 万个地址和数百个委托合约。结果显示授权高度集中，由少数与犯罪活动相关、并在事件中反复复用的合约族主导；对应损失数据表明已有大量 ETH、ERC-20 代币和 NFT 被盗。这些结果说明该攻击面不仅是理论上的，而且已在规模上被利用。文末提出协议层防御，以缓解 EIP-7702 引入的钓鱼向量。",
+      "abstractEn": "EIP-7702 introduces a delegation-based authorization mechanism that allows an externally owned account (EOA) to authenticate a single authorization tuple, after which all subsequent calls are routed to arbitrary delegate code. We show that this design enables a qualitatively new class of phishing attacks: instead of deceiving users into signing individual transactions, an attacker can induce a victim to sign a single authorization tuple that grants unconditional and persistent execution control over the account. Through controlled experiments, we identify three reliable trigger pathways: user-driven, attacker-driven, and protocol-triggered. Each can lead to full account takeover and complete asset drainage. We further propose two extended attack surfaces. First, ERC-4337's EntryPoint pipeline enables remote and repeated activation of the delegated code without further victim involvement. Second, the chain-agnostic authorization mode permits replay-like compromises across independent networks. We also present the first empirical measurement of EIP-7702 usage on Ethereum mainnet. Analyzing over 150k authorization and execution events involving 26k addresses and hundreds of delegator contracts, we assess the protocol's real-world footprint. Our findings show that EIP-7702 authorizations are highly centralized, dominated by a small number of contract families linked to criminal activity and repeatedly reused across incidents. Corresponding loss data reveals substantial theft of ETH, ERC-20 tokens, and NFTs. These results provide practical evidence that the attack surface is not merely theoretical, but is already being exploited at scale. We conclude by proposing protocol-level defenses to mitigate the phishing vector introduced by EIP-7702.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "EIP-7702",
+        "账户抽象",
+        "钓鱼",
+        "委托授权"
+      ],
+      "url": "https://doi.org/10.1109/tdsc.2026.3760777"
+    },
+    {
+      "id": "10.1109-tdsc.2026.3758628",
+      "title": "From Commit to Unlock Proof: A Unified Framework for PBFT-Family Protocols",
+      "authors": [
+        "Chenyu Zhang",
+        "Haochen Ren",
+        "Geao Yue",
+        "Xiulong Liu",
+        "Keqiu Li"
+      ],
+      "year": 2026,
+      "venue": "TDSC",
+      "abstractOneWord": "用锁与解锁证明统一刻画 PBFT 族共识并支持动态切换，无 LLM，对象是拜占庭共识协议。",
+      "abstract": "拜占庭容错（BFT）共识要在副本出现任意故障时仍保持一致。本文研究 PBFT 族协议：部分同步、基于视图、由领导者驱动，通过顺序投票阶段上的法定人数证书来确认区块，例如 PBFT、Tendermint、HotStuff 及其 happy-path 变体。这些协议在视图更换和投票机制上不同，正确性论证通常是基于提交的、复杂且协议相关的。作者把它们改写成三种等价刻画：基于提交、基于锁、基于解锁。基于锁的刻画把加锁当作提交背后与协议无关的不变量；基于解锁的刻画用解锁证明（ULP）把协议验证拆成可复用的可靠性，以及协议相关的可构造性。基于这种等价，作者建立统一框架：ULP 库、在共同骨架上实例化协议，以及跨视图组合。该框架在形式上支持动态协议切换，因为跨视图状态只是与协议无关的锁状态。Go 实现约 3500 行共享代码，每个协议约 20 行；在六个协议上的实验显示可扩展性、弹性和响应性符合预期，相对原生 PBFT 和 HotStuff 的开销可忽略，并能在环境变化时运行时切换。",
+      "abstractEn": "Byzantine Fault Tolerant (BFT) consensus ensures consistency among replicas despite arbitrary failures. This paper studies PBFT-family protocols: partially synchronous, view-based, leader-driven protocols that certify blocks through quorum certificates over sequential voting phases, such as PBFT, Tendermint, HotStuff, and their happy-path variants. Although these protocols differ in view-change and voting mechanisms, their correctness arguments are typically commit-based, complex, and protocol-specific. We reformulate them through three equivalent characterizations: commit-based, lock-based, and unlock-based. The lock-based characterization identifies locking as the protocol-independent invariant underlying commitment, while the unlock-based characterization uses Unlock Proofs (ULP) to reduce protocol verification to reusable Soundness and protocol-specific Constructibility. Based on this equivalence, we build a unified framework with a ULP library, protocol instantiation over a common skeleton, and protocol composition across views. This framework formally enables dynamic protocol switching because the cross-view state is only the protocol-independent lock state. Our Go implementation uses about 3,500 lines of shared code and about 20 lines per protocol; experiments on six protocols show expected scalability, resilience, and responsiveness, negligible overhead compared with native PBFT and HotStuff, and runtime switching under changing environments.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "PBFT",
+        "BFT 共识",
+        "HotStuff",
+        "形式化验证"
+      ],
+      "url": "https://doi.org/10.1109/tdsc.2026.3758628"
+    },
+    {
+      "id": "10.1007-s10664-026-10884-6",
+      "title": "VulScope: Software vulnerability detection via local context analysis and verification",
+      "authors": [
+        "Hyunjun Kim",
+        "Younghan Lee",
+        "Woorim Han",
+        "Subin Yun",
+        "Kang-Won Lee",
+        "Yunheung Paek"
+      ],
+      "year": 2026,
+      "venue": "EMSE",
+      "abstractOneWord": "用代码语言模型结合局部上下文和相似函数核验来做漏洞检测，有 LLM，对象是传统软件函数。",
+      "abstract": "检测软件漏洞对保护现代软件生态很关键。传统静态和动态分析误报高、人工成本大，难以用于大型复杂代码库。预训练代码语言模型（CLM）能同时抓住代码的结构和语义，在漏洞检测上表现出潜力。但常用数据集如 BigVul 和 CVEfixes 多为随机抽样，重复多，对漏洞相关特征强调不足，微调后的模型容易过拟合表层句法，而不是学到真正指示漏洞的语义模式。本文提出 VulScope，显式建模与安全相关的代码修改，以增强现有漏洞检测 CLM。方法有两部分：（1）局部上下文分析（LCA），训练时用上下文切片、推理时用滑动窗口，捕捉细粒度局部代码模式；（2）代码相似性核验（CSV），把可疑片段与已知漏洞函数和已修补函数组成的库比较，以降低误报。实验表明 VulScope 能稳定提升检测效果，在成对数据集上达到当时最好结果，包括 PrimeVul，以及从提交历史抽出漏洞-补丁函数对后构造的成对 CVEfixes。",
+      "abstractEn": "Detecting software vulnerabilities is critical for securing modern software ecosystems. Traditional methods, such as static and dynamic analysis, often yield high false-positive rates and demand substantial manual effort, limiting their applicability to large and complex codebases. Recent advances in pre-trained code language models (CLMs) have shown strong potential by effectively capturing both structural and semantic features of code for vulnerability detection. However, widely used vulnerability detection datasets, e.g., BigVul and CVEfixes, consist of randomly sampled code instances, often with many duplicates, and make insufficient emphasis on vulnerability-related features. Consequently, CLMs fine-tuned on these datasets may overfit to superficial syntactic features rather than learning deeper semantic patterns that are indicative of actual vulnerabilities. In this paper, we propose VulScope, which explicitly models security-relevant code modifications to augment the capabilities of existing vulnerability detection CLMs. VulScope integrates two key techniques: (1) Local Context Analysis (LCA), which enhances the learning of security-critical changes by employing context slicing during training and utilizing a sliding window approach during inference to capture fine-grained local code patterns; and (2) Code Similarity Verification (CSV), which refines model predictions by comparing suspicious code segments against a database composed of known vulnerable and patched functions, thereby effectively reducing false positives. Experimental results demonstrate that VulScope consistently improves vulnerability detection performance, achieving state-of-the-art results on paired datasets, including PrimeVul and a paired version of CVEfixes constructed by extracting vulnerable-patched function pairs from commit histories.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "漏洞检测",
+        "代码语言模型",
+        "局部上下文",
+        "误报过滤"
+      ],
+      "url": "https://doi.org/10.1007/s10664-026-10884-6"
+    },
+    {
+      "id": "2612.13651",
+      "title": "ARGOT: Detecting Zero-Day Vulnerabilities via Natural-Language Intermediate Representation",
+      "authors": [
+        "Zhijie Liu",
+        "Xinyou Huang",
+        "Linxi Jiang",
+        "Haotian Luo",
+        "Zhiqiang Lin"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用自然语言中间表示引导智能体在开源仓库里挖零日漏洞，有 LLM，对象是开源软件仓库。",
+      "abstract": "大语言模型智能体正在改变自动漏洞发现：它们能理解代码语义，像人一样做审计。现有基于 LLM 的方法还不太会把安全知识和推理灵活用到目标仓库上，不少复杂漏洞因此漏掉。本文提出 ARGOT，一种面向智能体的漏洞发现范式。ARGOT 引入自然语言中间表示（NLIR），把已知漏洞和仓库上下文统一起来，指导整个发现过程。在这一层上，ARGOT 把具体程序语义与一般漏洞知识接起来，使智能体能按不同漏洞场景调整推理、构造新的攻击链，并找出现有方法忽略的复杂漏洞。在 100 个流行开源仓库上评估，ARGOT 发现数百个此前未知的漏洞并已报告给开发者，在多种骨干模型上都优于现有方法。用 Claude Opus 5 时，在 30 个仓库的子集上，发现的漏洞也多于领先的网络安全模型 Model X。",
+      "abstractEn": "Large language model (LLM) agents are reshaping automated vulnerability discovery, as they can understand code semantics to audit like human experts. However, existing LLM-based approaches are less capable of flexibly applying their security knowledge and reasoning to target repositories, leaving many sophisticated vulnerabilities undetected. In this paper, we propose ARGOT, a new paradigm for agentic vulnerability discovery. Specifically, ARGOT introduces a natural-language intermediate representation (NLIR) that unifies known vulnerabilities and the repository context to guide the entire discovery process. On this unified layer, ARGOT bridges concrete program semantics with general vulnerability knowledge, so that agents can adapt their reasoning to diverse vulnerability scenarios, construct new attack chains, and uncover sophisticated vulnerabilities overlooked by existing approaches. Evaluated on 100 popular open-source repositories, ARGOT detects hundreds of previously unknown vulnerabilities, which we have reported to their developers, and consistently outperforms state-of-the-art approaches across backbone models. With Claude Opus 5, it also detects more vulnerabilities than Model X, a leading cybersecurity model, on a subset of 30 repositories.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "零日漏洞",
+        "智能体审计",
+        "自然语言中间表示",
+        "仓库级发现"
+      ],
+      "url": "https://arxiv.org/abs/2612.13651",
+      "pdf": "https://arxiv.org/pdf/2612.13651"
+    },
+    {
+      "id": "2612.13578",
+      "title": "Rethinking LLM-based Web Vulnerability Scanning with Bounded Agency",
+      "authors": [
+        "Gianluca De Stefano",
+        "Aleksei Stafeev",
+        "Prerak Mittal",
+        "Tim Recktenwald",
+        "Davide Bombelli",
+        "Andrea Lanzi",
+        "Giancarlo Pellegrino"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用有界自主的大模型扫描器按工作流测 Web 漏洞，有 LLM，对象是真实 Web 应用。",
+      "abstract": "Web 漏洞扫描器找不到它从未访问过的功能里的缺陷。今天的 Web 应用里，很多安全关键行为藏在多步、依赖状态的交互后面，传统爬取经常走不通。大语言模型能推理应用做什么、该怎么用，但要做成能工作的扫描器，需要把这种推理接到三件事上：找出工作流、执行失败后恢复、以及按状态测漏洞。本文提出 Scannolo，一个围绕应用工作流、刻意限制模型自主性的 LLM 扫描器。只有依赖应用语义的判断才问 LLM，扫描整体编排仍由显式控制逻辑负责。一个组件提出应用支持的工作流，第二个选择完成它们所需的浏览器动作，第三个判断每次执行的结果。中心扫描循环汇总这些决定，并处理调度、状态管理、恢复、执行轨迹记录和漏洞测试。评估把 Scannolo 与 10 个来自商业、开源和学术的传统扫描器，以及两个智能体渗透测试工具，在 8 个真实 Web 应用的 17 个实例上比较。Scannolo 探索更彻底：在 11 个实例上代码覆盖和表单覆盖都第一，到达的已知脆弱端点最多，发现的独特表单比第二名多 24.62%。所有扫描器合计确认的 73 个真阳性里，Scannolo 占 49 个；其中 13 个是此前未知漏洞，34 个没有其他工具检出。",
+      "abstractEn": "A web vulnerability scanner cannot find flaws in functionality it never visits. In today's web applications, much of the security-critical behavior sits behind multi-step, state-dependent interactions that automated tools fail to navigate reliably, as traditional crawling strategies frequently break down on them. Large language models can reason about what a particular application does and how it is meant to be used, but turning that ability into a working scanner means tying such reasoning together across three tasks: finding workflows, recovering when their execution fails, and testing for vulnerabilities in a state-aware manner. We introduce Scannolo, an LLM-driven scanner built around application workflows, designed to deliberately limit the model's autonomy. LLM-based components are consulted only for judgments that depend on application semantics, whereas orchestration of the scan as a whole stays in explicit control logic. One component proposes workflows the application supports, a second chooses the browser actions needed to carry them out, and a third judges the outcome of each execution. A central scan loop combines their decisions and handles scheduling, state management, recovery, execution trace recording, and vulnerability testing. Our evaluation compares Scannolo with 10 classical scanners drawn from commercial, open-source, and academic sources, as well as two agentic penetration-testing tools, on 17 instances of 8 real-world web applications. Scannolo explores more thoroughly than every competitor: it places first in both code and form coverage on 11 instances, reaches more known vulnerable endpoints than any other tool, and finds 24.62% more unique forms than the runner-up. Of the 73 confirmed true positives reported across all scanners, Scannolo accounts for 49; 13 of these are previously unknown vulnerabilities, and 34 were detected by no other tool.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "Web 漏洞扫描",
+        "有界自主",
+        "工作流",
+        "智能体"
+      ],
+      "url": "https://arxiv.org/abs/2612.13578",
+      "pdf": "https://arxiv.org/pdf/2612.13578"
+    },
+    {
+      "id": "2612.11350",
+      "title": "SWE-Fuzz: Coding Agents Are Autonomous Software Fuzzers",
+      "authors": [
+        "Doha Nam",
+        "Yihan Yang",
+        "Chenyuan Yang",
+        "Lingming Zhang",
+        "Yiling Lou"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "让现成编程智能体按覆盖率反馈自主模糊测试大型软件，有 LLM，对象是 LLVM、GCC、OpenSSL 等系统。",
+      "abstract": "软件已成为现代社会的支柱，上线前找出缺陷很关键。模糊测试是用得最广、也最有效的找 bug 方法之一。大语言模型和智能体在模糊测试上已有结果，但多数基于 LLM 或智能体的模糊器仍要定制工作流，或把传统 AFL 风格引擎当作核心组件。本文问：现代编程智能体在完全自主的软件模糊测试上表现如何？为此作者实现 SWE-Fuzz，一条简单流水线，用现成编程智能体（如 Codex CLI 或 Claude Code）做覆盖率引导的模糊测试。给定待测模块或程序，SWE-Fuzz 让智能体按每轮覆盖率反馈，一轮轮自主探索更多代码区域；覆盖率增益变平后，再开针对性会话直接打剩余难覆盖区域。评估覆盖 12 个真实系统的关键模块，包括 LLVM、GCC、PHP、SQLite、OpenSSL 和 FFmpeg。结果显示，这条简单流水线明显优于开发者测试和所比较的各类模糊技术，包括当时最好的传统、基于 LLM 和智能体方法。在包含 GCC 在内、可达数百万行的整程序上，SWE-Fuzz 的分支覆盖也比最强基线（多年积累的开发者测试）高 38.5%。除覆盖率外，此次活动已发现 339 个此前未知缺陷，已报告 126 个，维护者确认 120 个，已修复 96 个。研究说明完全自主的编程智能体模糊测试仍被低估，作者希望 SWE-Fuzz 能推动后续工作。",
+      "abstractEn": "Software has become a cornerstone of modern society, making it critical to identify software bugs before they reach production systems. Fuzzing is one of the most widely adopted and powerful approaches for bug detection. While Large Language Models (LLMs) and agents have shown promising results in fuzzing, most LLM-based and agentic fuzzers still either require customized fuzzing workflows or rely on traditional AFL-style fuzzing engines as an integral component. In this paper, we ask: how do modern coding agents perform on fully autonomous software fuzzing? To this end, we build SWE-Fuzz, a simple fuzzing pipeline that leverages off-the-shelf coding agents (such as Codex CLI or Claude Code) for coverage-guided fuzzing. More specifically, given any module or program under test, SWE-Fuzz uses coding agents to autonomously explore additional code regions in successive rounds, guided by per-round coverage feedback. Once the coverage gains level off, SWE-Fuzz lets coding agents aim directly at the remaining hard-to-cover code regions in targeted sessions. We have evaluated SWE-Fuzz on key modules from 12 real-world software systems, including LLVM, GCC, PHP, SQLite, OpenSSL, and FFmpeg. The experimental results show that, surprisingly, the simple SWE-Fuzz substantially outperforms developer tests and all studied fuzzing techniques, including state-of-the-art traditional, LLM-based, and agentic ones. On whole programs with up to millions of lines of code (including GCC), SWE-Fuzz also covers 38.5% more branches than the strongest baseline, developer tests accumulated over years. Beyond coverage, our fuzzing campaign has so far found 339 previously unknown bugs, with 126 reported, 120 confirmed by the maintainers, and 96 already fixed. Our study highlights the overlooked potential of fully autonomous fuzzing with coding agents, and we hope SWE-Fuzz will inspire future work in this direction.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "模糊测试",
+        "编程智能体",
+        "覆盖率引导",
+        "自主 fuzz"
+      ],
+      "url": "https://arxiv.org/abs/2612.11350",
+      "pdf": "https://arxiv.org/pdf/2612.11350"
+    },
+    {
+      "id": "2612.12419",
+      "title": "A Typestate-Guided Agent with Multi-Dimensional Kernel Knowledge for Cost-Effective Bug Detection",
+      "authors": [
+        "Tuo Li",
+        "Shi-Min Hu"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用类型状态分析和内核知识缩小范围后再让 LLM 智能体核验 Linux 内核缺陷，有 LLM，对象是 Linux 内核。",
+      "abstract": "在 Linux 内核里找缺陷仍然很难。传统静态分析能覆盖整个内核，但抓不住内核特有语义，误报多。基于 LLM 的智能体能推理这些语义，但直接用在内核上成本高，还可能处理大量无关上下文。本文提出 KernelSleuth：类型状态引导、带多维内核知识、面向成本的 Linux 缺陷检测智能体。它从源码、注释、文档和构建信息收集材料，构造多维内核知识；再做感知别名的类型状态分析，标出潜在缺陷并缩小核验空间；最后由智能体用这些知识核验报告、去掉误报。把核验集中在潜在缺陷报告上并给出精确证据，从而减少必须分析的信息量。作者用 DeepSeek-V4.1-Flash 在 Linux 6.16 上评估空指针解引用、使用未初始化和释放后使用。系统标出 109 个潜在问题，其中 80 个确认为真实缺陷，误报率 26.6%。80 个缺陷里 54 个已在后续 Linux 版本修复，26 个此前未知。未知缺陷已全部报告给开发者，22 个已确认，8 个获得 CVE。分析整个 Linux 内核的接口费用约 32 美元。结果表明，KernelSleuth 能以可接受成本，在生产操作系统内核规模上做 LLM 辅助缺陷检测。",
+      "abstractEn": "Detecting bugs in the Linux kernel remains challenging. Traditional static analysis scales to the entire kernel but often produces false positives because it cannot capture kernel-specific semantic information. LLM-based agents can reason about such information, but applying them to the Linux kernel is expensive and may require processing substantial irrelevant context. We present KernelSleuth, a typestate-guided agent with multi-dimensional kernel knowledge for cost-effective Linux bug detection. It collects information from source code, comments, documentation, and build information to construct multi-dimensional kernel knowledge. It then performs alias-aware typestate analysis to identify potential bugs and narrow the verification space. Finally, an agent uses the constructed knowledge to verify reports and eliminate false positives. By focusing verification on potential bug reports and providing precise evidence, KernelSleuth reduces the amount of information that must be analyzed. We evaluate KernelSleuth, powered by DeepSeek-V4.1-Flash, on Linux 6.16 for null-pointer dereferences, use-before-initialization, and use-after-free bugs. It identifies 109 potential issues, 80 of which are confirmed as real bugs, yielding a 26.6% false-positive rate. Of the 80 bugs, 54 were fixed in subsequent Linux versions, while 26 were previously unknown. We reported all previously unknown bugs to developers, and 22 have been confirmed. Notably, 8 bugs have received CVE identifiers. Analyzing the entire Linux kernel incurs approximately $32 in API costs. These results demonstrate that KernelSleuth enables practical, cost-effective LLM-assisted bug detection at the scale of a production operating system kernel.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "Linux 内核",
+        "类型状态",
+        "释放后使用",
+        "智能体核验"
+      ],
+      "url": "https://arxiv.org/abs/2612.12419",
+      "pdf": "https://arxiv.org/pdf/2612.12419"
+    },
+    {
+      "id": "2612.04546",
+      "title": "Hyenas: Scalable Repository-Wide Vulnerability Discovery with Coordinated Agents",
+      "authors": [
+        "HyungSeok Han",
+        "Dongkwan Kim",
+        "Eunsoo Kim",
+        "Yechan Bae",
+        "Cen Zhang",
+        "Sarah Fakhoury",
+        "Saikat Chakraborty",
+        "Xiang Mei",
+        "Kyle Thompson",
+        "Nikhil Swamy",
+        "Taesoo Kim"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用多阶段协同智能体在整仓范围内发现并验证漏洞，有 LLM，对象是 Linux 内核与开源项目。",
+      "abstract": "基于大语言模型的智能体系统在漏洞发现上已有潜力。要把它们扩到整个仓库，需要从多个安全视角看代码，并回答三个问题：对哪些代码跑哪些审计器、如何给每次审计提供程序上下文、以及有限资源如何在多扫代码和核验候选之间分配。本文提出 Hyenas，一个面向整仓漏洞发现的智能体系统，分四阶段：Prepare 收集审计范围、威胁模型和历史漏洞；Scan 发现候选；Validate 和 Prove 分别用静态和动态验证支撑候选。Scan 阶段为每个函数选择互补审计器，并用函数-审计器单元跟踪分析。审计前，代码增强为每个函数构造一次跨函数上下文，并分享给所有审计器和 Validate，让各方专注本职而不必重造上下文。Hyenas 按优先级交错 Scan-Validate-Prove 漏斗中的任务，以平衡覆盖更多代码与核验候选。系统已接入 Windows 的 CI/CD，并用于包括 Linux 内核在内的开源项目。Hyenas 发现此前未知漏洞，已分配 266 个 CVE，其中 73.7% 为严重或高危。在 CyberGym 上成功率 91%，截至 2026 年 8 月在排行榜上第一。",
+      "abstractEn": "Agentic systems based on large language models (LLMs) have shown promise in vulnerability discovery. Extending them to entire repositories, however, requires examining code from multiple security perspectives, which raises three questions: which auditors to run on which code, how to provide the program context each audit requires, and how to divide limited resources between auditing more code and validating vulnerability candidates. We present Hyenas, an agentic system for repository-wide vulnerability discovery with four stages: Prepare collects the audit scope, threat model, and historical vulnerabilities; Scan discovers vulnerability candidates; and Validate and Prove support them with static and dynamic validation, respectively. In Scan, Hyenas selects complementary auditors for each function and tracks their analyses with function-auditor audit units. Before auditing, code enrichment constructs the cross-function context of each function once and shares it with all auditors and Validate, letting each focus on its own role without reconstructing it. Hyenas interleaves the tasks of this Scan-Validate-Prove funnel by priority to balance auditing more code against validating candidates. We integrated Hyenas into the Windows CI/CD pipeline and applied it to open-source projects, including the Linux kernel. Hyenas discovered previously unknown vulnerabilities that have been assigned 266 CVEs, 73.7% of which are rated critical or high. Hyenas also achieved a 91% success rate on CyberGym and ranked first on the leaderboard as of August 2026.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "整仓审计",
+        "协同智能体",
+        "CVE",
+        "Linux 内核"
+      ],
+      "url": "https://arxiv.org/abs/2612.04546",
+      "pdf": "https://arxiv.org/pdf/2612.04546"
+    },
+    {
+      "id": "2612.12784",
+      "title": "STAV: Validating Access-Control Vulnerabilities via Latent Policy Recovery and Witness-Guided State Exploration",
+      "authors": [
+        "Wenyang Zhang",
+        "Huijuan Zhu",
+        "Changyu Dong"
+      ],
+      "year": 2026,
+      "venue": "AAAI 2027",
+      "abstractOneWord": "用两个 LLM 智能体恢复潜伏授权策略并验证智能合约访问控制漏洞，有 LLM，对象是 DeFi 合约。",
+      "abstract": "智能合约在链上执行金融和行政操作，授权错误会直接把数字资产和协议控制权暴露给攻击者。现有访问控制漏洞检测方法主要依赖显式授权检查或预定义安全性质，在 DeFi 协议里往往失效，因为预期授权策略常常潜伏在分散的合约行为中；而且授权违例可能只在身份一致的多笔交易状态变化里才出现。本文提出 STAV，一个基于智能体的框架，通过恢复潜伏授权策略和见证引导的状态探索来验证访问控制漏洞。STAV 把 LLM 推理组织成两个有依据的循环，各由一个智能体负责：策略智能体从程序证据推断授权语义，见证智能体结合符号执行反馈做见证引导的状态探索。在真实 CVE 案例和 DeFi 协议上的评估显示，STAV 优于领先的程序分析工具和基于 LLM 的检测器。独立策略评审、针对性组件研究以及已验证的见证轨迹还表明，STAV 能给出可解释的授权规则，并用 SMT 确认利用可达，同时保持实际效率和可负担性。",
+      "abstractEn": "Smart contracts execute financial and administrative operations on blockchains, making authorization errors disastrous because they directly expose both digital assets and protocol control to attackers. Existing methods for detecting access-control vulnerabilities primarily rely on explicit authorization checks or predefined security properties. However, such methods fail in DeFi protocols, where the intended authorization policy is often latent across distributed contract behaviors. Moreover, authorization violations may only emerge through identity-consistent multi-transaction state changes. We present STAV, an agent-based framework that validates access-control vulnerabilities through latent authorization policy recovery and witness-guided state exploration. STAV organizes LLM reasoning into two grounded loops, each governed by a distinct agent. The Policy Agent infers authorization semantics from program evidence, while the Witness Agent conducts witness-guided state exploration with symbolic-execution feedback. Evaluation on real-world CVE cases and DeFi protocols shows that STAV surpasses leading program-analysis tools and LLM-based detectors. Additional evidence from independent policy reviews, targeted component studies, and validated witness traces indicates that STAV delivers interpretable authorization rules together with SMT-confirmed exploit reachability, without sacrificing practical efficiency or affordability.",
+      "topics": [
+        "C-chain"
+      ],
+      "aliases": [
+        "访问控制",
+        "智能合约",
+        "策略恢复",
+        "符号执行"
+      ],
+      "url": "https://arxiv.org/abs/2612.12784",
+      "pdf": "https://arxiv.org/pdf/2612.12784"
+    },
+    {
+      "id": "2612.05531",
+      "title": "SteelYourHeart: Catching LLMs Taking Shortcuts in Vulnerability Detection",
+      "authors": [
+        "Run Hao",
+        "Zhuoran Tan"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用未完成补丁的绕过基准检验大模型是否只看安全检查就判代码安全，有 LLM，对象是开源仓库里的漏洞修复。",
+      "abstract": "大语言模型被用来检测漏洞和审查安全补丁。两类任务里，模型都可能因为代码里有安全检查（守卫）就判安全，而不看检查能否被绕过。很多漏洞检测基准主要评裁决对错，不评模型解释是否正确刻画了守卫是否有效。为此本文提出 SteelYourHeart，含 136 个仓库中 195 个不完整安全修复。每个案例给出初次修复后的代码，并用后续补丁关掉的已记录绕过作为给解释打分的参照。作者在两种设定下评估四个 LLM：都提供漏洞类别和相关代码，补丁审查设定还会把初次补丁的改动当作拟议修复。结果显示，现有 LLM 并不能可靠核验守卫是否完整。检测任务中，36.4%–71.3% 的回答能正确指出代码可利用并解释参照绕过；若只按裁决打分，这些比例会高出 7.7–23.6 个百分点。补丁审查中，与参照匹配的比例升到 65.6%–77.9%。但在检测答对的 421 个模型-案例对里，有 22 个同一模型在审查时批准了不完整补丁。这些结果把 SteelYourHeart 建成漏洞检测最后一步的测试台，并说明只看裁决会高估检测表现，补丁审查的总体分数上升也可能掩盖个别修复上的退步。",
+      "abstractEn": "Large language models (LLMs) are used to detect vulnerabilities and review security patches. In both tasks, a model may judge code safe because it contains a security check, or guard, without examining whether the check can be bypassed. Many vulnerability detection benchmarks primarily evaluate the correctness of model verdicts, without assessing whether their explanations correctly characterize the effectiveness of the guard. To address this gap, we introduce SteelYourHeart, a benchmark of 195 incomplete security fixes from 136 repositories. Each case provides code after an initial fix and uses a documented bypass closed by a follow-up patch as a reference for scoring model explanations. We evaluate four LLMs on the same cases in two settings. Both provide the vulnerability class and the relevant code, while patch review also presents the changes made by the initial patch as a proposed fix. Our evaluation shows that current LLMs do not reliably verify that a guard is complete. In detection, 36.4-71.3% of responses correctly identify the code as exploitable and explain a reference bypass. Verdict-only scoring raises these rates by 7.7-23.6 percentage points. In patch review, reference-matched rates rise to 65.6-77.9%. Yet in 22 of the 421 model-case pairs answered correctly in detection, the same model approves the incomplete patch in review. These results establish SteelYourHeart as a testbed for the final step of vulnerability detection, and show that verdicts can overstate detection performance and that gains in aggregate patch-review scores can conceal regressions on individual fixes.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "漏洞检测",
+        "补丁审查",
+        "守卫绕过",
+        "基准"
+      ],
+      "url": "https://arxiv.org/abs/2612.05531",
+      "pdf": "https://arxiv.org/pdf/2612.05531"
+    },
+    {
+      "id": "2026-3184",
+      "title": "LACUNA: Constraint-Guided Fuzzing for zkVM Soundness Bugs",
+      "authors": [
+        "Yue Li",
+        "Lei Wang",
+        "Kaixuan Wang",
+        "Zhi Guan",
+        "Ke Wang",
+        "Jianbo Gao"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "按约束模型分别变异编码与绑定，fuzz zkVM 的可靠性漏洞，无 LLM，对象是开源 zkVM。",
+      "abstract": "零知识虚拟机（zkVM）用代数约束证明程序执行有效；约束缺失或不足会破坏可靠性，让恶意证明者能为错误输出拿到被接受的证明。检测这类可靠性漏洞很难，因为 zkVM 用多个必须共同满足约束的中间值表示每条指令。为了效率，这些值分散在不同证明组件中，组件之间也必须被约束为描述同一次执行。现有模糊测试往往变异整条指令效果，再从一次改过的执行重新生成所有组件，中间值上的约束和组件间一致性测得不够。本文提出面向约束引导的 zkVM 可靠性测试形式模型，覆盖从程序执行到验证者接受的完整证明流水线。模型区分编码约束（各组件如何用中间值表示执行）和绑定约束（强制组件间一致）。在此模型指导下，Lacuna 引入两种变异：编码变异改写执行记录内的相关值，测组件内部约束是否缺失或不足；绑定变异给本应一致的组件提供不同执行记录，测它们能否描述不一致的执行。作者在七个开源 zkVM 上评估，发现 24 个可靠性漏洞：编码变异 18 个，绑定变异 6 个。撰写时 Pico 和 OpenVM 开发者已确认其中 12 个。",
+      "abstractEn": "Zero-knowledge virtual machines (zkVMs) certify program executions by encoding their validity as algebraic constraints, but a missing or insufficient constraint can break soundness and allow a malicious prover to obtain an accepted proof for an incorrect output. Detecting such soundness bugs is difficult because a zkVM represents each instruction using multiple intermediate values that must jointly satisfy constraints. For efficiency, these values are distributed across separate proving components, which must also be constrained to describe the same execution. Existing fuzzing approaches mutate whole instruction effects and regenerate all components from one changed execution, leaving constraints over intermediate values and agreement across components insufficiently tested. We propose a formal model for constraint-guided zkVM soundness testing that captures the complete proving pipeline from program execution to verifier acceptance. The model separates encoding constraints, which govern how each proving component represents execution using intermediate values, from binding constraints, which enforce agreement across components. Guided by this model, Lacuna introduces two mutation modes. Encoding mutation rewrites related values within an execution record to test missing or insufficient constraints inside a component. Binding mutation supplies different execution records to components that should agree, testing whether they can describe inconsistent executions. We evaluate Lacuna on seven open-source zkVMs and find 24 soundness bugs: 18 through Encoding mutation and 6 through Binding mutation. At the time of writing, the Pico and OpenVM developers have confirmed 12 of these bugs.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "zkVM",
+        "可靠性",
+        "模糊测试",
+        "约束变异"
+      ],
+      "url": "https://eprint.iacr.org/2026/3184",
+      "pdf": "https://eprint.iacr.org/2026/3184.pdf"
+    },
+    {
+      "id": "2026-3183",
+      "title": "ZKSCOPE: Detecting Private Input Leakage in Zero-Knowledge Circuits",
+      "authors": [
+        "Yue Li",
+        "Lei Wang",
+        "Kaixuan Wang",
+        "Zhi Guan",
+        "Ke Wang",
+        "Jianbo Gao"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "用可组合电路交互图静态分析 Circom 电路的私有输入泄漏，无 LLM，对象是零知识电路。",
+      "abstract": "零知识证明越来越多用于隐私保护应用，但 ZK 电路中的私有输入泄漏仍少有研究。本文提出 ZKSCOPE，一个检测 Circom 电路私有输入泄漏的静态分析框架。作者先给出实用的泄漏定义，同时覆盖完全泄漏和部分泄漏。基于该定义，ZKSCOPE 使用可组合电路交互图（CCIG）这种带语义的抽象，以跨子电路边界做组合推理，再用两阶段泄漏推断模块检测直接泄漏和级联泄漏。作者实现并开源 ZKSCOPE，在 1654 个真实 Circom 电路实例上评估。ZKSCOPE 报告 225 个私有输入泄漏发现，人工复核确认 215 个，精确率 95.6%。进一步人工安全审查还在 42 个面向生产的电路实例中发现 69 个此前未知的隐私违例。",
+      "abstractEn": "As zero-knowledge proofs (ZKPs) are increasingly adopted in privacy-preserving applications, private input leakage in ZK circuits remains largely unexplored. This paper presents ZKSCOPE, a static analysis framework for detecting private input leakage in Circom circuits. We first define a practical notion of leakage that captures both full leakage and partial leakage. Based on this notion, ZKSCOPE leverages the Composable Circuit Interaction Graph (CCIG), a semantics-aware abstraction that enables compositional reasoning across subcircuit boundaries, together with a two-phase leakage inference module that detects both direct and cascading leakage. We implement and open-source ZKSCOPE, and evaluate it on 1,654 real-world Circom circuit instances. ZKSCOPE reports 225 private input leakage findings, of which 215 are confirmed by manual review, achieving 95.6% precision. A manual security review further uncovers 69 previously unknown privacy violations across 42 production-oriented circuit instances.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "零知识电路",
+        "Circom",
+        "私有输入泄漏",
+        "静态分析"
+      ],
+      "url": "https://eprint.iacr.org/2026/3183",
+      "pdf": "https://eprint.iacr.org/2026/3183.pdf"
+    }
+  ]
+}
