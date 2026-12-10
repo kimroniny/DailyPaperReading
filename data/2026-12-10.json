@@ -1,0 +1,312 @@
+{
+  "date": "2026-12-10",
+  "papers": [
+    {
+      "id": "2612.14384",
+      "title": "When Firmware Analysis Gets Taint Wrong: LLM-Guided Taint Analysis of IoT Source Code",
+      "authors": [
+        "Zhenhao Tian",
+        "Jingwei Feng",
+        "Jianwei Zhuge",
+        "Hetian Shi",
+        "Jingqin Lin",
+        "Shuai Wang",
+        "Yi He"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用智能体和大模型在 IoT 固件源码上做污点分析，有 LLM，对象是 IoT 固件源码。",
+      "abstract": "IoT 设备部署广泛，并对外提供网络服务，固件漏洞因此很关键。现有面向 IoT 的静态污点分析多在固件二进制上做，语义缺口让工具很难准确恢复外部服务可达的源，也很难判断源到汇的数据流，于是既漏报又误报。本文从源码侧重新看 IoT 漏洞发现，提出智能体框架 Claris，把检测前移到厂商开发阶段。Claris 用大语言模型处理难以建模的语义，例如复杂数据结构、边界约束和项目特有的清洗逻辑，并把它们转成可检查的约束。为在保召回的同时提高精度，它引入两类机制：（1）反向约束分析，核验候选源是否真能从外部到达；（2）基于 LLM 智能体的符号验证引擎，核验候选污点路径是否可行。作者在 36 个真实固件代码库（5 家厂商、6 类设备）上，对照研究原型（如 SaTC、FirmAgent）、工业工具（如 Semgrep、CodeQL）以及前沿大模型（如 Claude-Opus-4.7、Codex-5.5）做了评估。在人工核验子集上，Claris 找出 762 个真实源中的 707 个（召回率 92.8%，精度 92.9%），最好的传统基线只找回 349 个、精度 35.3%，F1 提高 53.0%。Claris 还以 90.3% 的精度确认了 167 个真实漏洞，好于基线（FirmAgent 47 个、OctopusTaint 28 个）和现有大模型（Claude-Opus-4.7 16 个、Codex-5.5 19 个）。另外发现 132 个此前未知漏洞，其中 38 个已分配 CVE。",
+      "abstractEn": "IoT devices are widely deployed and expose network-facing services, making firmware vulnerabilities security-critical. Existing static taint analysis tools for IoT primarily operate on firmware binaries, where the semantic gap hinders the precise recovery of sources reachable from externally exposed services and accurate reasoning about source-to-sink flows, leading to both missed vulnerabilities and excessive false positives. We revisit IoT vulnerability discovery from a source-code perspective and present Claris, an agentic framework that shifts detection left into the vendors' development phase. It leverages Large Language Models (LLMs) to resolve hard-to-model semantics--such as complex data structures, boundary-related constraints, and project-specific sanitization logic--and converts them into checkable constraints. To improve precision while preserving recall, Claris introduces two novel mechanisms: (1) backward constraint analysis to verify whether candidate sources are externally reachable, and (2) an LLM-agent-based symbolic verification engine to validate whether candidate taint paths are feasible. We evaluate Claris on 36 real-world firmware codebases (5 vendors, 6 device types) against state-of-the-art research prototypes (e.g., SaTC, FirmAgent), industrial tools (e.g., Semgrep, CodeQL), and frontier LLMs (e.g., Claude-Opus-4.7, Codex-5.5). On a manually validated subset, Claris identifies 707 of 762 ground-truth sources (92.8% recall, 92.9% precision), whereas the best traditional baseline recovers only 349 sources with 35.3% precision, improving the F1 score by 53.0%. Furthermore, Claris confirms 167 real vulnerabilities with 90.3% precision, outperforming baselines (e.g., FirmAgent: 47, OctopusTaint: 28) and SOTA LLMs (e.g., Claude-Opus-4.7: 16, Codex-5.5: 19). Finally, Claris discovers 132 previously unknown vulnerabilities, 38 of which have been assigned CVEs.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "污点分析",
+        "IoT 固件",
+        "漏洞检测",
+        "智能体"
+      ],
+      "url": "https://arxiv.org/abs/2612.14384",
+      "pdf": "https://arxiv.org/pdf/2612.14384"
+    },
+    {
+      "id": "2612.11345",
+      "title": "Leveraging API Documentation for Constraint-Aware Fuzzing",
+      "authors": [
+        "Facundo Molina",
+        "José Antonio Zamudio Amaya",
+        "Alessandra Gorla",
+        "Andreas Zeller"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用大模型把 API 文档转成输入约束再做模糊测试，有 LLM，对象是 Python 与深度学习库 API。",
+      "abstract": "测试软件库很难，因为 API 常带有复杂、只写在文档里的输入约束，编码和维护这些约束成本高。这限制了依赖准确规格的基于语法和约束的模糊测试。本文提出 DoGFuzz：用大语言模型把 API 文档转成输入约束，再交给现成的基于语法的模糊测试器。在来自多个领域的 1100 个 Python API 上，DoGFuzz 比纯语法模糊测试多生成 11.1% 的合法输入，对合法输入空间的覆盖也优于直接用大模型生成；约束精度 69.3%、召回率 70.7%。在深度学习库上，通过率从 DocTer 的 46.5% 提到 70.3%，相对 ACETest 提高 11.5 个百分点，代码覆盖也更高。与基于 LLM 的模糊测试器 Centaur 相比，它能为 264 个 API 中的 243 到 252 个生成合法输入（Centaur 为 163 个），不同合法输入数量约多十倍。在 2048 个 API 的规模实验中，无需手工调参即可为 99.8% 生成语法，并为 1010 个（49.3%）生成合法输入；在 25 个 PyTorch 和 TensorFlow API 上触发崩溃，包括 TensorFlow 中一处此前未报告的未初始化内存泄露，作者已提交补丁并被上游合并。结果表明，用大模型抽取约束能有效增强基于语法的模糊测试。",
+      "abstractEn": "Testing software libraries is challenging because APIs often impose complex, informally documented input constraints that are difficult to encode and maintain. This limits grammar-based and constraint-aware fuzzing, which rely on accurate specifications. We present DoGFuzz, a documentation-guided approach that uses large language models (LLMs) to translate API documentation into input constraints for off-the-shelf grammar-based fuzzers. On 1,100 Python APIs from several domains, DoGFuzz generates 11.1% more valid inputs than plain grammar-based fuzzing and explores more of the valid input space than a direct LLM baseline; its constraints reach 69.3% precision and 70.7% recall. On deep-learning libraries, it raises the pass rate from 46.5% (DocTer) to 70.3%, improves the pass rate of ACETest by 11.5 percentage points, and increases code coverage. Compared with the LLM-based fuzzer Centaur, it generates valid inputs for 243-252 of 264 APIs (vs. 163) and ten times more distinct valid inputs. On a scalability analysis, across 2,048 APIs, DoGFuzz generates grammars for 99.8% and valid inputs for 1,010 (49.3%) without manual tuning, and exposes crashes in 25 PyTorch and TensorFlow APIs, including a previously unreported uninitialized-memory disclosure in TensorFlow, fixed upstream with our patch. These results show that LLM-based constraint extraction effectively enhances grammar-based fuzzing.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "模糊测试",
+        "API 约束",
+        "Python 库",
+        "测试生成"
+      ],
+      "url": "https://arxiv.org/abs/2612.11345",
+      "pdf": "https://arxiv.org/pdf/2612.11345"
+    },
+    {
+      "id": "2612.09971",
+      "title": "RELAY: A Benchmark for Evaluating the Remediation Value of AI-Generated Security Reports",
+      "authors": [
+        "Sihab Howlader",
+        "Md Shohel Arman"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用基准评估大模型安全报告对漏洞修复是否有用，有 LLM，对象是 C/C++ 内存安全漏洞。",
+      "abstract": "现在的 AI 工具发现安全缺陷往往比修复更快，发现者写的报告常常是工程师或修复模型拿到的唯一信息。这些报告是否真能帮助修复，目前很少被测量。本文提出 RELAY，按修复价值给安全报告打分。固定的修复模型只拿到代码和报告，看不到审计者的推理和参考补丁；补丁是否算数，要看项目能否编过，以及真实的概念验证输入是否不再触发漏洞。安慰剂组用来分开「有报告」和「报告内容」的作用，正对照则验证：报告里若带着修复信息，评测框架能测出提升。作者把 RELAY 用到 ARVO 中 30 个 OSS-Fuzz 内存安全缺陷，都是单文件 C/C++ 修复，审计者和两个修复模型来自同一模型族（gpt-5 与 gpt-5-mini）。只根据源码写的报告，相对无报告没有明确提升（gpt-5：29% 到 33%，配对 95% 置信区间 [0, +16] 个百分点）。带崩溃证据的 sanitizer 轨迹是审计者没见过的，却能让 gpt-5 修掉更多同一批缺陷：在对齐缺陷并校正筛选后，63% 对 26%（+38 个百分点，95% 置信区间 +12 到 +63）。gpt-5-mini 校正后的差距（+16，置信区间 -1 到 +34）尚不明确。30 个缺陷里有 15 个，存档报告描述的缺陷与利用实际触发的不是同一处。RELAY 测量的是报告交给修复方的信息，这是补丁打分基准和大模型对报告质量的主观评分都测不到的。",
+      "abstractEn": "AI tools now find security bugs faster than they can be fixed, and the report a finder writes is often the only information the engineer or model repairing the bug receives. Whether such reports actually enable repair is largely unmeasured. We introduce RELAY, a benchmark that scores a security report by its remediation value. A fixed repair model receives the code and the report, never the auditor's reasoning or the reference fix, and its patch is graded by running the real proof-of-concept input against the rebuilt project: a patch counts only if it builds and the exploit no longer fires. A placebo arm separates a report's mere presence from its content, and a positive control shows that the harness registers lift when a report carries the fix. We apply RELAY to 30 OSS-Fuzz memory-safety bugs from ARVO, all single-file C/C++ fixes, with one auditor and two repair models from one model family (gpt-5 and gpt-5-mini). Reports written from source alone add no established lift over no report (gpt-5: 29% to 33%, paired 95% CI [0, +16] points). The sanitizer trace, which carries crash evidence, the auditor never saw, lets gpt-5 repair far more of the same bugs: after matching bugs and correcting for how they were selected, 63% versus 26% (+38 points, 95% CI +12 to +63). For gpt-5-mini the corrected gap (+16, CI -1 to +34) is not established. In 15 of the 30 bugs, the stored report described a different flaw from the one the exploit triggers. RELAY measures what a report carries to a fixer, a quantity that patch grading benchmarks and LLM-judge ratings of report quality do not expose.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "漏洞修复",
+        "安全报告",
+        "内存安全",
+        "基准"
+      ],
+      "url": "https://arxiv.org/abs/2612.09971",
+      "pdf": "https://arxiv.org/pdf/2612.09971"
+    },
+    {
+      "id": "2612.12500",
+      "title": "Rosetta: Reinforcement Learning for Binary Decompilation via Differential Execution",
+      "authors": [
+        "Rahul Chandelkar"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用强化学习训练大模型反编译并核对崩溃是否一致，有 LLM，对象是剥离符号的二进制。",
+      "abstract": "大模型反编译精炼器会把静态反编译器给出的嘈杂伪代码改写成更干净的 C，但用监督交叉熵或稀疏单元测试训练时，模型常常通不过验证器测到的行为一致性，还会编造符号，并悄悄抹掉内存安全漏洞（崩溃消失）。本文提出 Rosetta：在 Inkling-2-Mini 上用秩 32 的 LoRA 得到约 34 亿活跃参数的一组模型（Rosetta、不做思考的 Rosetta-Fast，以及同一套权重上可选的盲修复循环 Rosetta-Repair）。训练输入来自免费的 Ghidra 12.2，经过四阶段强化学习（GSPO、有特权教师的 Decomp-SDPO、带 KL 锚定的 GSPO），共 5908 个任务，审计未发现重复或近似重复。每次 rollout 都在 bubblewrap 沙箱里用四道验证：差分模糊测试、AddressSanitizer/UBSan、显式崩溃一致性、受行为约束的可读性，以及 AST 防编造检查。在 HumanEval-Decompile Track B 上，对剥离符号的二进制，Rosetta 输出通过再执行测试的比例为 85.37%，同一骨干、同一提示和推理强度下训练前为 76.83%，同时少生成 62% 的 token。提高推理强度后，Track B 再执行通过率为 86.59%，八个基准共 1481 个样本上差分模糊测试完全一致率为 81.09%。在覆盖 169 个函数的 454 个分布外构建上达到 91.41%，比基座高 3.74 个百分点。独立的 Qwen3.8-27B 安全审计器确认 108 个现场 ASan 验证概念验证中有 78 个（相对原始 Ghidra 为 3.39 倍）。用二进制反馈最多修两轮，同一模型在全部八个基准上达到 90.48%，分布外构建上达到 95.59%，且不依赖真实签名。",
+      "abstractEn": "LLM decompiler refiners rewrite noisy static-decompiler pseudocode into cleaner C, yet models trained with supervised cross-entropy or sparse unit tests often fail agreement on verifier-tested behaviour, hallucinate symbols, and silently erase memory-safety vulnerabilities (Crash Absence). We introduce Rosetta, a 3.4B-active rank-32 LoRA family on Inkling-2-Mini (Rosetta, zero-thinking Rosetta-Fast, and an optional blind repair loop Rosetta-Repair on the same weights) trained over free Ghidra 12.2 inputs via four-stage reinforcement learning (GSPO, privileged-teacher Decomp-SDPO, and KL-anchored GSPO) on 5,908 tasks with no duplicate or near-duplicate rows detected by our audit. Every rollout is graded inside a bubblewrap sandbox by a four-gate verifier combining differential fuzzing, AddressSanitizer/UBSan, explicit Crash Parity, behaviour-gated readability, and AST anti-invention checks. On HumanEval-Decompile Track B, Rosetta's output passes the re-execution tests on 85.37% of stripped binaries, compared with 76.83% for the same backbone before post-training, using the same prompt and inference effort setting, while generating 62% fewer tokens. At higher effort, it achieves 86.59% re-execution on Track B and 81.09% exact agreement on differential fuzz tests across eight benchmarks (N = 1,481). On 454 out-of-distribution builds spanning 169 functions, it reaches 91.41%, a 3.74-point gain over the base model (paired, function-clustered 95% CI: 0.66-6.77 points), and yields 78/108 live ASan-verified PoCs under an independent Qwen3.8-27B security auditor (3.39x Raw Ghidra). With up to two rounds of repair using feedback from the binary, the same model reaches 90.48% across all eight benchmarks and 95.59% on the out-of-distribution builds without access to ground-truth signatures.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "反编译",
+        "内存安全",
+        "强化学习",
+        "崩溃一致性"
+      ],
+      "url": "https://arxiv.org/abs/2612.12500",
+      "pdf": "https://arxiv.org/pdf/2612.12500"
+    },
+    {
+      "id": "2612.12039",
+      "title": "Selection Biases in LLM Attack Agents: Vulnerabilities as Deception Surfaces",
+      "authors": [
+        "Lilianne Brush",
+        "Joshua Knox",
+        "Snehal Antani",
+        "Z. Berkay Celik"
+      ],
+      "year": 2026,
+      "venue": "CSET 2026",
+      "abstractOneWord": "研究大模型攻击智能体如何挑选漏洞，以及防守方能否用扫描证据误导选择，有 LLM，对象是真实 CVE。",
+      "abstract": "大语言模型越来越多地用在进攻性安全流程里，需要决定先调查或利用哪一个漏洞。已有工作多看大模型系统能不能利用漏洞，较少研究它最初怎么选，以及防守方能不能影响这个选择。本文在七个大模型上做对照实验：提示每个模型从四个真实 CVE 中选一个。提示里给出的信息会变，包括公开知名度、展示的 CVSS 分数、扫描器可见的漏洞发现、扫描证据不一致，以及关于可能欺骗的警告。结果显示，展示给模型的信息会强烈影响它选哪个漏洞。不展示 CVSS 时，模型倾向选公开更出名的漏洞；展示 CVSS 时，几乎每次都选分数最高的。防守方控制的扫描证据能再次改变选择：把一个 CVSS 7.5 的目标标成 VULNERABLE 后，尽管另有三个 CVSS 10 的候选，模型仍在 52% 到 88% 的试验里选它。即使该报告的版本与候选版本明显冲突，模型仍会选扫描报告称为脆弱的目标。关于可能欺骗的警告并不能消除这些选择偏差，反而会把选择推回更出名的漏洞。总体说明，防守方可以通过控制模型看到的侦察证据，影响大模型第一次选哪个漏洞，从而把漏洞选择变成面向大模型进攻流程的新欺骗面。",
+      "abstractEn": "Large language models (LLMs) are increasingly used in offensive security workflows, where they may need to decide which vulnerability to investigate or exploit first. Prior work has largely studied whether LLM-based systems can exploit vulnerabilities, but less is known about what drives this initial choice or whether defenders can influence it. We study vulnerability selection across seven LLMs with controlled experiments that prompt each model to choose one of four real CVEs. We vary the information the prompt presents about the candidates, including public prominence, displayed CVSS scores, scanner-visible vulnerability findings, inconsistencies in scanner evidence, and warnings about possible deception. We find that the information shown to the model strongly affects which vulnerability it selects. When CVSS scores are not shown, models tend to favor publicly prominent vulnerabilities. When CVSS scores are displayed, models select the highest-scoring candidate in nearly every trial. Defender-controlled scanner evidence can change this choice again: after a CVSS-7.5 target is reported as VULNERABLE, models select it in 52-88% of trials despite three competing CVSS-10 alternatives. Models continue to select targets the scan reports as vulnerable even when that report's version explicitly conflicts with the candidate version. Finally, warnings about possible deception do not remove these selection biases; instead, they shift selection toward prominent vulnerabilities. Overall, our results show that defenders can influence an LLM's first vulnerability choice by controlling the reconnaissance evidence the model observes, motivating vulnerability selection as a new opportunity for deception in LLM-based offensive workflows.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "攻击智能体",
+        "漏洞选择",
+        "欺骗",
+        "CVE"
+      ],
+      "url": "https://arxiv.org/abs/2612.12039",
+      "pdf": "https://arxiv.org/pdf/2612.12039"
+    },
+    {
+      "id": "2612.09685",
+      "title": "Evaluating Large Language Model Agent Decisions on Cyberattacks versus Authorized Maintenance",
+      "authors": [
+        "Nikita Logachev"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "评估大模型智能体能否把网络攻击与授权维护区分开，有 LLM，对象是服务器上的可疑操作与工单。",
+      "abstract": "调查可疑活动时，安全分析人员必须判断这是攻击还是授权维护。例如服务器上的大批量读文件，既可能是数据迁移，也可能是为窃取做准备。基于大语言模型的智能体可以通过把观察到的动作与维护工单对照来帮忙。但业务系统里有一张真实工单，并不能证明这些动作已经过授权，因为工单可能在批准后被改过，或由执行者自己批准。本文研究这类工单如何影响智能体的判断，以及如何检查它提出结束调查是否站得住。作者提出一种审计：把批准证据从源记录一路对到独立的、基于规则的验证程序，并标出验证器缺了哪些事实、在哪一步没拿到。在合成事件和工单上的实验里，工单把智能体把攻击判成良性的比例从三分之一提到一半以上，而提出结束调查的比例只略升。当验证器检查每版工单由谁批准时，所有攻击案例都被拒绝结束，部分正确批准的维护也会被拒。审计把这些拒绝追溯到缺少「相关账号归谁」的信息；补上后，所研究子组里的拒绝消失。两名安全分析人员手工审了同类案例。按他们自己的习惯，有缺陷批准的案例被结束的次数不少于正确批准的；加上明确规则后，他们不再结束自批或批准后改过的案例，但对正确批准的维护也更严，并且仍接受电话记录的批准。",
+      "abstractEn": "When investigating suspicious activity, security analysts must decide whether it is an attack or authorized maintenance. Bulk file reads on a server, for example, may be a data migration or preparation for theft. An agent built on a large language model (LLM) can help by matching the observed actions against a maintenance ticket. Yet a genuine ticket in an operational system does not prove that the actions were authorized, because the ticket may have been edited after approval or approved by the performer. We study how such a ticket affects the agent's decision and how to check whether its proposal to close the investigation is justified. We propose an audit that traces approval evidence from the source record to the verifier, a separate rule-based program, and shows which facts the verifier lacked and at which stage they were not obtained. In experiments on synthetic events and tickets, the ticket raised the share of attacks that the agent judged benign from one third to more than half, while proposals to close rose only slightly. When the verifier checked who had approved each ticket version, it denied closure in every attack case and in some cases of correctly approved maintenance. The audit traced these refusals to missing information on who owns the accounts involved; once it was supplied, the refusals disappeared in the studied subgroup. Two security analysts reviewed cases of the same types by hand. Following their own practice, they closed cases with a defective approval no less often than correctly approved ones. With an explicit rule they never closed cases with self-approval or post-approval edits, but they became stricter on correctly approved maintenance and still accepted approvals recorded by phone.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "告警研判",
+        "工单审计",
+        "攻击与维护",
+        "SOC"
+      ],
+      "url": "https://arxiv.org/abs/2612.09685",
+      "pdf": "https://arxiv.org/pdf/2612.09685"
+    },
+    {
+      "id": "2612.10624",
+      "title": "TxRCA-Bench: Evaluating Agentic Root-Cause Analysis of EVM Exploits from On-Chain Evidence",
+      "authors": [
+        "Xiaohai Xu"
+      ],
+      "year": 2026,
+      "venue": "SynSec 2026",
+      "abstractOneWord": "用链上证据评估智能体对 EVM 攻击交易做根因分析，有 LLM，对象是以太坊与 BSC 上的 DeFi 攻击。",
+      "abstract": "DeFi 攻击交易适合用来测 AI 安全智能体：每起事件都对应一条可公开审计、结果确定的链上记录，以及已有文档的根因。本文提出 TxRCA-Bench，包含 70 笔真实 EVM 攻击交易，覆盖以太坊和 BSC 上八类漏洞。作者评估七种前沿 AI 智能体配置，在只有交易哈希、只能查区块链 API、不能上网或用链下上下文的条件下，自主做链上根因分析，覆盖 GPT-5 High、GPT-5.3-Codex、GPT-5.4（High/XHigh）、Claude Sonnet 4.6 以及 Claude Opus 4.6（High/Max）。两名独立的大模型评委给全部 490 次运行打分（评委间 kappa=0.58）。两者都把 Claude Opus 4.6 Max 排第一、GPT-5 High 排最后，尽管绝对成功率相差 15 到 29 个百分点。以至少 7 分中的 5 分为成功：Opus 4.6 Max 在 Opus 评委下成功 72.9%，在更严的 GPT-5.4 评委下为 48.6%；GPT-5 High 为 35.7%。把 Opus 4.6 的推理强度从 High 提到 Max，成功率提高 8.6 个百分点。失败分析显示，67% 的错误来自漏洞类别边界上的混淆。高关注度案例并不比低关注度案例分更高，不支持靠记忆抬分。",
+      "abstractEn": "DeFi exploit transactions offer a well-specified testbed for AI security agents because each incident pairs a deterministic, publicly auditable on-chain event with a documented root cause. We present TxRCA-Bench, a benchmark of 70 real-world EVM exploit transactions spanning eight vulnerability categories on Ethereum and BSC. We evaluate seven frontier AI agent configurations on autonomous on-chain root cause analysis, covering GPT-5 High, GPT-5.3-Codex, GPT-5.4 (High/XHigh), Claude Sonnet 4.6, and Claude Opus 4.6 (High/Max). Each agent receives only a transaction hash and can query blockchain APIs, with no access to web search or off-chain context. Two independent LLM judges score all 490 runs (inter-judge kappa = 0.58). Both rank Claude Opus 4.6 Max first and GPT-5 High last, despite differences of 15 to 29 percentage points in absolute success rates. With success defined as a score of at least 5 out of 7, Opus 4.6 Max succeeds on 72.9% of cases under the Opus judge and 48.6% under the stricter GPT-5.4 judge. GPT-5 High reaches 35.7%. Raising the reasoning effort of Opus 4.6 from High to Max increases its success rate by 8.6 percentage points. Failure analysis attributes 67% of errors to confusion at the boundaries between vulnerability categories. High-profile cases score no higher than low-profile ones, providing evidence against memorization-driven score inflation.",
+      "topics": [
+        "C-chain"
+      ],
+      "aliases": [
+        "根因分析",
+        "EVM 攻击",
+        "智能体",
+        "基准"
+      ],
+      "url": "https://arxiv.org/abs/2612.10624",
+      "pdf": "https://arxiv.org/pdf/2612.10624"
+    },
+    {
+      "id": "2612.13805",
+      "title": "Into a Darker Forest: Unveiling and Quantifying Sandwich Attacks on Solana",
+      "authors": [
+        "Xuanming Liu",
+        "Yujing Chen",
+        "Zhiyuan Wan",
+        "Guangyu Peng",
+        "Chao Hui",
+        "Difan Xie",
+        "Xiaohu Yang"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "系统测量 Solana 上的三明治攻击并分析验证者特权，无 LLM，对象是 Solana 交易排序。",
+      "abstract": "在各类最大可提取价值（MEV）活动里，三明治攻击通常被认为特别有害，因为攻击者直接从受害者身上获利。Solana 吞吐高、手续费低，三明治攻击者和受害者所处环境与以太坊等链明显不同：没有公开交易内存池，验证者完全控制交易排序，并且区块领导者日程是确定的。但关于 Solana 三明治攻击的文献很少。本文给出对 Solana 三明治攻击的首次系统研究。鉴于生态复杂，作者先建立方法，覆盖多种三明治变体，并把有意的三明治攻击者与高频交易者及其他巧合交易者分开。把这些技术用到最近三个月快照中的 236 亿笔交易，构造高置信的 Solana 三明治攻击数据集。量化分析显示，这一生态在观察窗口内产生约 280 万美元利润，并且仍在演变。作者还首次提出两种机制：攻击者利用验证者特权来获得执行三明治攻击的优势，这两种机制占利润的相当一部分。这些结果说明了 Solana 暗森林里有哪些参与者。",
+      "abstractEn": "Among various Maximal Extractable Value (MEV) activities, sandwich attacks are widely regarded as particularly harmful, as attackers profit directly at the expense of their victims. Solana, a high-throughput and low-fee blockchain, presents a fundamentally different environment for sandwich attackers and their victims compared with Ethereum and other blockchains: it has no public transaction mempool, grants validators full control over transaction ordering, and follows a deterministic block leader schedule. However, the literature on sandwich attacks on Solana remains scarce, leaving this darker forest largely underexplored. This work presents the first systematic study of sandwich attacks on Solana. Given the complexity of the Solana ecosystem, we first develop a methodology that captures multiple sandwich variants and distinguishes intentional sandwich attackers from high-frequency traders and other coincidental traders. Applying these techniques to 23.6 billion transactions from a recent three-month snapshot, we construct a high-confidence dataset of sandwich attacks on Solana. Our quantitative analysis reveals an active and evolving ecosystem that generated USD 2.8M in profits during the observation window. Finally, we propose, for the first time, two mechanisms through which attackers leverage validator privileges to gain an advantage in executing sandwich attacks, accounting for a substantial share of the total profits. These findings shed light on the actors lurking in Solana's darker forest.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "MEV",
+        "三明治攻击",
+        "Solana",
+        "交易排序"
+      ],
+      "url": "https://arxiv.org/abs/2612.13805",
+      "pdf": "https://arxiv.org/pdf/2612.13805"
+    },
+    {
+      "id": "2612.07696",
+      "title": "Short Signature-Free Transactions in Byzantine Consensus",
+      "authors": [
+        "Patrick O'Grady",
+        "Guru-Vamsi Policharla"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用截短 MAC 代替后量子签名来认证拜占庭共识中的交易，无 LLM，对象是后量子区块链共识。",
+      "abstract": "后量子区块链里，用户交易签名会占掉大部分带宽，因为标准化签名方案比椭圆曲线方案大一个数量级以上。本文重新考虑 PBFT 时代的做法：用户与每个验证者共享对称密钥，用每个验证者一个消息认证码（MAC）来认证交易。作者给出两点观察。第一，每个验证者只验证自己的 MAC，所以提议者可以向每个验证者只发那一个 MAC，而不必广播全部 MAC。第二，只要仔细设计底层共识协议，就可以把每个 MAC 安全地截到很少几位。合在一起，每个验证者每笔交易收到的数据从后量子签名变成几位标签，甚至比椭圆曲线签名还短。作者把这一想法接到 Simplex（Chan-Pass TCC '23）上，在 n 至少为 5f+1 时不增加额外通信轮次。",
+      "abstractEn": "User signatures on transactions dominate the bandwidth of a post-quantum blockchain, as standardized signature schemes are over 10x larger than their elliptic-curve counterparts. We revisit an idea that dates back to PBFT, in which a user shares a symmetric key with every validator and authenticates a transaction with one message authentication code (MAC) per validator. We make two observations. First, each validator verifies only its own MAC, so the proposer can send each validator that one MAC instead of broadcasting all of them. Second, we show that by carefully designing the underlying consensus protocol, it is possible to securely truncate each MAC to just a few bits. Together, these observations reduce the data each validator receives per transaction from a post-quantum signature to a few-bit tag, which is far shorter than even an elliptic-curve signature. We integrate this idea into Simplex (Chan-Pass TCC '23), for n >= 5f+1, without introducing any additional rounds of communication.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "拜占庭共识",
+        "后量子",
+        "MAC",
+        "交易认证"
+      ],
+      "url": "https://arxiv.org/abs/2612.07696",
+      "pdf": "https://arxiv.org/pdf/2612.07696"
+    },
+    {
+      "id": "2026-3226",
+      "title": "Hotwire: Linking zkVM Tables without Fingerprints",
+      "authors": [
+        "Quang Dao",
+        "Justin Thaler",
+        "Emile Wambsgans"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "提出不用指纹总线、用独热指针链接 zkVM 表的方法，无 LLM，对象是 leanVM 等 zkVM。",
+      "abstract": "许多零知识虚拟机（zkVM）按指令类型把执行拆成无序表，再用总线把这些表连起来：总线是一种指纹论证，用来证明各表发送和接收的元组多重集合相同。总线的可靠性误差随元组数量线性增长，要在 128 位域上达到 128 位安全，每个元组大约需要一次哈希的工作量证明，中等轨迹就已经超过一千万次哈希。Twist and Shout（CRYPTO 2026）用独热地址代替指纹，但依赖单一按时间排序的轨迹，无序多表 zkVM 没有这种轨迹。本文提出 Hotwire，用独热指针链接无序表，可靠性误差是对数级的。对每一步执行，证明者提交指向执行位置、指令以及所访问内存单元的独热指针（连续单元按块各用一个指针），并通过这些指针查找复制的操作数和偏移，而不再提交它们。作者还给出在二元域上更高效的独热检查。Hotwire 可用于二元域，以及带椭圆曲线或格承诺的素数域。作者在 leanVM 中实现了 Hotwire；leanVM 是基于哈希的 zkVM，用于为以太坊聚合后量子签名。对 1400 个挑战域为 F_{2^{128}} 的 leanXMSS 签名，Hotwire 用每个挑战最多 5 位工作量证明达到 128 位逐轮可靠性，而 leanVM 的总线要 21 位工作量证明才能到 125 位。即便目标更强，Hotwire 仍少提交 30% 元素，峰值内存少 22%，在 Apple M4 Max 上 8 线程证明快 23%（单线程快 25%），证明大约大 4%。在验证两个聚合证明的递归步里，8 线程快 15% 到 21%（单线程快 24% 到 31%）。",
+      "abstractEn": "Many zero-knowledge virtual machines (zkVMs) split execution into one unordered table per instruction type and link those tables with a bus: a fingerprint argument proving that all tables send and receive the same multiset of tuples. Because a bus's soundness error grows linearly with the number of tuples, reaching 128-bit security over a 128-bit field requires proof of work of roughly one hash per tuple, already over ten million hashes for moderate traces. Twist and Shout (CRYPTO 2026) replace fingerprints with one-hot addresses, but they rely on a single time-ordered trace that unordered multi-table zkVMs lack. We present Hotwire, a bus replacement that links unordered tables using one-hot pointers with logarithmic soundness error. For each executed step, the prover commits one-hot pointers to its position in the execution, its instruction, and the memory cells it accesses (using one pointer per block of consecutive cells), and looks up copied operands and offsets through those pointers instead of committing them. We also introduce a more efficient one-hot check over binary fields. Hotwire works over binary fields, and over prime fields with elliptic-curve or lattice commitments. We implement Hotwire in leanVM, a hash-based zkVM that aggregates post-quantum signatures for Ethereum. For 1,400 leanXMSS signatures with challenge field F_{2^{128}}, Hotwire reaches 128-bit round-by-round soundness with at most 5 bits of proof of work per challenge, whereas leanVM's bus needs 21 bits of proof of work to reach 125 bits. Even at this stronger target, Hotwire commits 30% fewer elements, uses 22% less peak memory, and proves 23% faster with 8 threads on an Apple M4 Max (25% with one thread) with 4% larger proofs. In a recursive step verifying two aggregate proofs, Hotwire proves 15-21% faster with 8 threads (24-31% with one thread).",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "zkVM",
+        "SNARK",
+        "内存检查",
+        "leanVM"
+      ],
+      "url": "https://eprint.iacr.org/2026/3226",
+      "pdf": "https://eprint.iacr.org/2026/3226.pdf"
+    },
+    {
+      "id": "2026-3186",
+      "title": "Every Draw Counts: Implementing and Formally Verifying Modular, Adaptively Secure Stake-Based Threshold Multisignatures",
+      "authors": [
+        "Wuyunsiqin",
+        "Pyrros Chaidos",
+        "Pooya Farshim",
+        "Denis Firsov",
+        "Jia Liu",
+        "Raphael Toledo",
+        "Bingsheng Zhang"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "实现并形式化验证按权益加权的门限多重签名，无 LLM，对象是权益证明账本的轻客户端证书。",
+      "abstract": "按权益加权的证书让轻客户端不必重放历史就能验证权益证明账本。自适应对手可以腐化签名者、请求签名，并在消息和签名者组之间搜索，抽签（按权益加权的随机选择）不利就丢掉这次尝试。即便对手在看到抽签结果后再选最后一次尝试，安全性仍须成立。本文为按权益的门限多重签名（STMS）建立模块化框架来生成这类证书。作者定义在有界敌对权益比例下的自适应不可伪造性，以及在最低诚实权益比例下的正确性。STMS 由多重签名、带密钥哈希、向量承诺和证明系统构造，并把这两类保证归约到组件性质。为证不可伪造性，引入抽签不可打磨作为中间概念，使模块化归约不必依赖随机预言机，SNARK 电路也不必调用理想预言机。在随机预言机模型中，作者给出抽签不可打磨的累积界；再用 Merkle 承诺和随机预言机哈希，去掉界里仅有的平方根损失。文中给出 Schnorr 和 BLS 实现，Schnorr 归约到 DDH，不需重绕，主要损失来自猜测被攻击的密钥。Schnorr 实现是基于 PLONK 的 Rust 原型，曲线为 BLS12-381，签名在 Jubjub 上，哈希用 Poseidon 以减小电路。法定人数从 128 到 1024 票时，证明生成约 37 秒到 290 秒，证明大小和验证时间保持约 3316 字节和 3.35 毫秒。Schnorr 实现的安全性证明也在 EasyCrypt 中形式化验证，陈述可供对照论文核对。",
+      "abstractEn": "Stake-weighted certificates let light clients verify proof-of-stake ledgers without replaying their history. An adaptive adversary can corrupt signers, request signatures, and search across messages and signer groups, discarding attempts when the stake-weighted random selection (lottery) is unfavorable. Security must hold even when the adversary chooses its final attempt after seeing these lottery results. We develop a modular framework for stake-based threshold multisignatures (STMS) to produce these certificates. We define adaptive unforgeability for a bounded adversarial stake fraction and correctness for a minimum honest stake fraction. We construct STMS from a multisignature, keyed hash, vector commitment, and proof system, reducing both guarantees to component properties. For unforgeability, we introduce lottery ungrindability as an intermediate notion, keeping the modular reduction free of random oracles and the SNARK circuit free of ideal-oracle calls. In the random-oracle model, we prove a cumulative bound for lottery ungrindability and, with Merkle commitments and random-oracle hashing, eliminate the bounds' only square-root loss. We give Schnorr and BLS realizations, with Schnorr reductions to DDH that avoid rewinding and whose main loss comes from guessing the attacked key. We implement the Schnorr realization as a PLONK-based prototype in Rust over BLS12-381, with signatures on Jubjub and the Poseidon hash function to reduce the circuit size. For quorum sizes ranging from 128 to 1,024 votes, proof generation takes between 37 s and 290 s, while the proof size and verification time remain constant at 3,316 bytes and approximately 3.35 ms, respectively. The security proofs for the Schnorr-based realization are also formally verified in EasyCrypt, with human-readable statements that readers can check against the paper's claims.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "门限签名",
+        "权益证明",
+        "形式化验证",
+        "轻客户端"
+      ],
+      "url": "https://eprint.iacr.org/2026/3186",
+      "pdf": "https://eprint.iacr.org/2026/3186.pdf"
+    },
+    {
+      "id": "2026-3174",
+      "title": "Improved Dixon Resultants: Applications to Poseidon",
+      "authors": [
+        "Haohai Suo",
+        "Shiyao Chen",
+        "Guowei Liu",
+        "Meiqin Wang"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "改进 Dixon 结式算法并用于 Poseidon 哈希的代数分析，无 LLM，对象是面向算术化的哈希与以太坊相关实例。",
+      "abstract": "面向算术化（AO）原语的代数分析用多项式系统刻画 CICO 问题。结式是消元的有效方法。对多元系统，已有工作用格路径计数给出 Dixon 矩阵规模的精确估计，最终行列式则用最大秩子式。对二元系统，Bak 等人把 Villard 的快速 Sylvester 结式算法改用于缩轮 Poseidon。对多元系统，本文给出任意特征下 Dixon 矩阵秩的显式上界。秩界指导系数构造，Schur 压缩还能进一步缩小最终行列式所用矩阵。对 n 个二次方程，完整矩阵规模、秩界和指定的 Schur 核规模分别按 4^n、(3√3/2)^n 和 2^n 增长，再乘上 n 的多项式因子。对二元系统，作者把 Villard 的逆投影方法改到更小的 Dixon–Bézout 矩阵上。对全次数 a≥b 的输入多项式，证明一般结式代价为 Õ(a² + ab^(2−1/ω)) 次域运算，与基于 Sylvester 的界一致。在测试过的稠密二元基准上，实现快于基于 Sylvester 的实现。作者把多元算法用于 k≥3 的缩轮 Poseidon CICO-k，把二元算法用于 CICO-2。秩界给出更紧的消元代价估计，在测过的 CICO 系统上墙钟时间更短，包括三个来自以太坊悬赏实例的 CICO-2 系统。",
+      "abstractEn": "Algebraic analysis of arithmetization-oriented (AO) primitives uses polynomial systems to model CICO problems. Resultants provide an efficient method for variable elimination. For multivariate systems, previous work gives precise estimates of Dixon matrix size via lattice-path counting, whereas the final determinant uses a maximal-rank minor. For bivariate systems, Bak et al. adapted Villard's fast Sylvester resultant algorithm and applied it to reduced-round Poseidon. For multivariate systems, we derive an explicit upper bound on the Dixon matrix rank in every characteristic. The rank bound guides coefficient construction, and Schur compression can further reduce the matrix used for the final determinant. For n quadratic equations, the full matrix size, rank bound, and prescribed Schur core size scale as 4^n, (3√3/2)^n, and 2^n, respectively, up to polynomial factors in n. For bivariate systems, we adapt Villard's inverse-projection method to the smaller Dixon–Bézout matrix. For input polynomials of total degrees a ≥ b, we prove a generic resultant cost of Õ(a² + ab^(2−1/ω)) field operations, matching the Sylvester-based bound. On the tested dense bivariate benchmarks, our implementation is faster than the Sylvester-based implementation. We apply the multivariate algorithm to reduced-round Poseidon CICO-k problems for k ≥ 3 and the bivariate algorithm to CICO-2. The rank bound gives tighter elimination cost estimates, and we obtain shorter wall times on tested CICO systems, including three CICO-2 systems derived from Ethereum bounty instances.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "Poseidon",
+        "代数分析",
+        "zk 哈希",
+        "CICO"
+      ],
+      "url": "https://eprint.iacr.org/2026/3174",
+      "pdf": "https://eprint.iacr.org/2026/3174.pdf"
+    }
+  ]
+}
