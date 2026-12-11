@@ -1,0 +1,331 @@
+{
+  "date": "2026-12-11",
+  "papers": [
+    {
+      "id": "10.1109-tse.2026.3761055",
+      "title": "MkMaster: A Comprehensive Framework for Automated Detection and Impact Assessment of Secret Leakage in Mini-Apps",
+      "authors": [
+        "Yicheng Guo",
+        "Sen Zhang",
+        "Sen Chen",
+        "Likun Liu",
+        "Zhichao Hu",
+        "Mengmeng Ge",
+        "Xiangzhan Yu"
+      ],
+      "year": 2026,
+      "venue": "TSE",
+      "abstractOneWord": "用规则和大模型检测小程序硬编码密钥并评估影响，有 LLM，对象是移动小程序。",
+      "abstract": "小程序在移动平台上越来越常见，开发轻、服务接入也灵活。但小程序里把凭证写死在代码中很普遍，安全风险很大。已有工作多只覆盖特定平台或固定格式的凭证，对多样凭证及其后续影响评估不够。本文提出 MkMaster，自动检测并评估小程序中的密钥泄漏。按凭证特点分成三类，并分别设计检测方法：显式凭证用规则匹配，接口相关凭证用大模型读文档，混淆凭证用大模型推断。除检测外，MkMaster 还对硬编码凭证做自动影响评估：用污点分析跟踪凭证传播，再用动态分析看运行时行为，归纳出四类主要安全影响：资源耗尽、敏感数据获取、伪造认证、未授权访问。凭证检测精度 93.0%、召回率 92.7%。在 8 个平台共 201,139 个小程序上找到 119,383 个凭证。本文系统分析了小程序硬编码凭证，并给出较完整的影响评估。工具已开源。",
+      "abstractEn": "Mini-apps have become increasingly popular on mobile platforms, offering lightweight development and flexible service integration. However, the widespread practice of hard-coding credentials in mini-apps poses significant security risks. Prior work has primarily focused on detecting credentials within specific platforms or with fixed formats, leaving a gap in coverage of diverse credentials and their subsequent impact assessment. To address these limitations, we present MkMaster, an automated system for detecting and evaluating secret leakage in mini-apps. We classify credentials into three categories based on their characteristics and design tailored detection methods: rule-based matching for explicit credentials, LLM-driven document analysis for API-related credentials, and LLM-based inference for obfuscated credentials. Beyond credential detection, MkMaster introduces an automated impact assessment framework for leaked hard-coded credentials. By combining taint analysis to track credential propagation with dynamic analysis to evaluate runtime behavior, we identify four primary security impacts: resource exhaustion, sensitive data acquisition, authentication forgery, and unauthorized access. MkMaster achieves 93.0% precision and 92.7% recall for credential detection. In evaluation, our large-scale study of 201,139 mini-apps across eight platforms identified 119,383 credentials. This work provides a systematic analysis of hard-coded credentials in mini-apps with a comprehensive impact assessment. We have open-sourced our tool to support future research.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "密钥泄漏",
+        "小程序",
+        "污点分析",
+        "漏洞检测"
+      ],
+      "url": "https://doi.org/10.1109/tse.2026.3761055"
+    },
+    {
+      "id": "10.1145-3872273",
+      "title": "VioAgent: LLM-Powered Logical Bug Detection in Autonomous Driving System",
+      "authors": [
+        "Zongan Huang",
+        "Zhiyi Yin",
+        "Jiarun Dai",
+        "Jiayi Zhao",
+        "Zhile Chen",
+        "Jingren Huang",
+        "Yuan Zhang",
+        "Min Yang"
+      ],
+      "year": 2026,
+      "venue": "TOSEM",
+      "abstractOneWord": "用大模型从白盒运行状态里找自动驾驶逻辑漏洞，有 LLM，对象是百度 Apollo 等自动驾驶系统。",
+      "abstract": "自动驾驶系统（ADS）在持续进步，但涉及 ADS 的交通事故仍然常见，其中最突出的是逻辑漏洞。这类漏洞一般不会导致模块崩溃，却会在特定驾驶条件或恶意攻击下造成违法或不安全驾驶，从而威胁道路安全。现有 ADS 测试多是黑盒，很难有效触发这类逻辑漏洞，例如对生成违规场景的引导有限。本文提出 VioAgent：用大语言模型做白盒检测，找出由逻辑漏洞导致的 ADS 违规。从白盒角度看，可从运行时内部代码状态（例如与违规相关的代码是否执行）推断潜在违规条件，也就是需要怎样改场景，因为这些信息能说明系统为何没有做出违规决策（例如哪些分支没走到）。在此引导下，VioAgent 可以细粒度、确定性地迭代调整场景，直到触发违规。作者收集中国和美国三个州共 45 条交通规则，在广泛使用的高层 ADS 栈百度 Apollo 上实验。VioAgent 在 45 条规则中触发了 41 条违规，平均每条不到 10 分钟，明显好于现有方法。",
+      "abstractEn": "Although autonomous driving systems (ADS) technology is continuously advancing, traffic accidents involving ADS remain frequent, with the most prominent issues being logical bugs. These bugs generally do not cause system failures (e.g., module crashes) but can lead to illegal or unsafe driving behaviors (e.g., traffic violations) under specific driving conditions or malicious attacks, thereby posing a threat to road safety. However, most ADS testing methods test ADS in a black-box manner, failing to effectively trigger such logical bugs (e.g., limited guidance for generating violation scenarios). In light of this, we introduced VioAgent, a white-box technique powered by large language models (LLM) to detect ADS violations caused by these logical bugs. To be specific, from a white-box perspective, we can infer the potential violation conditions (i.e., the required scenario modifications) from the runtime internal code states (e.g., the execution of violation-sensitive code) of the ADS, as this information can tell the reasons why the ADS did not make a violation decision (e.g., which code branches are not triggered). Guided by this information, VioAgent can iteratively perform the deterministic scenario adjustments in a fine-grained manner until violations are triggered. To evaluate VioAgent, we compiled a dataset of 45 traffic regulations from China and three states in the United States, and conducted experiments on Baidu Apollo, a widely used high-level ADS stack. Through experimental evaluation, VioAgent successfully triggered violations in 41 out of 45 traffic regulations, with an average time of under 10 minutes per violation, significantly exceeding current state-of-the-art methods.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "逻辑漏洞",
+        "自动驾驶",
+        "测试生成",
+        "白盒检测"
+      ],
+      "url": "https://doi.org/10.1145/3872273"
+    },
+    {
+      "id": "2612.13924",
+      "title": "PatchlessBench: Can Coding Agents Spot High-Severity Fixes Inside the Patchless Window?",
+      "authors": [
+        "Liav Eitan",
+        "Amit Berger",
+        "Lilach Saban",
+        "Roy Hajaj"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用基准测编程智能体能否在补丁窗口里找出高危安全修复，有 LLM，对象是开源软件仓库。",
+      "abstract": "开源软件的漏洞修复一旦提交到公开仓库，在安全公告发出前，补丁对所有人可见，却没有人被明确告知。这就是无补丁窗口：攻击者可以读提交并还原漏洞，防御方依赖的扫描器却还在等公告，因而保持沉默。对近期高危修复来说，这个窗口几乎总是开着的，而且大多数提交标题看不出这是安全修复。PatchlessBench 测量编程智能体能否在窗口内找出这类修复：每道题给智能体五个仓库和 200 条近期提交，要求它标出其中的高危修复，一共 89 个。作者评估了 8 种智能体配置，各跑三次，同时报告召回率和精度。即使最好的智能体也漏掉 59% 的修复，89 个里有 31 个在任何一次尝试中都没被标出。卡住它们的并不是读不到代码：这 31 个里有 22 个，至少有一次把改动代码的 90% 以上展示给了智能体。",
+      "abstractEn": "When a vulnerability in open-source software is fixed, the fix is committed in public before anyone announces it. Until the advisory appears, the fix is visible to everyone and flagged to no one. This is the patchless window: attackers can read the commit and work out the vulnerability, while the scanners defenders rely on wait for the advisory and stay silent. For recent high-severity fixes the window is almost always open, and most of their commit titles give no hint that the change is a security fix. PatchlessBench measures whether coding agents can find such fixes inside the window: each task gives an agent five repositories and 200 recent commits and asks it to raise the high-severity fixes among them, 89 in all. We evaluate eight agent configurations over three attempts each and report recall with precision beside it. Even the best agent misses 59% of the fixes, and 31 of the 89 are raised by no agent in any attempt. Reading the code is not what stops them: 22 of those 31 had at least 90% of their changed code displayed to an agent at least once.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "编程智能体",
+        "安全补丁",
+        "漏洞修复",
+        "基准"
+      ],
+      "url": "https://arxiv.org/abs/2612.13924",
+      "pdf": "https://arxiv.org/pdf/2612.13924"
+    },
+    {
+      "id": "2612.07666",
+      "title": "DriftKaller: Drift-Aware PoC Migration to Downstream Linux Kernels",
+      "authors": [
+        "Kun Hu",
+        "Nan Yang",
+        "Yiheng Cao",
+        "Xin Hu",
+        "Fuhui Yang",
+        "Bihuan Chen",
+        "Susheng Wu",
+        "You Lu",
+        "Qicai Chen",
+        "Yiheng Huang",
+        "Zhuotong Zhou",
+        "Wenyun Zhao"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用多智能体把漏洞概念验证迁到下游 Linux 内核，有 LLM，对象是 Ubuntu/Fedora/SUSE/Debian 内核。",
+      "abstract": "下游 Linux 内核会继承上游漏洞。要验证漏洞是否仍能触发，需要迁移概念验证（PoC）程序，并改好所需的配置选项。下游定制会带来两类漂移：配置选项漂移会妨碍内核启动或资源初始化，代码上下文漂移会改变触发条件。已有面向内核的方法往往只处理其中一类；通用智能体又缺少可复用经验和运行时状态，时间和 token 成本高。作者先在 Ubuntu、Fedora、SUSE、Debian 上的 361 对 PoC 迁移上评估已有方法并分析失败原因，随后提出 DriftKaller，用多智能体同时处理两类漂移。它建立内核资源到依赖配置选项的全局映射，并在编译前打开所需选项；迭代诊断 QEMU 启动失败，把验证过的修复沉淀成可复用技能。对代码上下文漂移，它比较上下游执行轨迹以定位分叉，给两个内核插桩以捕获关键变量的运行时状态，再用观察到的状态差引导 PoC 迁移。DriftKaller 成功迁移 327 对，成功率 0.91，约为最强基线（0.62）的 1.5 倍。在该数据集之外，它还发现 42 个此前未报告的下游影响，迁移后的 PoC 使 PortGPT 的补丁迁移成功率平均提高 46.3%。",
+      "abstractEn": "Downstream Linux kernels inherit upstream vulnerabilities. Verifying their triggerability requires migrating proof-of-concept (PoC) programs and adapting their required configuration options. However, downstream customization introduces two types of drift: configuration option drift prevents kernel booting or resource initialization, while code context drift alters vulnerability-triggering conditions. Existing kernel-oriented approaches only partially address one type of drift, whereas general-purpose agents lack guidance from reusable experience and runtime states, incurring unnecessary time and token costs. We conduct a preliminary study on 361 PoC migration pairs across Ubuntu, Fedora, SUSE, and Debian to evaluate existing approaches and analyze migration failures. Based on our findings, we propose DriftKaller, a multi-agent framework addressing both types of drift. It builds a global mapping from kernel resources to their dependent configuration options and enables the required options before compilation. It iteratively diagnoses QEMU boot failures and distills validated repairs into reusable skills. To address code context drift, it compares upstream and downstream execution traces to localize divergences, instruments both kernels to capture runtime states of critical variables, and guides PoC migration using observed state differences. DriftKaller successfully migrates 327 pairs with a success rate of 0.91, approximately 1.5 times that of the strongest baseline (0.62). Beyond this dataset, it uncovers 42 previously unreported downstream impacts of known upstream vulnerabilities, and its migrated PoCs improve PortGPT's patch migration success rate by 46.3% on average, confirming its practical usefulness.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "Linux 内核",
+        "PoC 迁移",
+        "多智能体",
+        "漏洞验证"
+      ],
+      "url": "https://arxiv.org/abs/2612.07666",
+      "pdf": "https://arxiv.org/pdf/2612.07666"
+    },
+    {
+      "id": "2612.17044",
+      "title": "An Autonomous AI Agent for Validating External Attack-Surface Exploitability",
+      "authors": [
+        "Ralph Elsaghbini",
+        "Omran Berjawi",
+        "Walid Fahs",
+        "Rida Khatoun"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用大模型挑选并参数化已有利用，验证外网攻击面是否真能打进去，有 LLM，对象是对外服务。",
+      "abstract": "组织对外暴露的服务里，哪些能被未认证攻击者真正打成立足点，漏洞扫描器往往答不好：版本落在 CVE 范围内，并不等于眼前这套构建可被利用。本文给出一个自主、检索接地的服务，直接验证外部可利用性。给定一个已授权的目标地址，固定的七阶段流水线在无人介入下从扫描做到核实立足点；大语言模型只负责从 Metasploit、Exploit-DB 和公开概念验证中挑选并参数化已有利用，模型自己写的代码不会打到目标上（仅有一处经过审计的例外）。成功只计真实拿到 shell、会话或信息泄露，并经人工核验，误报为零。该服务在固定实验基线上打中 25 个范围内利用中的 17 个，在公开靶场房间上打中 14 个中的 12 个；在无污染的自制目标上，覆盖从 33% 提到 80%，通用的、按形状键控的修复能迁移到未见过的服务。操作控制台、带缓存的可复现性和可审计的每次运行产物，使它能作为服务部署。",
+      "abstractEn": "Knowing which of an organisations exposed services an unauthenticated attacker could actually turn into a foothold is a defensive question that vulnerability scanners answer poorly: a version within a CVEs range is often not exploitable on the build in front of it. We present an autonomous, retrieval-grounded service that validates external exploitability directly. Given a single authorized target address, a fixed seven-stage pipeline drives the target from scan to a verified foothold with no human in the loop; the language model only judges selecting and parametrising curated exploits from Metasploit, Exploit-DB, and public proofof-concept code while no model-authored code reaches the target, save one audited exception. Success is credited only on a real shell, session, or disclosure, hand-verified at zero false positives. The service lands 17 of 25 in-scope exploits on fixed lab baselines and 12 of 14 on published rooms; on a contamination-free custom target, coverage rises from 33% to 80% as general, shape-keyed fixes transfer to unseen services. An operator console, cache-backed reproducibility, and auditable per-run artifacts make the capability deployable as a service.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "可利用性验证",
+        "攻击面",
+        "智能体",
+        "漏洞利用"
+      ],
+      "url": "https://arxiv.org/abs/2612.17044",
+      "pdf": "https://arxiv.org/pdf/2612.17044"
+    },
+    {
+      "id": "2612.15320",
+      "title": "Anomalous API Request Detection using LLM-Assisted Factorized Naive Bayes",
+      "authors": [
+        "Amir Mukeri",
+        "Ramesh Dhanalakota",
+        "Himanshu Gupta",
+        "Rakesh Mishra"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用统计模型加大模型做恶意 API 请求检测和一线研判，有 LLM，对象是通用 HTTP API 日志。",
+      "abstract": "检测恶意 API 请求很难，因为合法变化（例如新上线的接口）也可能和未见过的攻击一样稀有。只靠稀有度的检测器要么误报太多，要么漏掉新威胁。本文提出面向通用 API 请求日志的无监督检测框架，把因子化朴素贝叶斯、词法 n-gram 分析和大模型辅助研判合在一起。框架把每个 URI 归一成稳定的模式签名，并用 60 多个行为、结构和上下文特征表示请求；把联合概率转成惊讶分数，做幂律阻尼，再按该模式的历史支持量加权。这种可靠性加权相当于贝叶斯收缩：稀疏模式的估计更谨慎，支持充分的模式保留全部统计强度。按可靠性分层的阈值和门控或规则，把概率分数与独立的词法稀有信号结合起来。随后的多阶段流水线去掉扫描器和良性噪声、合并相关异常，并用大模型做自动的一线安全运营研判。作者在 10 天内采集的数十亿条 HTTP 请求上评估：统计阶段只标出 0.00003% 的请求，完整流水线把输出压到每天 2 到 5 个优先威胁。在 71 个未见过的可疑模式留出集上，分层阈值达到 100% 召回，误报率只绝对增加 0.006%。线上验证表明各阶段互补：统计模型负责广召回，大模型研判负责评估影响并给分析员排序。",
+      "abstractEn": "Detecting malicious API requests is difficult because legitimate changes, such as newly deployed endpoints, can be as rare as previously unseen attacks. A detector based on rarity alone therefore produces excessive false positives or misses novel threats. We present an unsupervised detection framework for general API request logs that combines Factorized Naive Bayes with lexical n-gram analysis and LLM-assisted triage. The framework normalizes each URI into a stable pattern signature and represents each request with more than 60 behavioral, structural, and contextual features. It converts the resulting joint probability into a surprise score, applies power-law damping, and weights the score by the amount of historical support for the pattern. This reliability weighting acts as Bayesian shrinkage: estimates from sparse patterns are treated cautiously, while well-supported patterns retain their full statistical strength. Reliability-tiered thresholds and a gated OR rule combine the probabilistic score with an independent lexical rarity signal. A multi-stage pipeline then removes scanner and benign noise, deduplicates related anomalies, and uses an LLM to perform automated L1 SOC triage. We evaluated the framework on billions of HTTP requests collected over 10 days. The statistical stage flagged 0.00003% of requests, and the complete pipeline reduced the output to 2-5 prioritized threats per day. On a held-out set of 71 novel suspicious patterns, tiered thresholding achieved 100% recall with a 0.006% absolute increase in the false-positive rate. Live validation shows that the stages serve complementary roles: the statistical model provides broad recall, while LLM-assisted triage assesses impact and prioritizes analyst response.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "API 安全",
+        "异常检测",
+        "告警研判",
+        "误报过滤"
+      ],
+      "url": "https://arxiv.org/abs/2612.15320",
+      "pdf": "https://arxiv.org/pdf/2612.15320"
+    },
+    {
+      "id": "2612.07019",
+      "title": "From Exploits to Guidelines: What LLMs Can and Cannot Automate in IoT Threat Intelligence",
+      "authors": [
+        "Philipp Normann",
+        "Carlotta Tagliaro",
+        "Martina Lindorfer",
+        "Daniel Arp"
+      ],
+      "year": 2026,
+      "venue": "WAITI @ ACSAC 2026",
+      "abstractOneWord": "用大模型对照已利用的 IoT 漏洞和安全指南，看哪些能自动做，有 LLM，对象是 IoT 设备与指南。",
+      "abstract": "IoT 安全指南旨在防止可被利用的漏洞，欧盟《网络弹性法案》也将要求产品上市时没有已知可利用漏洞。据作者所知，还没有研究把这类指南与实际已被利用的漏洞对照过。本文用美国 CISA 的 KEV 目录和已记录的 IoT 攻击做对照，并测试语言模型能自动完成什么、不能完成什么。语言模型流水线从漏洞报告中识别缺陷弱点，并分析 180 份 IoT 安全指南中的 24,698 条建议，指南数量约为先前人工研究的七倍，成本只有几美元。相对人工标注，它在 40 个测试缺陷上精确匹配 CWE 33 个，而 KEV 列出的第一个 CWE 只对上 25 个；抽全了 ETSI EN 303 645 的 78 条条款，并在 56 个已评分缺陷中的 55 个上把适用条款留在检索池里。KEV 列出的 204 个 IoT 漏洞里，注入和内存安全占 130 个；KEV 之外另 15 起事件原因中，有 7 起从弱口令或默认口令开始。指南是否真正能防止某个缺陷，仍是需要人判断的问题，作者内部也对模型具体挑选有分歧：40 个缺陷里分别确认了 35 个和 23 个。另一份样本中，80 条建议里有 36 条没有点名任何弱点。人工评定显示，EN 303 645 对 58 个已利用设备缺陷中的 57 个有适用条款；对手机平台和芯片缺陷，32 个里只有 11 个有条款，且没有一条针对该缺陷本身。",
+      "abstractEn": "IoT security guidelines aim to prevent exploitable vulnerabilities, and the EU Cyber Resilience Act will require products to reach the market without known exploitable vulnerabilities. To our knowledge, no study has compared such guidance with vulnerabilities known to have been exploited in practice. We do so using the US CISA's KEV catalog and documented IoT attacks, and test what language models can and cannot automate. Our language-model pipeline identifies flaw weaknesses from vulnerability reports and analyzes 24,698 recommendations from 180 IoT security guidelines, seven times as many guidelines as a prior manual study, for a few dollars. Against human labels, it matches the exact CWE for 33 of 40 test flaws, versus 25 for KEV's first-listed CWE, extracts all 78 provisions of ETSI EN 303 645, and keeps an applicable provision in its retrieval pool for 55 of 56 rated flaws. Injection and memory-safety flaws account for 130 of 204 KEV-listed IoT vulnerabilities, while weak or default credentials start 7 of 15 additional incident causes outside KEV. Whether guidance specifically prevents a flaw, however, remains a human judgment that divides even the authors, who confirm the model's specific picks for 35 and 23 of 40 flaws. In a separate sample, 36 of 80 recommendations name no weakness. Rated by hand, EN 303 645 has an applicable provision for 57 of 58 exploited device flaws. For phone-platform and chip flaws, it has one for only 11 of 32, and none that addresses the flaw specifically.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "IoT 安全",
+        "威胁情报",
+        "指南对照",
+        "CWE"
+      ],
+      "url": "https://arxiv.org/abs/2612.07019",
+      "pdf": "https://arxiv.org/pdf/2612.07019"
+    },
+    {
+      "id": "2026-3244",
+      "title": "Verified but Vacuous: Lessons from Formalizing the XOR-then-MAC Combiner with an LLM",
+      "authors": [
+        "Ada Mainetti",
+        "Christian Schaffner",
+        "Sebastian R. Verschoor"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "用大模型在 EasyCrypt 里形式化 XOR-then-MAC 混合封装并修证明漏洞，有 LLM，对象是混合 KEM 组合器。",
+      "abstract": "混合方案把经典和后量子原语合在一起，以同时应对量子对手和其他密码分析进展。追求主动安全的混合密钥封装机制（KEM）可能受到混搭攻击。XOR-then-MAC（XtM）混合用强鲁棒的消息认证码（MAC）组合器抵御混搭：标签由两把密钥生成，即使其中一把由对手选择，仍提供一次性不可伪造。原稿的纸笔证明依赖这一性质来得到 XtM 的主动安全。XtM 的吸引力在于：除 KEM 自身安全外不再需要计算假设。但已有不引入这类假设的 MAC 组合器都达不到这一强安全要求，定理因此没有真实实例。本文修补了定理和证明：证明只要 MAC 满足一次性不可伪造和标签唯一，就足以保证 XtM 安全。修补后的界还计入了原稿定理缺失的 KEM 解封装失败。另外给出 XtM 的嵌套变体，其经典安全不依赖后量子 KEM 的正确性。在大模型协助下，作者在 EasyCrypt 中验证了安全定理，用三种路径共生成六个证明。一种由人写安全定义、模型补完证明；第二种连定义也由模型生成；第三种让模型去证原定理：它发现了正确性问题，但修法不满意，直到被要求实例化定理才发现 MAC 安全定义的问题。这说明即使证明由大模型形式化，仍需要人审查定义和假设。",
+      "abstractEn": "Hybrid schemes combine classical and post-quantum primitives to mitigate the risk of both quantum adversaries and other cryptanalytic advances. Hybrid Key Encapsulation Mechanisms (KEMs) aiming for active security can be vulnerable to mix-and-match attacks. The XOR-then-MAC (XtM) hybrid protects against mix-and-match using a strongly robust Message Authentication Code (MAC) combiner, which generates a tag from two keys and provides one-time unforgeability even when one of the keys was chosen adversarially. The original pen-and-paper proof relies on this property for the active security of XtM. The appeal of XtM is that it requires no computational assumption beyond the security of the KEMs. However, none of the proposed MAC combiners that avoid such assumptions achieve this strong security requirement, leaving the theorem without an actual instantiation. In this work we repair the theorem and its proof. We prove that MACs with one-time unforgeability and unique tags suffice for the security of XtM. The repaired bound accounts for KEM decapsulation failures, which were missing from the original theorem. Additionally, we include a nested variant of XtM, whose classical security does not depend on the correctness of the post-quantum KEM. Using assistance from an LLM, we verify the security theorems in EasyCrypt. Using three different approaches, we generate a total of six proofs. In one approach we (humans) generated the security definitions and the LLM finished the proof. In the second approach, the LLM generated the definitions as well. In the third approach, we let the LLM produce an EasyCrypt proof of the original theorem: it did find the correctness issue, although its resolution was unsatisfactory, but it did not detect the issue with the MAC security definition until prompted to instantiate the theorem. This illustrates that machine-checked proofs still require human review of definitions and assumptions, especially now that proofs are increasingly formalized by LLMs.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "形式化验证",
+        "混合 KEM",
+        "EasyCrypt",
+        "证明助手"
+      ],
+      "url": "https://eprint.iacr.org/2026/3244",
+      "pdf": "https://eprint.iacr.org/2026/3244.pdf"
+    },
+    {
+      "id": "2612.16964",
+      "title": "PLINK: Verified Constraint Generation for the PLONK zkSNARK",
+      "authors": [
+        "Pablo Castellanos-García",
+        "Ignacio Cascudo",
+        "Dario Fiore",
+        "Niki Vazou"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用带精化类型的 DSL 形式化验证 PLONK 电路约束生成，无 LLM，对象是 zkSNARK 电路。",
+      "abstract": "zkSNARK 让证明者向验证者表明自己知道满足给定数学关系的私有信息，但需要把该关系编成代数约束系统，每条约束是多项式方程。这种编码像机器码一样底层，手写既繁琐又容易错。为此出现了高层领域特定语言（DSL），用来写关系并翻译成代数约束。即便有 DSL，用户仍可能写错程序，或正确程序被编译成错误约束系统；无论哪种，得到的约束都可能被恶意用户利用。本文提出 PLINK（Programming Language for Integrity and Knowledge），一种经过形式化验证、带强类型的 DSL，用于把关系编成广泛使用的 zkSNARK 方案 PLONK 的约束系统。PLINK 用精化类型在静态上规约并验证高层 DSL 程序，并证明用户程序与生成的约束系统等价。作者用 PLINK 实现 Poseidon2 和 SHA-256 哈希，并形式化验证了其中部分组件，表明它足以编码常用密码函数。",
+      "abstractEn": "A zkSNARK is a cryptographic primitive that allows a prover to convince a verifier that they know some private piece of information satisfying a given mathematical relation R; however, zkSNARKs require that this relation R is encoded as an algebraic constraint system, where each constraint is a polynomial equation. Such an encoding is as low-level and unintuitive as machine code, making writing the equations tedious and error-prone. For this reason, high-level Domain-Specific Languages (DSLs) have been developed to specify the relations and translate them into algebraic constraints. However, even with these high-level DSLs, users can still write incorrect programs or correct programs can be compiled to an incorrect constraint system; in either case, the resulting constraint system may be exploited by malicious users. In this paper we present a Programming Language for Integrity and Knowledge (PLINK), a novel formally verified and strongly-typed DSL for encoding relations as constraint systems for PLONK, a widely used zkSNARK. PLINK relies on refinement types to both formally specify and statically verify high-level DSL programs and certify the equivalence between the user-written program and the produced constraint system. We use PLINK to implement the Poseidon2 and SHA-256 hash functions and formally verify some of their components, showing that it is expressive enough to encode commonly used cryptographic functions.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "zkSNARK",
+        "PLONK",
+        "电路安全",
+        "形式化验证"
+      ],
+      "url": "https://arxiv.org/abs/2612.16964",
+      "pdf": "https://arxiv.org/pdf/2612.16964"
+    },
+    {
+      "id": "2026-3211",
+      "title": "CALLA: Confidential Assets from Lattice Lookup Arguments",
+      "authors": [
+        "Dmytro Zakharov",
+        "Mykyta Redko",
+        "Viktoriia Balatska",
+        "Yevhen Hrubiian"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "用格上查找论证做 UTXO 机密资产，抗量子离散对数攻击，无 LLM，对象是机密交易协议。",
+      "abstract": "机密交易和机密资产方案让用户隐藏交易金额和资产类型，同时任何人仍能验证转账有效。许多已部署构造（如 Liquid、Monero 或 MWEB）依赖 Pedersen 承诺、Bulletproofs 范围证明和（或）资产满射证明，因此能破离散对数的量子对手可以把承诺打开成另一个金额，从而静默增发。已有基于格的替代方案存在，但一笔一入两出的交易就要几十 KB，而且据作者所知，没有一个在 UTXO 模型下支持多资产转账。本文提出 CALLA：面向 UTXO 模型的机密资产协议，效率足以部署，并依赖格假设：MSIS、MLWE 以及带二元误差的 LWE。单资产一入两出交易大小 13.9 KB，比 SMILE、MatRiCT+、Gao 等方案和 MatRiCT 小 1.9 到 7.3 倍；每多一个输入或输出只增加 0.7 KB。隐藏资产时，同样交易为 16.3 KB，验证约 4 毫秒。实现靠三点：把 Lyubashevsky、Nguyen 和 Plançon（CRYPTO 2022）的证明系统扩展为在小表上的基于求和检查的查找论证；由此在分圆环上高效算术化范围、余额和按资产余额约束，并隐藏交易携带多少种资产以及哪些输入输出共享资产；最后用截断承诺（Ajtai 承诺的一种实例化）承诺每个金额，统计绑定、仅 167 字节，且与所用证明系统原生兼容。文中给出安全证明、实现，以及对核心陈述的形式化验证。",
+      "abstractEn": "Confidential Transactions and Confidential Assets schemes allow users to hide the amounts and asset types used in transactions while still letting anyone verify that the transfer is valid. Many deployed constructions, such as those in Liquid, Monero, or MWEB, rely on Pedersen commitments, Bulletproofs range proofs and/or asset surjection proofs, and therefore, a quantum adversary that breaks the discrete logarithm problem can open a commitment to a different amount and silently inflate the supply. Lattice-based alternatives exist, but their transactions take tens of kilobytes already for one input and two outputs, and, to the best of our knowledge, none of them supports transfers of multiple assets in the unspent transaction outputs (UTXO) model. In this work, we introduce CALLA: a Confidential Assets protocol for the UTXO model that is efficient enough for deployment and relies on lattice assumptions: MSIS, MLWE, and LWE with binary errors. For a transaction with 1 input and 2 outputs of a single asset, our system produces a 13.9 KB transaction, which is 1.9 to 7.3 times smaller than SMILE, MatRiCT+, the scheme of Gao et al. and MatRiCT. Moreover, every additional input or output costs only 0.7 KB. With hidden assets, the same transaction takes 16.3 KB and is verified in 4 milliseconds. We achieve this result with three ideas. First, we extend the proof system of Lyubashevsky, Nguyen and Plançon (CRYPTO 2022) with sum-check-based lookup arguments over small tables. Second, this extension allows an efficient arithmetization of the range, balance, and per-asset balance constraints over cyclotomic rings, in which the proof hides both how many assets a transaction carries and which inputs and outputs share an asset. Finally, we commit to every amount with what we call a truncated commitment: an instantiation of the Ajtai commitment that is statistically binding, takes just 167 bytes, and is native to the employed proving system. We support our constructions with security proofs, implementation, and formal verification of core statements.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "机密资产",
+        "格密码",
+        "UTXO",
+        "范围证明"
+      ],
+      "url": "https://eprint.iacr.org/2026/3211",
+      "pdf": "https://eprint.iacr.org/2026/3211.pdf"
+    },
+    {
+      "id": "2026-3230",
+      "title": "Blockchain Security before Full Post-Quantum Migration under Weakened ECDLP Assumptions",
+      "authors": [
+        "Süleyman Kardas",
+        "Mehmet Sabir Kiraz"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "在椭圆曲线离散对数变弱时分析链上签名、共识和证明系统的暴露窗口，无 LLM，对象是区块链授权与共识。",
+      "abstract": "许多区块链依赖椭圆曲线签名、多项式承诺和基于配对的证明系统。受经典离散对数攻击可能改进的报告推动，本文在尚未完成全面后量子迁移、且密钥恢复受资源限制的前提下分析区块链安全，并用带预处理的通用恢复界作为分析暴露窗口的基线。对交易和智能合约授权，预先承诺的密钥日程固定后继密钥，并在受限伪造模型下把未授权动作限制为每个被攻破下标一次。对共识认证，把独立的每槽 ECDSA 密钥做带下标的 Merkle 承诺，新伪造的历史凭证需要分别恢复。计算工作量取决于验证者策略和多实例攻击模型。对基于配对的原语，作者研究设置标量被恢复时的 KZG 绑定，以及相对离散对数被恢复时 Groth16 的可靠性。对以太坊 KZG 仪式，公开辅助输入使 Cheon 攻击在配对目标群上的主导指数相对通用平方根代价最多减少 7.5 比特。这些限制暴露的技术针对特定密钥恢复风险，并不提供后量子安全。",
+      "abstractEn": "Many blockchains rely on elliptic-curve signatures, polynomial commitments and pairingbased proof systems. Motivated by reports of possible improvements in classical discretelogarithm attacks, we analyse blockchain security before full post-quantum (PQ) migration, under resource-bounded key recovery. We use generic recovery bounds with preprocessing as a baseline for analysing exposure windows. For transaction and smart contract authorisation, a pre-committed key schedule fixes the successor key and limits unauthorised actions to one per compromised index under a restricted forgery model. For consensus authentication, indexed Merkle commitments to independent per-slot ECDSA keys require distinct recoveries for newly forged historical credentials. The computational work depends on the verifier policy and the multi-instance attack model. For pairing-based primitives, we study KZG binding under setup-scalar recovery and Groth16 soundness under relative discrete-logarithm recovery. For the Ethereum KZG ceremony, public auxiliary inputs reduce the leading exponent of Cheon's attack in the pairing target group by up to 7.5 bits relative to generic square-root cost. These exposure-limiting techniques address specific key-recovery risks but do not provide PQ security.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "后量子迁移",
+        "ECDSA",
+        "KZG",
+        "共识认证"
+      ],
+      "url": "https://eprint.iacr.org/2026/3230",
+      "pdf": "https://eprint.iacr.org/2026/3230.pdf"
+    },
+    {
+      "id": "2026-3228",
+      "title": "On the (In)Security of Zero-Knowledge Quantized Inference",
+      "authors": [
+        "Jiayi Xu",
+        "Chongyang Gao",
+        "Xinpeng Yang",
+        "Anish Subash",
+        "Tong Zhou",
+        "Meng Hao",
+        "Xiaolin Xu",
+        "Chenkai Weng"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "指出公开量化参数会破坏 ZKML 模型隐私并给出隐藏这些参数的证明，无 LLM 作检测方法，对象是零知识量化推理电路。",
+      "abstract": "机器学习的零知识证明（ZKML）让 AI 服务提供商在隐藏模型参数的同时证明一次推理。近期 ZKML 系统把量化参数（例如每张量的尺度和零点）作为公开元数据发给验证者，并当作 ZKML 电路的公开输入，量化推理证明因此比以往快很多。但这些参数与权重等私有模型参数直接相关，公开它们会泄露 ZKML 本应保护的内容。本文给出一条攻击流水线，可用于针对已部署的可验证 AI 服务。攻击者从公开量化参数中提取关键信息后，把迁移对抗样本对图像分类器的成功率从 48.5% 提到 70.2%，对大模型越狱成功率从 11.5% 提到 44.6%。为此作者设计把量化参数作为见证提交的零知识量化推理证明：在偏差更小的四舍五入到偶数下证明带提交尺度的再量化，用与尺度无关的查找表评估非线性，并对每个见证相对公开界做范围检查以保证可靠性。配合一次性设置证明来提交并证明模型参数有效，相对公开参数的证明，ResNet-50 每次推理证明时间只增加 18.9%，transformer 增加 13.0%。",
+      "abstractEn": "Zero-knowledge proofs of machine learning (ZKML) let an AI service provider prove an inference while hiding the model parameters. Recent ZKML systems prove quantized inference by publishing the quantization parameters (e.g., per-tensor scales and zero points) to verifiers as public metadata. By using them as public inputs to ZKML circuits, the proof of quantized inference is improved dramatically from previous approaches. However, these parameters are directly relevant to private model parameters such as weights, so publishing them reveals what ZKML is meant to protect. In this work, we develop an attack pipeline that an attacker can use to target a deployed verifiable AI service. We show that by identifying critical information from the published quantization parameters, an attacker raises the success rate of transferred adversarial examples against an image classifier from 48.5% to 70.2% and of jailbreaks against an LLM from 11.5% to 44.6%. We therefore design a zero-knowledge proof of quantized inference that commits to quantization parameters as witnesses. It proves requantization with committed scales under less biased round-half-to-even, evaluates nonlinear functions through scale-independent lookup tables, and range-check every witness against public bounds to ensure soundness. With a one-time setup proof that commits to model parameters and proves their validity, our scheme only increases the per-inference proving time by 18.9% for ResNet-50 and 13.0% for transformer, compared to proofs with public parameters.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "ZKML",
+        "量化推理",
+        "电路安全",
+        "模型隐私"
+      ],
+      "url": "https://eprint.iacr.org/2026/3228",
+      "pdf": "https://eprint.iacr.org/2026/3228.pdf"
+    }
+  ]
+}
