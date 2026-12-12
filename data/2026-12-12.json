@@ -1,0 +1,210 @@
+{
+  "date": "2026-12-12",
+  "papers": [
+    {
+      "id": "10.1145-3874203",
+      "title": "FuncGuard: Function-level Smart Contract Generation through Context-aware and Self-verifying LLM Agents",
+      "authors": [
+        "Ben Wang",
+        "Yanxiang Tong",
+        "Hai Dong",
+        "Xiao Wang",
+        "Yan Xiao",
+        "Lingxiao Jiang",
+        "Pengcheng Zhang"
+      ],
+      "year": 2026,
+      "venue": "TOSEM",
+      "abstractOneWord": "用带仓库上下文和自验证循环的大模型智能体生成智能合约函数，再用编译、测试和 Slither 做安全门控，有 LLM，对象是 Solidity/Foundry 项目。",
+      "abstract": "智能合约常管理高价值资产，部署后很难改，因此代码生成必须安全、可靠。已有方法（模板、深度学习、大模型）提升了合约生成，但放到真实项目仓库里仍受限：依赖复杂时生成成本高，生成的函数接入后可能编不过、测不过或过不了安全检查。为此提出 FuncGuard：带仓库上下文、能自验证的大模型智能体，用来提高函数级智能合约生成的可靠性。为降低复杂仓库中的生成成本，它把任务做成在真实 Foundry 项目里、范围锁定的仓库级合成——只能改目标函数。它规范化任务、解析项目、建隔离工作区，再根据函数签名和自然语言需求生成可插入的候选实现。为提高接入后的可靠性，它用状态对齐的验证循环：把 Forge 编译和测试日志压成可执行的修复反馈，并按编辑策略约束大模型改写。功能验证通过后，再用 Slither 做基于 diff 的可靠性门控，只看目标函数范围内新引入的漏洞发现。在仓库级 Solidity 基准 SolEval（1,125 个任务）上，与同一 Claude-Sonnet-4.5 骨干的 Vanilla-LLM 相比，Compile@1 从 78.13% 提到 94.22%，Pass@1 从 36.00% 提到 64.35%，SecurityAware@1 从 31.28% 提到 62.22%。也优于通用智能体基线；在基于 Qwen 的辅助对比中，正确性和安全意识也好于 PrefGen。",
+      "abstractEn": "Smart contracts often manage high-value assets and are difficult to modify after deployment, making secure and reliable code generation essential. Existing methods (e.g., template-, deep-learning-, and LLM-based methods) have improved smart contract generation, but they remain limited when applied to real project repository contexts: generation is costly under complex project dependencies, and generated functions may fail compilation, tests, or security checks after integration. To address these limitations, we propose FuncGuard, a context-aware and self-verifying LLM agent designed to improve the reliability of function-level smart contract generation. To reduce generation cost in complex repositories, FuncGuard formulates generation as a repository-grounded, range-locked synthesis task in real Foundry projects, where only the target function can be modified. It normalizes the task, resolves the project, creates an isolated workspace, and synthesizes an insertable candidate from the function signature and natural-language requirement. To improve post-integration reliability, FuncGuard further refines the candidate through a state-aligned verification loop that compresses Forge compilation and test logs into actionable repair feedback and guides edit-policy constrained LLM refinement. Once functional verification passes, Slither serves as a diff-based reliability gate for newly introduced vulnerability findings within the target-function scope. We evaluate FuncGuard on SolEval, a repository-level Solidity benchmark with 1,125 tasks. Compared with Vanilla-LLM under the same Claude-Sonnet-4.5 backbone, FuncGuard improves Compile@1 from 78.13% to 94.22%, Pass@1 from 36.00% to 64.35%, and SecurityAware@1 from 31.28% to 62.22%. It also outperforms general-purpose agent baselines and achieves better correctness and security awareness results than PrefGen under a Qwen-based auxiliary comparison.",
+      "topics": [
+        "C-chain"
+      ],
+      "aliases": [
+        "智能合约生成",
+        "LLM智能体",
+        "Slither",
+        "漏洞门控"
+      ],
+      "url": "https://doi.org/10.1145/3874203"
+    },
+    {
+      "id": "2612.12648",
+      "title": "From LLM Reasoning to Verified Behavior: Execution-Grounded Specification Induction for Compatibility Auditing",
+      "authors": [
+        "Yuchen Zhang",
+        "Yuwei Liu",
+        "Yanhao Wang",
+        "Minghua Wang",
+        "Lin Huang"
+      ],
+      "year": 2026,
+      "venue": "AAAI 2027",
+      "abstractOneWord": "用大模型智能体从执行探针归纳规范并做兼容性审计，有 LLM，对象是 Linux 兼容内核 Asterinas 的系统调用。",
+      "abstract": "大模型可以根据文档和源代码推理软件行为，但需求是隐式时，这些结论很难核对。兼容性审计里，测试套件把行为期望写进单条测试，而直接用大模型审计又可能报出系统实际并不存在的差异。本文提出 SysAudit：一个以执行为依据、做规范归纳和兼容性审计的大模型智能体框架。SysAudit 为每个实现单独归纳规范，每条断言写成条件和可观察的预期结果。它生成探针，在对应系统上测试并修正断言，再把得到支持的断言对齐到同一模式，找出候选差异。对每个候选，它检查两边前提是否成立，只有探针复现了预测差异才报告分歧。作者在内存安全、兼容 Linux 的操作系统 Asterinas 的全部 239 个系统调用上评估。三次运行共发现 18 个独立兼容性缺陷，并得到 Asterinas 开发者确认。直接大模型审计找到 12 个，Syzkaller 找到 8 个，三套系统调用测试套件各自最多 4 个。结果表明：把推理落到可证伪的执行上，能让大模型智能体在隐式行为需求下更可靠地做语义分析。",
+      "abstractEn": "Large language models (LLMs) can reason about software behavior from documentation and source code, but their conclusions are difficult to check when requirements are implicit. In compatibility auditing, test suites encode behavioral expectations in individual tests, while direct LLM auditing can report differences that the systems do not exhibit. We present SysAudit, an LLM-agent framework for execution-grounded specification induction and compatibility auditing. SysAudit independently infers a specification for each implementation, expressing each claim as a condition and an expected observable outcome. It generates probes to test and refine claims on the corresponding system, then aligns the supported claims under a shared schema to identify candidate differences. For each candidate, SysAudit checks that the preconditions hold on both systems and reports a divergence only if the probes reproduce the predicted difference. We evaluated SysAudit on all 239 system calls implemented by Asterinas, a memory-safe, Linux-compatible operating system. Across three runs, SysAudit found 18 distinct compatibility bugs that Asterinas developers confirmed. Direct LLM auditing found 12, Syzkaller found 8, and each of the three syscall test suites found at most 4. These results demonstrate that execution-grounded, falsifiable reasoning can make LLM agents more reliable for semantic analysis under implicit behavioral requirements.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "规范归纳",
+        "兼容性审计",
+        "系统调用",
+        "大模型智能体"
+      ],
+      "url": "https://arxiv.org/abs/2612.12648",
+      "pdf": "https://arxiv.org/pdf/2612.12648"
+    },
+    {
+      "id": "2612.16746",
+      "title": "From Malware Functions to MITRE ATT&CK Tactics: Evaluating the Capability of Large Language Models",
+      "authors": [
+        "Anagha S Nair",
+        "Vignesh Kumar Kembu",
+        "K V Riya",
+        "Antony Samuel",
+        "Antonino Nocera",
+        "Vinod P"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "评估大模型能否从反编译的 Windows PE 函数推断 MITRE ATT&CK 战术，有 LLM，对象是 Windows 恶意软件二进制。",
+      "abstract": "静态恶意软件分析需要大量逆向经验，才能人工查看反编译代码并推断攻击意图。大模型在自动理解代码上有潜力，但它们能否把底层二进制逻辑映射到标准威胁框架，仍缺少量化。本文评估大模型能否直接从 Windows PE 二进制的反编译例程推断 MITRE ATT&CK 战术。用 Ghidra 静态抽出单个函数，在零样本和少样本提示下测模型表现。为衡量归因可靠性，用 Jaccard 相似度量化模型之间的一致性，并把预测战术集合与真实威胁情报报告对照。结果刻画了大模型在自动行为归因上的准确度、一致性和可用边界，为把生成式模型接入静态逆向流程提供依据。",
+      "abstractEn": "Static malware analysis demands substantial reverse engineering expertise to manually inspect decompiled code and infer adversarial intent. While Large Language Models (LLMs) show promise in automated code comprehension, their capacity to map low-level binary logic to standardized threat frameworks remains largely unquantified. In this work, we evaluate the efficacy of LLM in inferring MITRE ATT&CK tactics directly from decompiled routines of Windows Portable Executable (PE) binaries. Specifically, we statically extract individual functions via Ghidra and assess model performance under zero-shot and few-shot prompting regimes. To evaluate attribution reliability, we quantify inter-model agreement via Jaccard similarity and benchmark predicted tactic sets against ground-truth threat intelligence reports. Our findings characterize the accuracy, consistency, and operational boundaries of LLMs in automated behavioral attribution, offering actionable insights for integrating generative models into static reverse engineering workflows.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "恶意软件分析",
+        "ATT&CK",
+        "大模型",
+        "逆向工程"
+      ],
+      "url": "https://arxiv.org/abs/2612.16746",
+      "pdf": "https://arxiv.org/pdf/2612.16746"
+    },
+    {
+      "id": "2612.16737",
+      "title": "Agentic Fault Analysis: Autonomous Key Recovery on Cryptographic Devices",
+      "authors": [
+        "Xhani Marvin Saß",
+        "Jean-Pierre Seifert"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用大模型智能体自动控制故障注入设备并恢复密码芯片密钥，有 LLM，对象是固件和硬件上的密码实现。",
+      "abstract": "专家做故障注入攻击时，可以把人为制造的物理故障变成设备上的密码密钥。一次成功的攻击取决于找注入参数、给故障建模，再从错误观测里推出密钥。大模型进步之后，问题变成：大模型智能体能不能充当这样的专家？给定目标和通过 agentlab（可复用抽象层）对故障注入硬件的控制，智能体可以从已有技术推出故障攻击并端到端执行。在固件和硬件实现的八种密码算法上，智能体都能恢复主密钥。时间冗余执行也挡不住：Opus 5.5 用多次故障注入，20 次里有 12 次恢复密钥。搭好之后，每个密钥大约只需几美元模型费用，无需人工介入。因此故障攻击会随硬件实例扩展，而不是随专家人数扩展，专业知识不再是可靠门槛。本文强调需要在规模上集成能检测故障注入的硬件传感器。",
+      "abstractEn": "In the hands of an expert, fault-injection attacks turn deliberate physical faults into a device's cryptographic key. A successful attack rests on identifying injection parameters, modeling the induced faults and deriving the key from faulty observations. Recent advances in large language models (LLMs) raise the question: can an LLM agent be that expert? Given the objective and control over fault-injection hardware through agentlab, our reusable abstraction layer, an agent derives fault attacks from established techniques and executes them end to end. Across eight ciphers implemented in firmware and hardware, agents recover the master key for each. Temporally redundant execution offers no remedy, either: Opus 5.5 recovers the key in 12 out of 20 attempts using multiple fault injection. Once set up, each key costs a few dollars in model usage and no human intervention. Fault attacks therefore scale with hardware instances rather than available experts, and expertise is no longer a reliable barrier. This work underlines the need to integrate hardware sensors that detect fault injection at scale.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "故障注入",
+        "密钥恢复",
+        "大模型智能体",
+        "硬件安全"
+      ],
+      "url": "https://arxiv.org/abs/2612.16737",
+      "pdf": "https://arxiv.org/pdf/2612.16737"
+    },
+    {
+      "id": "2612.15196",
+      "title": "LLM-Powered Intrusion Detection Systems for Unmanned Aerial Vehicles",
+      "authors": [
+        "Cong Chi Nguyen",
+        "Tuan-Cuong Vuong",
+        "Mai Xuan Trang",
+        "Huan Vu",
+        "Vu-Duc Ngo",
+        "Thien Van Luong"
+      ],
+      "year": 2026,
+      "venue": "Cluster Computing",
+      "abstractOneWord": "用指令微调的大模型对无人机网络流量做多类入侵检测，有 LLM，对象是无人机网络。",
+      "abstract": "近年已有不少基于机器学习和深度学习的无人机网络入侵检测系统。但这些模型多半需要大量标注数据才能做好，也难适应未见过的威胁。本文用指令微调的大模型做无人机入侵检测。据作者所知，这是首次在真实 UAV-ID 数据集上，用参数高效指令微调做多类攻击分类。做法是把表格化网络流量（含拒绝服务、重放、邪恶双胞胎、虚假数据注入）写成描述性文本提示，再用这些提示指令微调大模型，得到 LLM-IDS。该系统数据效率较高：在 UAV-ID 中抽出的 5,000 条标注样本上微调，F1 达到 84.54%，明显好于即使用两倍数据的现有机器学习基线。作者认为指令微调可以做出更省标注数据的入侵检测系统。",
+      "abstractEn": "In recent years, many machine learning and deep learning based intrusion detection systems (IDS) for Unmanned Aerial Vehicle (UAV) networks have been proposed. However, most of these models require large labeled datasets to achieve high performance and struggle to adapt to unseen threats. To address these challenges, our research introduces a novel approach by an instruction-tuned large language model (LLM) for UAV intrusion detection. To the best of our knowledge, this represents the first application of parameter-efficient instruction-tuning for multi-class attack classification on the real-world UAV-ID dataset. To achieve this, we serialize tabular network traffic data, which includes denial-of-service, Replay, Evil Twin, and false data injection threats into descriptive text prompts. These prompts are used to instruction-tune LLM, creating a novel LLM-IDS framework. The resulting LLM-IDS system shows strong data efficiency, achieving an 84.54% F1-score when fine-tuned on a limited training subset of 5,000 labeled samples drawn from the UAV-ID dataset. This performance significantly outperforms state-of-the-art (SOTA) machine learning-based baselines even when these baselines use twice the data. As such, our LLM-IDS establishes a new SOTA benchmark, highlighting the instruction-tuning paradigm for creating data-efficient IDS.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "入侵检测",
+        "无人机",
+        "指令微调",
+        "大模型"
+      ],
+      "url": "https://arxiv.org/abs/2612.15196",
+      "pdf": "https://arxiv.org/pdf/2612.15196"
+    },
+    {
+      "id": "2026-3250",
+      "title": "Groth's Lower Bound Is Tight: Two-Group-Element zk-SNARKs for NP Without Random Oracles",
+      "authors": [
+        "Alireza Shirzad"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "构造无随机预言机、证明仅两个群元素的公开可验证 zk-SNARK，无 LLM，对象是配对双线性群上的证明系统。",
+      "abstract": "Groth（EUROCRYPT 2016）证明：在通用群模型下，基于配对的 SNARK 不能把证明压到单个群元素，并追问这个下界能否延伸到排除两个群元素的 SNARK，若能，则他的三元素构造就是最优。此后更短证明都是绕开该不可能结果得到的，要么引入随机预言机，要么改成指定验证者；只在通用群模型里，问题一直未决。本文证明下界不能再延伸，因为它已经紧。作者在非对称通用双线性群模型中构造了一个公开可验证的 NP zk-SNARK，不用随机预言机，证明恰好是一个 G1 元素和一个 G2 元素。构造是关于新语言「子空间分解」的论证：给定多项式，要分解成落在两个给定线性空间里的两个因子。作者用从 exact cover by 3-sets 出发的确定性归约，证明子空间分解是 NP 完全的。",
+      "abstractEn": "In his seminal work, Groth (EUROCRYPT 2016) proved that a pairing-based SNARK in the generic group model cannot have a proof of a single group element, and asked whether this lower bound can be extended to rule out SNARKs with two group elements, which would prove the optimality of his three-element construction. Shorter proofs have since been obtained by bypassing the impossibility, either with a random oracle or in the designated-verifier setting, but in the generic group model alone the question has remained open. We show that the lower bound cannot be extended, because it is tight. We construct a publicly verifiable zk-SNARK for NP in the asymmetric generic bilinear group model, without a random oracle, whose proof consists of exactly one element of G1 and one element of G2. The construction is an argument for a new language that we call subspace factorization, in which the task is to factor a given polynomial into two factors that lie in two given linear spaces of polynomials. We prove that subspace factorization is NP-complete, by a deterministic reduction from exact cover by 3-sets.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "zk-SNARK",
+        "证明系统",
+        "通用群模型",
+        "配对"
+      ],
+      "url": "https://eprint.iacr.org/2026/3250",
+      "pdf": "https://eprint.iacr.org/2026/3250.pdf"
+    },
+    {
+      "id": "2026-3220",
+      "title": "OneVec: Compact Zero-Knowledge Preimage Proofs for SHA3-256 and Ascon-Hash256",
+      "authors": [
+        "Danilo Gligoroski"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "用 VOLE-in-the-head 给出 SHA3-256 与 Ascon-Hash256 的紧凑零知识原像证明，无 LLM，对象是哈希电路的 ZK 证明。",
+      "abstract": "作者把对旧海绵哈希 GAGE 的观察推广到 Keccak 和 Ascon：一轮变换（对 Keccak 和 Ascon 则是每一轮）可以用一个二进制状态向量加一层 AND 表示。该表示是 OneVec 的基础：只靠哈希函数，对公开 SHA3-256 或 Ascon-Hash256 摘要给出秘密原像的非交互零知识证明。方案使用 VOLE-in-the-head 和 QuickSilver 检查。每个置换状态是一个二进制向量，于是向前走三轮、再经逆非线性层向后走两轮。这样 Keccak-f[1600] 的 24 轮变成五块至多 9 次的约束，所有重复共享一棵 GGM 树，开口再用 Fiat–Shamir grinding 缩短。在 GF(2^216) 上，测得 16、32、128 字节秘密的 SHA3-256 证明分别是 16,385、16,529、17,393 字节，Ascon-Hash256 证明为 12,641 到 25,889 字节。在经典随机预言机模型中，对做 2^80 次询问的对手，知识误差至多 2^{-132.5}（最多 2^64 次诚实或模拟证明时仍成立），零知识优势至多 2^{-135.999}。小证明的代价是内存和时间：在 2026 年配备 Apple M5 Max、128 GB 内存的笔记本上用 18 线程，16 字节秘密的 SHA3-256 证明在 GF(2^216) 上证明 20 秒、验证 18 秒，峰值内存 11.9 GB。",
+      "abstractEn": "We extended to Keccak and Ascon our observation that one old sponge hash design, GAGE, can be expressed with one binary state vector and one AND layer per transform (and, for Keccak and Ascon, per round). That representation is the foundation of our OneVec design for non-interactive zero-knowledge proofs of knowledge of a secret preimage of a public SHA3-256 or Ascon-Hash256 digest from hash functions alone. We use VOLE-in-the-head and QuickSilver checks. As each permutation state is one binary vector, we use three rounds forward and two rounds backward through the inverse nonlinear layer. That turns the 24 rounds of Keccak-f[1600] into five blocks of constraints of degree at most 9, and all repetitions share one GGM tree whose opening is shortened by Fiat-Shamir grinding. Over GF(2^216) the measured SHA3-256 proofs have 16,385, 16,529 and 17,393 bytes for 16-, 32- and 128-byte secrets, and the Ascon-Hash256 proofs 12,641 to 25,889 bytes. In the classical random-oracle model, against adversaries making 2^80 queries, the knowledge error is at most 2^-132.5, also with up to 2^64 honest or simulated proofs, and the zero-knowledge advantage is at most 2^-135.999. The small proofs cost memory and time: on a 2026 laptop with an Apple M5 Max and 128 GB of memory, using 18 threads, a SHA3-256 proof of a 16-byte secret over GF(2^216) takes 20s to prove and 18s to verify with a peak memory of 11.9 GB.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "零知识证明",
+        "SHA3",
+        "VOLE",
+        "电路"
+      ],
+      "url": "https://eprint.iacr.org/2026/3220",
+      "pdf": "https://eprint.iacr.org/2026/3220.pdf"
+    },
+    {
+      "id": "2612.13109",
+      "title": "Towards Post-Quantum Blockchain Migration: Benchmarking ML-DSA, FN-DSA, and SLH-DSA in Polkadot Substrate",
+      "authors": [
+        "Raman Singh",
+        "Hitesh Tewari"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "把 NIST 后量子签名算法接到 Polkadot Substrate 并测交易性能，无 LLM，对象是区块链节点签名与共识。",
+      "abstract": "后量子密码的发展和 NIST 批准的后量子数字签名算法，正在推动后量子迁移。区块链目前用经典签名算法做交易签名和验证，因此面对后量子攻击是脆弱的。本文把 NIST 批准算法的全部变体（ML-DSA、FN-DSA、SLH-DSA）接到 Polkadot Substrate，并考察是否适合上链。这些变体接入了 Polkadot-SDK 和 Solochain 模板，Subxt 库也改成支持各变体的签名器。作者用定制 Subxt 客户端向运行中的改装 Solochain 突发提交 1000 笔交易，并在 instant seal 和标准共识两种模式下记录节点性能。结果显示：NIST 安全类别 1 的变体中 FN-DSA-512 最好，类别 3 中 ML-DSA-65 最好，类别 5 中 FN-DSA-1024 最好。",
+      "abstractEn": "The advancement of post-quantum cryptography and the release of NIST-approved post-quantum digital signature algorithms are supporting the post-quantum migration. Blockchain technology currently relies on classical signature algorithms for transaction signing and validation, which makes blockchain technology vulnerable to post-quantum attacks. In this research, all variants of NIST-approved algorithms such as ML-DSA, FN-DSA and SLH-DSA are integrated into the Polkadot Substrate blockchain and investigated for their suitability. These variants are integrated into Polkadot-SDK as well as the Solochain template. The Subxt library was also modified to include signers based on all variants. A burst of 1000 transactions was submitted to the running modified Solochain using a custom Subxt client. Various performance parameters were recorded for the running Solochain node in two modes: instant seal and the standard consensus mechanism. The result analysis shows that FN-DSA-512 performed best under NIST security category 1 variants, ML-DSA-65 among NIST security category 3 variants and FN-DSA-1024 among NIST security category 5 variants.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "后量子签名",
+        "Polkadot",
+        "区块链",
+        "共识"
+      ],
+      "url": "https://arxiv.org/abs/2612.13109",
+      "pdf": "https://arxiv.org/pdf/2612.13109"
+    }
+  ]
+}
