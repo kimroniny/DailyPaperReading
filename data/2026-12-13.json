@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-13",
+  "papers": [
+    {
+      "id": "2612.10160",
+      "title": "Practical Binary 1-day Vulnerability Discovery via Binary-to-Source Code Matching",
+      "authors": [
+        "Zhipeng Xue",
+        "Zhijie Liu",
+        "Zhipeng Gao",
+        "Yutian Tang",
+        "Ling Jiang",
+        "Sen Nie",
+        "Shi Wu"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用二进制到源码对齐加大模型校验，在剥离二进制里找已知漏洞，有 LLM，对象是第三方库剥离二进制。",
+      "abstract": "在二进制代码里发现漏洞很重要，例如第三方库；很多软件不发源码，只发剥离后的二进制包。已有工作用二进制对二进制匹配，效果不错，但很依赖二进制漏洞库，而这种库难建、难更新。例如最新的二进制漏洞库建于 2025 年，大约只有 600 个 CVE，实际不好用。为弥补这一不足，本文提出二进制到源码的漏洞检测方法 Vegeta：把二进制函数直接对上与 CVE 相关的源码。先训练二进制到源码的对齐模型，给二进制函数检索可能的漏洞；再用带上下文的漏洞过滤器减轻误报；最后用基于大模型的校验器区分已打补丁和未打补丁的情况。评估显示 Vegeta 相对当前最好的基线 BinaryAI，精确率、召回率和 F1 分别高 25.0%、9.5% 和 18.0%。实际案例中成功检出两个新近被利用的漏洞。",
+      "abstractEn": "Detecting vulnerabilities in binary code, such as third-party library packages, is an important task, because many software applications are distributed without source code and only release stripped binary packages. Previous studies achieved promising performance on this task by employing the binary-to-binary matching techniques. However, binary-to-binary matching heavily relies on the availability of a binary vulnerability database, which is hard to obtain and update. For example, the newest binary vulnerability database was constructed in 2025 and only contains around 600 CVEs, severely limiting its practical usage. To address the shortcomings of binary-to-binary matching methods, in this study, we propose a binary-to-source vulnerability detection approach, Vegeta, to detect binary vulnerabilities by directly matching binary functions to the CVE-related source code. Specifically, Vegeta first trains a binary-to-source alignment model to retrieve possible vulnerabilities for the binary functions. Following that, it uses a context-aware vulnerability filter to alleviate the false positive problem and uses an LLM-based validator to further distinguish patched and unpatched cases. The evaluation results demonstrate that Vegeta outperforms the state-of-the-art baseline, BinaryAI, by 25.0%, 9.5%, and 18.0% in Precision, Recall, and F1 score, respectively. Our practical case study shows that Vegeta successfully detects two newly exploited vulnerabilities, highlighting its practicality and effectiveness in real-world applications.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "二进制漏洞",
+        "源码匹配",
+        "大模型校验",
+        "第三方库"
+      ],
+      "url": "https://arxiv.org/abs/2612.10160",
+      "pdf": "https://arxiv.org/pdf/2612.10160"
+    },
+    {
+      "id": "2026-3281",
+      "title": "Sensors in the Loop: What a Harness Changes When LLM Coding Agents Implement AES, ARIA and SEED",
+      "authors": [
+        "Uijae Kim",
+        "Siwoo Eum",
+        "Hwajeong Seo"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "比较接入编译、已知答案和泄漏测试后，大模型编程智能体实现分组密码的质量变化，有 LLM，对象是 AES/ARIA/SEED 的 C 实现。",
+      "abstract": "编程智能体读的不只是提示词：操作者还会在工作目录里放文件、构建目标和工具。作者把这一层工作区叫做 harness，并问：智能体写出的密码代码，有多少质量来自 harness。各档 harness 只差智能体可运行的传感器（编译器、已知答案测试、吞吐基准、一阶泄漏测试）；各档指南只差点名该传感器的那一行规则；盲测档隐藏泄漏传感器的源码，最高档则公开。同一产品三个档次的模型，在可移植 C、AVX2 和一阶布尔掩码上实现 AES、ARIA 和 SEED，共 419 次隔离、外部打分的会话。只要有 shell，每个模型都能通过全部测试向量，最便宜的费用不到最贵的十分之一；已知答案测试看不出可测的额外收益。阈值已经达到的基准测不出吞吐变化；模型档次带来的变化超过两倍。仅有已知答案测试时，45 个掩码实现全部通过 1600 次随机掩码检查，但有两个会把份额重新合并，两个会按份额分支。泄漏测试在场且可读时，45 份初稿都没有这两种问题；测试会跑但源码隐藏时，45 份里有 3 份有问题，其中一次是同一模型再次做同样的份额合并，第一次运行就被抓住；每格重复五次，对比都不显著。对传感器的审查发现：指令归属错误、对份额上的分支视而不见的时序标志、依赖地址的统计，以及距均值重量只差一个单位的单字节错误——每组 25 条迹线时漏掉，按它自己的功耗模型大约 40 条以下也会漏。在 -O2 下，每一档大约一半实现会泄漏，而掩码参考实现在通用寄存器上保持干净；在寄存器转移模型下五分之四会泄漏，参考实现也在其中。代码、判定和记录均公开。",
+      "abstractEn": "A coding agent reads more than its prompt: the operator also places files, build targets and tools in its working directory. We call that workspace layer the harness and ask how much of the quality of agent-written cryptographic code it accounts for. Our harness levels differ only in the sensors the agent can run (compiler, known-answer test, throughput benchmark, first-order leakage test); the guides differ only in the rule line that names the sensor, and a blind arm hides the leakage sensor's source, which the top level exposes. Three model tiers of one agent product implement AES, ARIA and SEED in portable C, AVX2 and first-order Boolean masking over 419 isolated, externally graded sessions. With a shell every model passes every test vector, the cheapest at under a tenth of the cost of the most expensive; a known-answer test adds nothing measurable. A benchmark whose threshold is already met does not detectably change throughput; model tier changes it more than twofold. All 45 masked implementations written with a known-answer test alone pass 1600 random-mask checks, yet two recombine shares and two branch on a share. With the leakage test present and readable, none of 45 first drafts does either; with it run but hidden, 3 of 45 do, one the same recombination by the same model, caught on the first run; no contrast is significant at five repetitions per cell. An audit of the sensor finds misattributed instructions, a timing flag blind to branches on shares, address-dependent statistics, and a single-byte error one unit from the mean weight, missed at 25 traces per group and, by its own power model, below about 40. At -O2 about half of the implementations at every level leak while the masked reference stays clean on the general-purpose registers; under a register-transition model four fifths leak, the reference among them. Code, verdicts and transcripts are public.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "编程智能体",
+        "分组密码",
+        "侧信道",
+        "测试harness"
+      ],
+      "url": "https://eprint.iacr.org/2026/3281",
+      "pdf": "https://eprint.iacr.org/2026/3281.pdf"
+    },
+    {
+      "id": "2026-3287",
+      "title": "Olive: A Hash-Based Successor Chain for Bitcoin Holders",
+      "authors": [
+        "Yongge Wang"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "设计只用哈希签名保护余额的比特币衍生链，让持币人在椭圆曲线被破后仍能认领，无 LLM，对象是比特币及后量子签名。",
+      "abstract": "比特币的签名建立在 secp256k1 的离散对数问题上，Shor 算法可以解；2026 年公布的资源估计认为，攻击不到五十万物理量子比特、几分钟就能完成。多数系统准备采用的后量子签名 ML-DSA 建立在结构化格上，而 2026 年已有人工智能系统给出格方案的密码分析结果，其中包括模格上的渐近量子算法。这些结果都还没有打破 ML-DSA，但储值系统必须回答：币要押在哪种假设上、押几十年，而且密钥一旦被破无法撤销？本文给出 Olive：一条从比特币派生的链的设计与可运行原型，每个币只用哈希签名保护（SLH-DSA-SHA2-128s，FIPS 205），于是签名、工作量证明和全部承诺都归结到 SHA-256 的性质。Olive 在创世时不增发。快照里的每笔比特币余额都预留，可一比一认领：要么事先登记，即使后来椭圆曲线被破也仍然安全；要么在限时窗口直接认领，公开可验证的量子金丝雀会提前结束该窗口；无人认领的余额用作区块奖励。该链与比特币合并挖矿，难度规则用 ASERT，公证检查点在固定高度过期；区块奖励从有上限的池子里按平滑的四年减半发放；区块权重上限在增长上限内随需求调整；按输入计的验证预算把整块验证成本限制在大约三分之一秒、单核验签。作者给出全部格式和规则，报告三轮内部审查，并测量设计代价。一笔支付重 8,448 权重单位，大约是比特币 Taproot 支付的 14 倍，在 1600 万上限下每块 1,893 笔。若用 NIST 草案 SP 800-230 的 3,856 字节参数集，支付会轻 47%，哈希调用少 7.7 倍，但密钥生成和签名各自超过 109 次哈希调用（服务器单核 106 秒和 133 秒），因此该参数集更适合很少使用的密钥，而不是钱包。Olive 的密钥版本机制允许用软分叉加入这类参数集。原型见 https://github.com/olivechain/olive-pub。",
+      "abstractEn": "Bitcoin's signatures rest on the discrete logarithm problem on secp256k1, which Shor's algorithm solves; resource estimates published in 2026 put the attack at fewer than half a million physical qubits and minutes of run time. The post-quantum signature most systems are adopting, ML-DSA, rests on structured lattices, and in 2026 AI systems contributed cryptanalytic results on lattice schemes, among them an asymptotic quantum algorithm for module lattices. None of these results breaks ML-DSA, but they bear on the question a store of value has to answer: on which assumption should coins rest for decades, with no way to revoke a key after a break? We present Olive, the design and a working prototype of a Bitcoin-derived chain in which every coin is protected by hash-based signatures only (SLH-DSA-SHA2-128s, FIPS 205), so that signatures, proof of work and all commitments reduce to properties of SHA-256. Olive mints nothing at genesis. Every Bitcoin balance in a snapshot is reserved and can be claimed one-for-one, either through a pre-registration that stays safe if elliptic curves are broken later, or through a time-limited direct claim that a publicly verifiable quantum canary ends early; balances nobody claims fund block rewards. The chain is merge-mined with Bitcoin under an ASERT difficulty rule, with notary checkpoints that expire at a fixed height; block rewards follow a smooth four-year half-life drawn from a capped pool; the block weight limit adapts to demand under a growth cap; and a per-input validation budget bounds the cost of validating a full block to about a third of a second of signature checking on one core. We specify every format and rule, report three internal review rounds, and measure the cost of the design. A payment weighs 8,448 weight units, about 14 times a Bitcoin Taproot payment, which gives 1,893 payments per block at the 16-million ceiling. With the 3,856-byte parameter set of NIST's draft SP 800-230 a payment would weigh 47% less and verify with 7.7 times fewer hash calls, but key generation and signing each take more than 109 hash calls (106 s and 133 s on a server core), so that set suits rarely used keys rather than wallets. Olive's key versioning lets such sets be added by soft fork. The prototype is available at https://github.com/olivechain/olive-pub.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "比特币",
+        "哈希签名",
+        "后量子",
+        "合并挖矿"
+      ],
+      "url": "https://eprint.iacr.org/2026/3287",
+      "pdf": "https://eprint.iacr.org/2026/3287.pdf"
+    },
+    {
+      "id": "2026-3288",
+      "title": "Validator Changes and Equivocation Tolerance for Payments",
+      "authors": [
+        "Rui Morais"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "给无全局排序的支付协议补上验证人换届和分叉账户恢复，无 LLM，对象是 FastPay/Sui 一类支付系统。",
+      "abstract": "FastPay 和 Nano 按账户确认支付、不做全局排序，但没有安全的交接，分叉账户也可能永久锁死。旧投票在交接之后仍可能完成确认，因此 Sui Lutris 在纪元边界暂停快速路径，并丢掉冲突的两笔支付。RAI 去掉交接障碍，同时保留旧投票仍能完成的每一笔确认：即将离任的验证人根据签名报告在路径外交接检查点，下一委员会同时投票；带来源戳的锁让旧证书在委员会重叠时仍然有效。检查点不能丢掉旧投票可能最终敲定的内容，因此保留分叉的一侧，并在三个正常纪元内最终确认，账户所有人可以恢复账户。作者证明安全性和终止性，并在 TLA+ 中对规则做模型检测。跨区域实验中，换届期间六验证人原型的吞吐是暂停方案的 3 到 13 倍，95 分位延迟是其 1/5 到 1/13。",
+      "abstractEn": "FastPay and Nano confirm payments per account without global order, but lack safe handovers and may lock forked accounts forever. As old votes can complete confirmations after a handover, Sui Lutris pauses its fast path at epoch boundaries and drops both payments of a conflict. RAI removes the handover barrier yet keeps every confirmation old votes can still complete: outgoing validators agree off-path on a checkpoint from signed reports while the next committee votes, and origin-stamped locks keep old certificates valid across overlapping committees. Checkpoints, unable to drop what old votes may finalize, keep one side of every fork, final within three normal epochs, so owners recover their accounts. We prove safety and termination and model-check the rules in TLA+. Across regions, during handovers a six-validator prototype has 3 to 13 times the throughput of pausing and 5 to 13 times lower 95th-percentile latency.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "支付协议",
+        "验证人换届",
+        "拜占庭容错",
+        "equivocation"
+      ],
+      "url": "https://eprint.iacr.org/2026/3288",
+      "pdf": "https://eprint.iacr.org/2026/3288.pdf"
+    },
+    {
+      "id": "2026-3278",
+      "title": "Algebraic Cryptanalysis of ZK-Friendly Hash Function Polocolo",
+      "authors": [
+        "Bo Xu",
+        "Xingwei Ren",
+        "Yongqiang Li",
+        "Ya Han",
+        "Mingsheng Wang"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "对面向零知识证明的哈希 Polocolo 做代数分析并给出 CICO 攻击，无 LLM，对象是 ZK 友好哈希与查找论证电路。",
+      "abstract": "Polocolo 是 EUROCRYPT 2025 提出的面向算术化（AO）的哈希函数，用于带查找论证的零知识证明系统。它的 S 盒建立在幂剩余上，代数次数高。本文研究 Polocolo S 盒的代数性质，并据此给出约束输入约束输出（CICO）攻击。作者改进了设计者对状态宽度 3 的前向构造，并给出宽度 4 到 8 的反向构造。在标准参数下，CICO 攻击复杂度比设计者报告的低 9.53 到 26.67 比特。对全部 4 组紧参数，攻击复杂度低于其声称的 128 比特安全。宽度为 3 时，还给出从全零初态出发找 6 轮中 3 轮海绵碰撞、以及 4 轮半自由起始容量碰撞的方法。作者在 BLS12-381 的 255 比特标量域上实现这些方法，为 6 种宽度各找到 2 轮 CICO 解，并找到从零初始化的 3 轮海绵碰撞和 4 轮半自由起始容量碰撞。",
+      "abstractEn": "Polocolo is an arithmetization-oriented (AO) hash function introduced at EUROCRYPT 2025 for zero-knowledge (ZK) proof systems with lookup arguments. Its S-box is built on power residues and has high algebraic degree. In this paper, we study the algebraic properties of the Polocolo S-box and present a constrained-input constrained-output (CICO) attack based on them. We refine the designers' forward construction for state width 3 and give a reverse construction for widths 4 through 8. For the standard parameter sets, the complexities of our CICO attack are 9.53 to 26.67 bits lower than those reported by the designers. For all 4 tight parameter sets, our attack complexity is below their claimed 128-bit security level. In the width-3 case, we also give methods for finding a sponge collision from the all-zero initial state on 3 out of 6 rounds and a 4-round semi-free-start capacity collision. We implement our methods over the 255-bit scalar field of BLS12-381 and find a 2-round CICO solution for each of the 6 widths, together with a zero-initialized 3-round sponge collision and a 4-round semi-free-start capacity collision.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "ZK友好哈希",
+        "代数分析",
+        "CICO",
+        "查找论证"
+      ],
+      "url": "https://eprint.iacr.org/2026/3278",
+      "pdf": "https://eprint.iacr.org/2026/3278.pdf"
+    },
+    {
+      "id": "2026-3264",
+      "title": "FastBool: Efficient Booleanity Checking via Structured Modular Projections",
+      "authors": [
+        "Quang Dao"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "用无权重整数提升和结构化投影加快 SNARK 里的比特性检查，无 LLM，对象是素数域上的简洁论证电路。",
+      "abstract": "许多简洁论证必须证明素数域上的承诺向量 s 各项都是比特。标准检查是零检查：对随机点 r，用 sumcheck 证明 Σ_a eq(r,a) s(a)(s(a)-1) = 0，其中 eq 是相等谓词的多重线性扩张。优化后的证明者靠统计比特模式，在打包比特上算前几轮。因为权重 eq(r,a) 逐项不同，模式数量随轮数双指数增长。五轮之后证明者改用域运算，这占了大部分时间。本文提出 FastBool，用于 50 比特及以上素数域、更高效的比特性检查。FastBool 去掉相等权重，采用 Lyubashevsky、Nguyen 和 Plançon（CRYPTO 2022）的整数提升：证明无权重恒等式 Σ_a s(a)(s(a)-1) = 0——在整数上这只在每项都是比特时成立——再加结构化投影检查，排除模特征的回绕。作者观察到：没有权重时，早期 sumcheck 轮的比特性部分只依赖比特向量切片之间的汉明距离，证明者可以在打包字上计算。因此证明者可以在打包比特上做到最多九轮而不是五轮，既省时间也省内存。在 Apple M4 Max 单核、Arm SME2 上，64 比特素数域里，FastBool 证明 2^30 项都是比特只需 80 毫秒，比优化基线（630 毫秒）快 7.8 倍；不用 SME2 也快 1.3 倍。在带 AVX-512 的 AMD EPYC 上快 1.7 倍。这些时间不含承诺及其打开。最大域表缩小到十六分之一（32 MiB 而不是 512 MiB），峰值内存 187 MiB 而不是 823 MiB。验证更慢：650 微秒而不是 20 微秒。基于 Aerie（ePrint 2026）的投影分析，作者在 Lean 中形式验证：对我们的 64 比特和 128 比特素数、以及 2^20 到 2^34 的每个 n，独立采样的投影接受任何高范数向量的概率至多 2^{-136}。",
+      "abstractEn": "Many succinct arguments must prove that a committed vector s over a prime field consists of bits. The standard check is a zero-check: for a random point r, a sumcheck proves ∑_a eq(r,a) s(a)(s(a)-1) = 0, where eq is the multilinear extension of the equality predicate. Optimized provers compute the first rounds on packed bits by counting bit patterns. Because the weights eq(r,a) differ from entry to entry, the number of patterns grows doubly exponentially with the number of rounds. After five rounds, the prover therefore switches to field arithmetic, which takes most of its time. We present FastBool, a more efficient Booleanity check for prime fields of 50 bits or more. FastBool drops the equality weights and uses the integer lift of Lyubashevsky, Nguyen and Plançon (CRYPTO 2022): it proves the unweighted identity ∑_a s(a)(s(a)-1) = 0, which over the integers holds only if every entry is a bit, together with a structured projection check that rules out wraparound modulo the field characteristic. Our observation is that without weights, the Booleanity part of the early sumcheck rounds depends only on Hamming distances between slices of the bit vector, which the prover computes on packed words. The prover can therefore stay on packed bits for up to nine rounds instead of five, which saves both time and memory. On one core of an Apple M4 Max with Arm's Scalable Matrix Extension 2 (SME2), over a 64-bit prime field, FastBool proves that 2^30 entries are bits in 80 ms, 7.8 times faster than an optimized baseline (630 ms), and 1.3 times faster without SME2. On an AMD EPYC with AVX-512, it is 1.7 times faster. These times exclude the commitment and its opening. Its largest field table is sixteen times smaller (32 MiB instead of 512 MiB), and its peak memory is 187 MiB instead of 823 MiB. FastBool's verifier is slower, taking 650 microseconds instead of 20 microseconds. Building on the projection analysis of Aerie (ePrint 2026), we formally verify in Lean that, for our 64-bit and 128-bit primes and every n from 2^20 to 2^34, an independently sampled projection accepts any high-norm vector with probability at most 2^{-136}.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "SNARK",
+        "比特性检查",
+        "sumcheck",
+        "电路"
+      ],
+      "url": "https://eprint.iacr.org/2026/3264",
+      "pdf": "https://eprint.iacr.org/2026/3264.pdf"
+    }
+  ]
+}
