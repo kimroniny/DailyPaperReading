@@ -1,0 +1,222 @@
+{
+  "date": "2026-12-14",
+  "papers": [
+    {
+      "id": "2612.18307",
+      "title": "Harvesting Private Keys at Internet Scale: A Ten Billion Signature Study of Weak Nonces in Digital Signatures",
+      "authors": [
+        "Samson Umezulike",
+        "Fabian Bäumer",
+        "Sebastian Strasda",
+        "Sebastian Schinzel",
+        "Marcus Brinkmann",
+        "Fabian Ising"
+      ],
+      "year": 2026,
+      "venue": "NDSS 2027",
+      "abstractOneWord": "在百亿级签名里挖弱随机数并收回私钥，无 LLM，对象是比特币等链上签名和网络协议签名。",
+      "abstract": "常用椭圆曲线签名要求每个签名有一个不可预测的临时秘密（nonce）。泄露或重用会直接暴露私钥；部分可预测或固定比特的 nonce，也能用少量签名恢复密钥。标准要求随机、由秘密确定生成、或两者结合，但数学构造拦不住实现重用或生成可预测 nonce，带着这种 nonce 的签名仍然有效。作者评估了来自 7 个来源、超过 100 亿条 ECDSA、Schnorr 和 EdDSA 签名，覆盖区块链和网络安全协议。据作者所知，这是首次在这个规模上分析 Schnorr 和 EdDSA。除了有偏 nonce，还发现跨密钥 nonce 重用：同一操作者为许多密钥一次签名时，共享 nonce 会把它们全部暴露。一共收回 410566 个私钥，约合 660 万美元，主要来自 678 个比特币 Taproot 密钥，这些钱包占资金的 98%。结果表明，即使 nonce 生成流程写得很清楚，实际部署里仍然存在静默但可利用的生成失败。",
+      "abstractEn": "Commonly deployed elliptic curve signature schemes require a unique per-signature ephemeral secret, called a nonce, that must remain unpredictable to an attacker. Revealing or reusing a nonce directly exposes the private key, while partially predictable nonces or nonces with fixed bits can enable key recovery from only a few signatures. Standards warn of these dangers and prescribe randomness, deterministic generation from secret values, or a combination of both---but the mathematical constructions do not prevent implementations from reusing nonces or generating predictable ones, and signatures with such nonces remain valid. We evaluated over 10 billion ECDSA, Schnorr, and EdDSA signatures from seven sources, spanning blockchains and network security protocols. To our knowledge, this is the first study to analyze Schnorr and EdDSA signatures at this scale. Beyond biased nonces, we find cross-key nonce reuse: wherever a single operator signs for many keys in one operation, a shared nonce exposes all of them. In total, we recover 410,566 private keys holding about 6.6 million USD, mostly from 678 Bitcoin Taproot keys whose wallets hold 98% of the funds. Our findings show that silent but exploitable nonce-generation failures persist in active real-world deployments, even for schemes with well-specified nonce-generation procedures.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "弱nonce",
+        "私钥收回",
+        "比特币",
+        "ECDSA"
+      ],
+      "url": "https://arxiv.org/abs/2612.18307",
+      "pdf": "https://arxiv.org/pdf/2612.18307"
+    },
+    {
+      "id": "2612.18102",
+      "title": "CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery",
+      "authors": [
+        "Yiyang Chen",
+        "Longfei Chen",
+        "Junjie Li",
+        "Zihan Wang",
+        "Keyun Luo",
+        "Jiaming Wang",
+        "Long Wang",
+        "XiaoFeng Wang",
+        "Chao Zhang"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "做仓库级智能体漏洞发现基准，合成可控制漏洞并评估审计智能体，有 LLM，对象是开源软件仓库。",
+      "abstract": "大模型智能体越来越多被用来审计软件仓库，但仓库级漏洞发现的评测受数据来源限制：用已知 CVE 容易被预训练污染，现有合成语料又往往不够真实。更根本的是，已有基准设计不灵活、只看结果，多半只能比较哪个模型找到更多漏洞，很难解释智能体为什么能找到一些、漏掉另一些。本文提出 CyberPlayground，一个可控、贴近实际、有难度的基准，用来系统评估仓库级智能体漏洞发现。它包含 178 个审计任务和 501 个合成漏洞，覆盖 90 个真实开源项目。不是把已知 CVE 移植进去（可移植性差、模式固定），而是合成新漏洞，从局部缺陷到需要把代码库里分散线索串起来的项目级缺陷，并系统核对其真实性。这种合成可以控制漏洞位置、模式以及并存漏洞如何互相影响，从而做成多维基准，分析这些因素如何影响智能体审计行为。在 9 个前沿模型上的评估显示基准尚未饱和，最强模型的核实召回率也只有 61.7%。多维分析暴露了探索扩展、漏洞识别和审计完备性上的结构瓶颈，说明当前智能体审计范式仍远未用尽模型能力。",
+      "abstractEn": "LLM agents are increasingly used to audit software repositories, yet benchmarking agentic vulnerability discovery is limited by its data sources: evaluations on known CVEs risk pre-training contamination, and existing synthetic corpora often lack realism. More fundamentally, with inflexible designs and outcome-only evaluation, prior benchmarks mostly reveal which models find more vulnerabilities, while providing limited insight into why auditing agents find some and miss others. We introduce CyberPlayground, a controllable, realistic, and challenging benchmark to systematically evaluate repository-level agentic vulnerability discovery. CyberPlayground comprises 178 audit tasks and 501 synthesized vulnerabilities across 90 real-world open-source projects. Rather than transplanting known CVEs, which is constrained by their limited portability and fixed patterns, CyberPlayground synthesizes novel vulnerabilities, from local flaws to project-level flaws that require agents to connect clues scattered across the codebase, and systematically verifies their realism. This synthesis offers considerable flexibility in where vulnerabilities reside, what patterns they exhibit, and how coexisting ones interact, enabling us to curate a multi-dimensional benchmark to analyze how each of these factors shapes agentic auditing behavior. Evaluating 9 frontier models on CyberPlayground shows that it remains unsaturated, with even the strongest model scoring only 61.7% verified recall. Our multi-dimensional analysis exposes key structural bottlenecks across exploration scaling, vulnerability identification, and audit exhaustiveness, revealing that current agentic auditing paradigms still leave substantial model capability untapped.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "漏洞发现",
+        "代码审计",
+        "智能体基准",
+        "开源仓库"
+      ],
+      "url": "https://arxiv.org/abs/2612.18102",
+      "pdf": "https://arxiv.org/pdf/2612.18102"
+    },
+    {
+      "id": "2612.17683",
+      "title": "Beyond Detection: How Reliable Are LLMs in Android Malware Analysis?",
+      "authors": [
+        "Ozlem Ceviz",
+        "Sena Cakirli",
+        "Ali Deveci",
+        "Sevil Sen"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "评估大模型在安卓恶意软件检测、定位和战术对齐上的可靠性，有 LLM，对象是 Android 应用。",
+      "abstract": "大模型在代码分析和理解上表现不错，但在不同安卓恶意软件分析任务上有多可靠，目前还不清楚。本文系统评估 7 个开源大模型（安全专用、代码向、通用）和 4 种提示策略。评测用 105 个带类级和方法级标注的安卓恶意软件，考察恶意软件检测、方法级定位、数据泄漏分析和 MITRE ATT&CK 对齐。最强的模型-提示组合再放到 4000 个 AndroZoo 应用上测安装包级泛化。Llama-3-70B 类级准确率最高 89.2%，安装包级 97.17%。但无论哪种提示，方法级定位最高只有 25.1%。总体来看，检测强并不等于定位和行为分析同样可靠。作者把这种落差叫做 MalMIRAGE 效应，强调大模型给出的安全证据需要校验。该文已接收到 2026 年 IEEE BigData 口头报告。",
+      "abstractEn": "Large Language Models (LLMs) have demonstrated strong capabilities in code analysis and understanding, yet their reliability across different Android malware analysis tasks remains insufficiently understood. To investigate this systematically, we evaluate seven open-source LLMs spanning security-specific, code-oriented, and general-purpose models under four prompting strategies. Our evaluation uses 105 Android malware applications with class- and method-level annotations and examines malware detection, method-level localization, data leakage analysis, and MITRE ATT&CK alignment. The strongest model--prompt configuration is further evaluated on 4,000 AndroZoo applications to assess APK-level generalization. Meta-Llama-3-70B achieves up to 89.2% class-level accuracy and 97.17% APK-level accuracy. Across prompting strategies, however, method-level localization reaches at most 25.1%. Overall, our findings show that strong malware detection does not necessarily translate into equally reliable localization and behavioral analysis. We refer to this discrepancy as the MalMIRAGE effect, which highlights the need for validation of LLM-generated security evidence.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "安卓恶意软件",
+        "漏洞定位",
+        "大模型评测",
+        "ATT&CK"
+      ],
+      "url": "https://arxiv.org/abs/2612.17683",
+      "pdf": "https://arxiv.org/pdf/2612.17683"
+    },
+    {
+      "id": "2612.17523",
+      "title": "Decide Whether to Scan, Not Which Rules: A Cost Study of Selective Static Security Analysis and LLM Selectors in CI",
+      "authors": [
+        "Mehzabin Sadat Aothoi",
+        "Samin Ahsan",
+        "Muhammad Iqbal Hossain"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "比较持续集成里用大模型挑选静态规则或整套工具是否划算，有 LLM，对象是 Java 项目的 Semgrep 和 CodeQL 扫描。",
+      "abstract": "静态应用安全测试通常接到持续集成里，每次提交跑全部规则。只跑与本次改动相关的规则能省时间，但选规则的开销、以及跳过的规则本来能抓住什么，很少放在一起评估。本文先在接近持续集成的硬件上，对 111 个 Java 项目的 1087 个快照测量了 249 条安全检查（139 条 Semgrep 规则、110 条 CodeQL 查询）。全量扫描中位耗时每次提交 1.8 分钟，其中 47.5% 是规则选择消不掉的固定开销。理想、零成本的选择器如果只跑会在改动文件上报警的规则，靠选规则能少 49.7% 时间，但若决定要不要跑整个工具，能少 87.1%。作者评测了 4 个商用大模型、开源模型、关键词规则和微调过的 0.5B 模型，计入选择器自身的时间和费用。用大模型选单条规则时，漏掉的扫描告警远多于把同样输出只用在开关整个工具（Claude Opus：350 次有告警的提交里，分别为 205 对 125）。把模型移出提交路径代价很小：按项目组做一次决策，写成小程序或扫描策略，这 350 次里漏 66 到 92 次告警，每次提交省 74 到 101 秒，提交时不再调模型。划算的是决定扫不扫，而不是决定跑哪些规则。",
+      "abstractEn": "Static application security testing (SAST) tools are typically integrated into continuous integration (CI) pipelines and run all rules on every commit. Limiting execution to rules relevant to a specific change can save time; however, the cost of selecting the rules and the cost of what a skipped rule would have caught are rarely evaluated together. We measured both in an initial study of 249 security checks (139 Semgrep rules and 110 CodeQL queries) across 1,087 snapshots of 111 Java projects on CI-sized hardware. The median duration for a full scan was 1.8 minutes per commit, with 47.5% of that time representing a fixed cost that rule selection cannot eliminate. An ideal, cost-free selector that runs only the rules that generate warnings on changed files would reduce scan time by 49.7% through rule selection, but by 87.1% by deciding whether to run each tool at all. We benchmarked four commercial large language models (LLMs), open models, a keyword rule, and a fine-tuned 0.5B model, accounting for each selector's time and cost. When LLMs selected individual rules, they missed far more scanner warnings than when the same outputs were used only to enable or disable entire tools (Claude Opus: 205 versus 125 of 350 commits with warnings). Moving the model out of the commit path costs little: a decision generated by Opus once per group of projects, implemented as a small program or scan policy, missed the warnings of 66 to 92 of these 350 commits and saved 74 to 101 seconds per commit, with no model call at commit time. Selection pays off when it decides whether to scan, not which rules to execute.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "静态分析",
+        "持续集成",
+        "CodeQL",
+        "规则选择"
+      ],
+      "url": "https://arxiv.org/abs/2612.17523",
+      "pdf": "https://arxiv.org/pdf/2612.17523"
+    },
+    {
+      "id": "2612.18032",
+      "title": "MalAgent: Explainable Fileless Malware Detection Without Labeled Training Data",
+      "authors": [
+        "Nguyen Khanh Son",
+        "Barbara Carminati",
+        "Elena Ferrari"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用多智能体加检索、无需标注数据检测无文件恶意软件，有 LLM，对象是 Windows 系统行为日志。",
+      "abstract": "无文件恶意软件在内存里运行、借用合法二进制，传统基于签名的工具几乎看不见。近期工作用机器学习从系统行为事件检测，效果不错，但需要大量标注数据。这类样本持续演化，采集和标注贵、难扩展。本文提出 MalAgent：面向 Windows、无需标注即可先部署的智能体框架。它用协同多智能体，加上检索增强生成，做事件日志行为摘要、威胁分类、基于证据的结论核验，并用人反馈持续改进。检索接入 MITRE ATT&CK，把真实威胁情报用进可解释的检测。在三个数据集上，MalAgent 在少样本设定下与当前最好方法相当，并能检出未见过的无文件恶意软件家族。",
+      "abstractEn": "Fileless malware executes in memory by leveraging legitimate binaries, making it mostly invisible to traditional signature-based detection tools. Recent work focuses on applying machine learning to detect fileless malware through system behavioral events and achieves strong performance, but at the cost of requiring a large amount of labeled training data. As fileless malware continues to evolve, collecting and labeling samples remains costly and difficult to scale. To address this challenge, we present MalAgent, an agentic framework for fileless malware detection on Windows systems that requires no labeled data for initial deployment. MalAgent employs a collaborative multi-agent architecture enhanced with Retrieval-Augmented Generation (RAG), enabling behavioral summarization of event logs, threat classification, evidence-based verdict verification, and continuous improvement through human feedback. By leveraging the MITRE ATT&CK knowledge base, the RAG component incorporates real-world threat intelligence to support grounded and explainable detection decisions. Evaluated across three datasets, MalAgent achieves competitive performance against state-of-the-art methods in few-shot settings and demonstrates its ability to detect previously unseen fileless malware families.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "无文件恶意软件",
+        "多智能体",
+        "Windows",
+        "威胁情报"
+      ],
+      "url": "https://arxiv.org/abs/2612.18032",
+      "pdf": "https://arxiv.org/pdf/2612.18032"
+    },
+    {
+      "id": "2612.18628",
+      "title": "ZOLTRAAK-SC: Adversarial Robustness of ML-Based Detection of Malicious Smart Contracts",
+      "authors": [
+        "Samy Bettaieb",
+        "Charles-Henry Bertrand Van Ouytsel",
+        "Simon Queyrut",
+        "Etienne Rivière",
+        "Valerio Schiavoni"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用保行为的字节码变换评估恶意合约检测器的对抗鲁棒性，无 LLM，对象是以太坊智能合约。",
+      "abstract": "以太坊每月部署数百万合约，其中一些本身就是恶意的，例如跑路、钓鱼、庞氏。必须在用户交互前、从已部署字节码检测出来。机器学习检测器又快又便宜，但对对抗规避的鲁棒性记录很少。本文提出 ZOLTRAAK-SC，评估恶意合约机器学习检测器的对抗框架。它组合 12 种保行为的 EVM 字节码变换和 4 种优化策略，在合约大小限制等链上约束下寻求规避。策略是黑盒的，只看检测器输出。评估了 6 个当前最好检测器在 5 个分类任务上（钓鱼两个，跑路、庞氏、蜜罐各一），以及 LookAhead 流水线（FSE 2025）。在 5 个任务中的 4 个上，对每个检测器都能规避超过 90% 的合约，庞氏任务为 83% 到 86%，平均只需几十次查询。重放历史交易确认对抗样本保持原合约行为，额外 gas 有限。最后评估对抗训练和检测前字节码规范化：有的检测器变稳，有的仍然脆弱。",
+      "abstractEn": "Millions of contracts are deployed on Ethereum every month, and some are malicious by design, e.g., to support rug pulls, phishing, or Ponzi schemes. They must be detected before users interact with them, and from their deployed bytecode. Machine learning (ML)-based detectors can do so quickly and inexpensively, yet their robustness to adversarial evasion attacks remains poorly documented. We present ZOLTRAAK-SC, an adversarial evaluation framework for ML-based detectors of malicious smart contracts. ZOLTRAAK-SC combines twelve behavior-preserving EVM bytecode transforms with four optimization strategies that seek evasion while respecting blockchain constraints such as the contract-size limit. The strategies operate in an opaque-box setting, guided only by the detector's output. We evaluate six state-of-the-art detectors on five classification tasks (two for phishing, one each for rug pulls, Ponzi schemes, and honeypots), as well as the LookAhead pipeline (FSE'25). ZOLTRAAK-SC evades every detector on over 90% of contracts on four of the five tasks, and on 83-86% for Ponzi schemes, within a few tens of queries on average. Replaying historical transactions confirms that adversarial samples preserve the behavior of the original contracts, at a limited extra gas cost. Finally, we evaluate adversarial training and bytecode normalization prior to detection as defenses: we show some detectors become more robust, while others remain fragile.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "恶意合约",
+        "对抗样本",
+        "字节码",
+        "以太坊"
+      ],
+      "url": "https://arxiv.org/abs/2612.18628",
+      "pdf": "https://arxiv.org/pdf/2612.18628"
+    },
+    {
+      "id": "2026-3327",
+      "title": "Practical Cryptanalytic Results on Split-and-Lookup ZK-Friendly Hash Functions: Tip5, Tip4, Tip4', and Monolith",
+      "authors": [
+        "Muzhou Li",
+        "Zhuolong Zhang",
+        "Shiyao Chen",
+        "Guowei Liu",
+        "Chenhao Jia",
+        "Yulong Li",
+        "Meiqin Wang"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "对已部署的 ZK 友好哈希 Tip5、Tip4 和 Monolith 做实用碰撞分析，无 LLM，对象是零知识证明里的哈希电路。",
+      "abstract": "作者报告了 4 个已部署的 Split-and-Lookup（查找拆分）ZK 友好哈希族（Monolith、Tip4、Tip4'、Tip5）共 104 项实用密码分析结果，覆盖两个素数域上全部 7 组官方参数：一个是 2 的 64 次方减 2 的 32 次方加 1，另一个是 2 的 31 次方减 1。全部结果只在标准 x86-64 处理器上计算，并用无依赖参考实现和官方全轮已知答案测试独立核对。104 项结果从毫秒到最多 10.9 小时墙钟时间。完整摘要碰撞在 4.9 到 16.1 秒内找到；最难的全 256 比特固定初值碰撞和变长碰撞也在 7.1 到 10.9 小时内完成。在多个主力参数上，这些结果比此前最好的实用攻击多破一轮。本预印本详细给出这些结果。作者没有找到对全轮实例的实用攻击（Tip5、Tip4、Tip4' 为 5 轮，Monolith-64 和 Monolith-31 为 6 轮）。",
+      "abstractEn": "We report 104 practical cryptanalytic results for four deployed Split-and-Lookup (S&L) ZK-friendly hash function families, namely Monolith, Tip4, Tip4', and Tip5, covering all seven official parameter sets over p_64=2^64-2^32+1 and p_31=2^31-1. Every result was computed exclusively on standard x86-64 CPU hardware and independently verified against zero-dependency reference implementations and official full-round known-answer tests (KATs). All 104 results require between milliseconds and at most 10.9 hours of wall-clock time on these CPUs. Full-digest collisions were found in 4.9--16.1 seconds, and even the hardest cases, namely full 256-bit fixed-IV collisions and variable-length collisions, completed within 7.1--10.9 hours. Across multiple flagship settings, these results extend practical cryptanalysis by one additional round over the best previously published attacks. In this preliminary version, we present these results in detail. However, we did not find any practical cryptanalytic attack on their full-round instances (5 rounds for Tip5/Tip4/Tip4' and 6 rounds for Monolith-64/31).",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "ZK友好哈希",
+        "碰撞攻击",
+        "Tip5",
+        "Monolith"
+      ],
+      "url": "https://eprint.iacr.org/2026/3327",
+      "pdf": "https://eprint.iacr.org/2026/3327.pdf"
+    },
+    {
+      "id": "2612.17500",
+      "title": "Beyond Cryptographic Vulnerability: The Economic Limits of Quantum Attacks on Bitcoin",
+      "authors": [
+        "Yan Tao",
+        "Xiaoran Cai",
+        "Yunyu He",
+        "Claudio J. Tessone"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "从经济模型看量子机破解比特币签名后是否划得来，无 LLM，对象是比特币链上花费攻击。",
+      "abstract": "能破解比特币椭圆曲线签名的量子计算机常被看成重大安全威胁。但密码能力不等于有经济动机去攻击。本文给出量子花费攻击的经济模型，考察计算成本、交易金额和网络确认延迟如何决定攻击是否赚钱。结果表明，即使把比特币总量当成潜在奖金，在诚实网络上可盈利窗口大约只有 3 到 5.5 小时，对多种机器成本都成立。网络层扣住交易可以拉长这个窗口，拆分支付可以减少可盈利机会。这说明密码上的可破与经济上的可利用不是一回事：能破解签名，不一定值得去打这条链。",
+      "abstractEn": "Quantum computers capable of breaking elliptic-curve signatures of Bitcoin are often viewed as a major security threat. However, cryptographic capability does not necessarily translate into economic incentives to attack. This paper develops an economic model of quantum on-spend attacks to examine how computation costs, transaction values, and network confirmation delays shape attack profitability. We demonstrate that, even when the Bitcoin supply is treated as the potential prize, the profitability window on an honest network remains limited to approximately three to five and a half hours across a range of machine costs. Network-level transaction withholding can extend this window, while payment splitting can reduce profitable attack opportunities. These findings highlight the distinction between cryptographic vulnerability and economic exploitability: the ability to break signatures of Bitcoin does not necessarily make attacking the network economically worthwhile.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "比特币",
+        "量子攻击",
+        "花费攻击",
+        "经济安全"
+      ],
+      "url": "https://arxiv.org/abs/2612.17500",
+      "pdf": "https://arxiv.org/pdf/2612.17500"
+    }
+  ]
+}
