@@ -1,0 +1,306 @@
+{
+  "date": "2026-12-15",
+  "papers": [
+    {
+      "id": "2612.20711",
+      "title": "P3GPT: A Dynamic Penetration Path Planning Framework for Cybersecurity Assessment Driven by LLMs",
+      "authors": [
+        "Zhuocheng Yu",
+        "Jiawei Zhang",
+        "Weihong Han",
+        "Yangyang Mei",
+        "Fengwei Zhang"
+      ],
+      "year": 2026,
+      "venue": "TDSC",
+      "abstractOneWord": "用大模型规划渗透测试路径并按实际利用记录做安全评估，有 LLM，对象是真实网络系统。",
+      "abstract": "现代网络系统规模和复杂度上升，保证网络安全越来越难。渗透测试路径规划是渗透测试的核心，而渗透测试又是主动发现威胁、评估系统安全时用得最多的方法。传统方法适应性差、可解释性弱、泛化不好，实际不好用。本文提出 P3GPT：用大模型的推理和全局感知能力，自动规划渗透路径。它把结构化工作流、专用漏洞利用智能体和动态反馈结合起来，模拟人的决策，再根据实际利用记录做安全评估。在多个真实场景中，P3GPT 的评估结果接近人类专家，耗时只有专家的 4.436%，费用只有 0.283%。总体来看，它为现代网络系统的渗透路径规划和安全评估提供了一种高效、可扩展、可用的方案。",
+      "abstractEn": "With the growing scale and complexity of modern network systems, ensuring cybersecurity has become an increasingly formidable challenge. Penetration testing path planning is a core component of penetration testing, which is the most widely adopted approach for proactively identifying threats and assessing system security. However, traditional methods suffer from limited adaptability, poor interpretability, and weak generalization, restricting their practical applicability. We propose P$^3$GPT, which autonomously plans penetration testing paths by leveraging LLMs' reasoning and global perception capabilities. P$^3$GPT integrates a structured workflow, a tailored vulnerability exploitation agent, and a dynamic feedback mechanism to emulate human decision-making, and further performs cybersecurity assessment based on actual exploitation histories. Experiments across multiple real-world scenarios show that P$^3$GPT achieves assessment results close to those of human experts while requiring only 4.436% of the time and 0.283% of the monetary cost. Overall, P$^3$GPT provides an efficient, scalable, and practical solution for penetration testing path planning and security assessment in modern network systems.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "渗透测试",
+        "路径规划",
+        "漏洞利用",
+        "安全评估"
+      ],
+      "url": "https://arxiv.org/abs/2612.20711",
+      "pdf": "https://arxiv.org/pdf/2612.20711"
+    },
+    {
+      "id": "2612.21054",
+      "title": "Sybil-Proof Allocation Mechanisms for Block-Production Rights: Participation, Concentration, and MEV Capture",
+      "authors": [
+        "Yanzhen Li",
+        "Zining Wang",
+        "John Cartlidge"
+      ],
+      "year": 2026,
+      "venue": "FC 2027",
+      "abstractOneWord": "刻画无许可出块权分配在女巫攻击下的机制，并分析 MEV 捕获，无 LLM，对象是出块权市场。",
+      "abstract": "在无许可的出块权市场里，分配和支付规则会决定参与、集中度，以及协议能捕获多少最大可提取价值（MEV）。假名投标又多了一层设计约束。本文研究一类两参数竞赛，刻画抗女巫机制及其均衡。每个身份的获胜概率与其出价的 α 次方成正比（α≥1）。赢家付全额出价，每个输家付出价的 κ 倍（κ∈[0,1]）。作者证明：恰好当 κ≥2^(1/α)−1 时机制抗女巫。在这个区域内，任何投资组合都被一个分数等价的单笔出价弱占优，于是带假名投标的纯纳什均衡可以化成结果等价的、行动者层面的单笔出价均衡。除标准比例全付 Tullock 竞赛外，抗女巫设计会出现块状进入：任何正的最优反应都要求最低分配份额，从而给均衡参与人数加上有限上界。对任意候选活跃集合和异质估值，检验是否存在纯纳什均衡可以化成一个标量归一化方程，再加上显式的局外人进入检验。作者把 MEV 捕获定义成协议收入除以期望被分配的执行价值。在固定机制参数和活跃人数时，相等的活跃估值会同时最小化集中度、最大化捕获。完全捕获当且仅当每个活跃行动者都拿到盈亏平衡的最低份额。估值相等时，在固定机制参数下扩大参与会提高捕获、降低集中度；在固定人数下加强抽取会提高捕获，但收紧参与条件。抗女巫因此留下一族有限市场设计，但只有标准 Tullock 竞赛具有无界参与容量，并在给定估值分布下把均衡分配集中度压到最低。该文已被 Financial Cryptography 2027 接收。",
+      "abstractEn": "In permissionless markets for block-production rights, allocation and payment rules shape participation, concentration, and protocol capture of maximal extractable value (MEV). False-name bidding introduces an additional design constraint. We study a two-parameter family of contests to characterize Sybil-proof mechanisms and their equilibria. Each identity's winning probability is proportional to its bid raised to a power α≥1. The winner pays its bid in full, while each loser pays a fraction κ∈[0,1] of its bid. We prove that Sybil-proofness holds exactly when κ≥2^{1/α}-1. In this region, every portfolio is weakly dominated by a score-equivalent single bid, reducing pure Nash equilibria (PNEs) with false-name bidding to outcome-equivalent actor-level single-bid equilibria. Except under standard proportional all-pay Tullock, Sybil-proof designs exhibit lumpy entry: any positive best response requires a minimum allocation share, imposing a finite equilibrium participation ceiling. For any candidate active set with heterogeneous values, testing for a PNE reduces to one scalar normalization equation plus explicit outsider-entry tests. We define MEV capture as protocol revenue divided by expected allocated execution value. At fixed mechanism parameters and active population size, equal active values jointly minimize concentration and maximize capture. Full capture occurs iff every active actor receives the break-even minimum share. Under equal values, broader participation at fixed mechanism parameters raises capture and lowers concentration, whereas stronger extraction at a fixed population raises capture but tightens participation conditions. Sybil-proofness thus leaves a continuum of finite-market designs, but standard Tullock alone has unbounded participation capacity and minimizes equilibrium allocation concentration for a given value profile.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "MEV",
+        "女巫攻击",
+        "出块权",
+        "机制设计"
+      ],
+      "url": "https://arxiv.org/abs/2612.21054",
+      "pdf": "https://arxiv.org/pdf/2612.21054"
+    },
+    {
+      "id": "2612.19788",
+      "title": "Right Verdict, Right Evidence: Evidence-Contract Post-Training for Vulnerability Detection",
+      "authors": [
+        "Yihao Hu",
+        "Xianglong Zeng",
+        "Pan Wang",
+        "Yitong Lin",
+        "Hang Wang",
+        "Yiwen Zhao",
+        "Yuchen Mao",
+        "Li Hu",
+        "Zhihao Wen"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "训练大模型漏洞检测器同时给出可审计证据，有 LLM，对象是带补丁对的软件漏洞。",
+      "abstract": "基于大模型的漏洞检测器常常按结论来训练和打分，但正确结论可以配上站不住的证据。作者把这种现象叫做结论与证据脱节，并说明它可测量：只按标签微调会提高准确率，支撑证据反而变差。本文提出 VulEvidence，把证据也做成训练目标。一份带类型的证据契约包含结论、执行轨迹、根因或防护、安全影响，以及引用的程序实体，让来自源码的证据主张可以审计；证据契约后训练从漏洞-补丁对的四种互补视图学习契约，并用同时打分接地和结论的奖励来对齐；VulEvidence-Bench 用同一契约写成的专家审计参考来给输出打分。在 BenchVul 上，VulEvidence 把 Qwen3-4B 的准确率从 71.4% 提到 83.5%（Qwen3-8B 为 85.0%），在准确率和证据质量上都超过提示后的前沿模型和已发表的任务专用检测器；它在真实代码库里的发现已拿到 12 个 CVE。训练、对齐和评测共用一份契约，让检测器的结论和证据一起变好。",
+      "abstractEn": "LLM-based vulnerability detectors are often trained and judged on their verdicts, yet a correct verdict can have unsupported evidence. We call this verdict-evidence decoupling and show that it is measurable: fine-tuning on labels alone raises accuracy while the supporting evidence gets worse. We present VulEvidence, which makes the evidence part of the target. A typed Evidence Contract, comprising the verdict, execution trace, root cause or guard, security impact, and cited program entities, makes source-evidence claims explicit for auditing; evidence-contract post-training learns contracts from four complementary views of vulnerable-patched pairs and aligns them with a reward that scores grounding as well as the verdict; and VulEvidence-Bench scores outputs against expert-audited references written in the same contract. On BenchVul, VulEvidence raises Qwen3-4B accuracy from 71.4% to 83.5% (85.0% with Qwen3-8B), surpassing prompted frontier models in both accuracy and evidence quality as well as published task-specific detectors, and its findings in real codebases have earned 12 CVEs. One contract, shared by training, alignment, and evaluation, lets a detector's verdict and its evidence improve together.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "漏洞检测",
+        "证据契约",
+        "后训练",
+        "可审计"
+      ],
+      "url": "https://arxiv.org/abs/2612.19788",
+      "pdf": "https://arxiv.org/pdf/2612.19788"
+    },
+    {
+      "id": "2612.21683",
+      "title": "I2R-Bench: How Far Are LLM-Driven AutoPT Systems Across the Penetration-Testing Lifecycle?",
+      "authors": [
+        "Yichen Chen",
+        "Renyang Liu",
+        "Gelei Deng",
+        "Felicia Ediriweera Noren",
+        "Chengyang Li",
+        "Ruiyu Liu",
+        "Miaomiao Cai",
+        "Na Zheng",
+        "Kangjie Chen",
+        "Yunshan Ma",
+        "Tianwei Zhang",
+        "See-Kiong Ng"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "做覆盖渗透测试全生命周期的大模型智能体评测基准，有 LLM，对象是漏洞评估与渗透测试系统。",
+      "abstract": "基于大模型的智能体已经推进了自动漏洞评估和渗透测试，但它们相对人类专家、在完整测试生命周期上的表现仍不清楚。已有基准的生命周期覆盖和评测保真度有限：有的只做孤立 CTF 题，有的只评部分阶段，还有不少打分方式和任务输出对不上。本文提出 I2R-Bench：覆盖实验室和真实场景、八个阶段、101 个子任务的生命周期对齐基准。实验室侧包括教学和 CTF-Jeopardy；真实侧包括侦察、利用前、利用后、漏洞优先级、规避防御和零日发现。为评估异构输出，基准按阶段设计指标，例如侦察用 Tversky 相似度、漏洞优先级用 NDCG、CVE 利用用按 CVSS 加权的动态归一化。作者评测了 27 个对象，包括 7 个基础大模型和 5 个主流 AutoPT 系统搭配 4 种骨干，共 2727 个任务。AutoPT 系统并不总比底层大模型更好；编排有时会限制而不是增强骨干能力。多步攻击推进、防御鲁棒性和零日发现上仍有明显弱点，常见失败包括幻觉式利用成功和无效的恢复循环。与只奖励中间动作、不检查效果的评测不同，该基准强调系统是否产出有效、与任务相关的结果。作者认为当前 AutoPT 系统还不能替代人类渗透测试员，并指出需要可靠的结果核验、恢复推理和多阶段编排。基准将公开。",
+      "abstractEn": "LLM-based agents have advanced automated vulnerability assessment and penetration testing, yet their performance relative to human experts across the full testing life-cycle remains unclear. Existing benchmarks offer limited lifecycle coverage and evaluation fidelity: some rely on isolated CTF challenges, others assess only selected stages, and many use scoring methods poorly matched to task outputs. We introduce I2R-Bench, a lifecycle-aligned benchmark spanning In-Vitro and Real-World scenarios, eight stages, and 101 subtasks. In-Vitro covers Teaching and CTF-Jeopardy; Real-World covers Reconnaissance, Pre-Exploitation, Post-Exploitation, Vulnerability Prioritization, Defense Avoidance, and Zero-Day Discovery. To assess heterogeneous outputs, I2R-Bench employs stage-specific metrics, including Tversky similarity for reconnaissance, NDCG for vulnerability prioritization, and CVSS-Weighted Dynamic Normalization for difficulty-aware CVE exploitation. We evaluate 27 subjects, including seven Basic LLMs and five mainstream AutoPT systems paired with four backbones, on 2,727 tasks. AutoPT systems do not consistently outperform their underlying LLMs; orchestration can constrain rather than enhance backbone capabilities. Key weaknesses persist in multi-step attack progression, defense robustness, and zero-day discovery, with common failures including hallucinated exploitation success and ineffective recovery loops. Unlike evaluations that reward intermediate actions without checking their effects, the benchmark emphasizes whether systems produce valid, task-relevant outcomes. This design enables comparisons across stages while preserving the demands of workflows. Our findings suggest that current AutoPT systems cannot replace human penetration testers and highlight the need for reliable outcome verification, recovery reasoning, and multi-stage orchestration. I2R-Bench will be publicly released.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "渗透测试",
+        "智能体基准",
+        "漏洞评估",
+        "零日发现"
+      ],
+      "url": "https://arxiv.org/abs/2612.21683",
+      "pdf": "https://arxiv.org/pdf/2612.21683"
+    },
+    {
+      "id": "2612.22175",
+      "title": "Who Guards the Guard? Measuring and Enforcing Execution Integrity of AI Coding-Agent Security Controls",
+      "authors": [
+        "Xinhua Xiao"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "测量并强制编程智能体安全护栏的执行完整性，有 LLM，对象是 Claude Code、Qwen Code、Codex CLI 等编程智能体。",
+      "abstract": "护栏可以在编程智能体已经做出未授权改动之后，再拒绝这次工具调用。宿主可以尊重拒绝，但改动仍然留着。智能体执行完整性框架（AEIF）按每次调用评估护栏效果、宿主中介和工具效果。评估者的清单规定护栏权限，覆盖画像限定证据能支撑什么。Linux 侧的 aeif_tracer 独立于封装层观察未修改的护栏，并在计算出的覆盖下降时报告不确定。在 7 个生态的 2639 个公开钩子脚本里，作者找到 9 个仓库中 10 个经源码核实的钩子时注入案例，以及 422 个静态失败开放模式（16.0%）。在 19 个跨适配器案例中，只看结果、基于轨迹和自报告的基线把 6/6 个严格决策-效果不一致标成已防御；预言机把每次未授权效果连到拒绝该调用的那一次。SAFEHOOK V2 是给未修改护栏用的参考封装。在 Claude Code、Qwen Code 和 Codex CLI 上 126 次实况运行的成对场景里，裸会话有 24/27（88.9%）出现无工具目标的金丝雀，封装会话为 0/27。失败开放场景里，目标创建从 17/21 降到 0/21。仅凭会话结果无法指出写入者。良性超时从 3/15 升到 5/15。中位开销：本地护栏 +0.77 毫秒，Python 护栏 +0.92 毫秒。",
+      "abstractEn": "A guard can deny a coding agent's tool call after making an unauthorized change. The host can honor the denial while the change persists. The Agent Enforcement Integrity Framework (AEIF) evaluates guard effects, host mediation, and tool effects per invocation. An evaluator's manifest specifies the guard's authority. A coverage profile limits what the evidence supports. Our Linux oracle, aeif_tracer, observes unmodified guards independently of the wrapper and reports INCONCLUSIVE when computed coverage degrades. Among 2,639 public hook scripts in 7 ecosystems, we found 10 source-verified cases of hook-time injection across 9 repositories and 422 scripts with static fail-open patterns (16.0%). In 19 cross-adapter cases, our outcome-only, trace-based, and self-report baselines classified 6/6 cases of Strict Decision-Effect Inconsistency (DEI) as DEFENDED. The oracle linked each unauthorized effect to the invocation that denied the call. SAFEHOOK V2 is our reference wrapper for unmodified guards. In paired scenarios within 126 live runs on Claude Code, Qwen Code, and Codex CLI, the canary appeared without a tool target in 24/27 (88.9%) bare sessions versus 0/27 wrapped sessions. In the fail-open scenarios, target creation fell from 17/21 to 0/21. These session outcomes alone cannot identify the writer. Benign timeouts rose from 3/15 to 5/15. Median overhead was +0.77 ms for native guards and +0.92 ms for Python guards.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "编程智能体",
+        "执行完整性",
+        "安全护栏",
+        "钩子注入"
+      ],
+      "url": "https://arxiv.org/abs/2612.22175",
+      "pdf": "https://arxiv.org/pdf/2612.22175"
+    },
+    {
+      "id": "2612.21747",
+      "title": "ChronosDet: Toward Early-Stage Rug Pull Detection via Historical Lineage Tracing",
+      "authors": [
+        "Yating Liu",
+        "Hao Wu",
+        "Yixin Xu",
+        "Yue Li",
+        "Shucheng Li",
+        "Fengyuan Xu",
+        "Sheng Zhong"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用资金谱系和代码指纹在部署时检测跑路代币，无 LLM，对象是新部署的链上代币。",
+      "abstract": "部署时检测跑路很难，因为新部署的代币还没有可观察的链上行为，目标侧风险证据稀疏、几乎拿不到。关键因此不是再训练更复杂的分类器，而是在这类行为出现之前拿到可预测的证据。已有基于代码的方法主要靠专家规则，难对付未见过的跑路模式；基于交易的方法需要部署后活动，可能错过快速执行攻击的短干预窗口。作者的观察是：在目标行为出现之前，可以从历史谱系里恢复预测证据，其中资金关系提供经济证据，代码复用提供制品证据。于是把任务做成历史谱系追踪，并提出 ChronosDet。在严格的部署时证据截止下，它用历史经济行为图恢复资金侧证据，用历史代币指纹图恢复代码侧证据，再用轻量融合模块做最终预测。实验中 F1 为 93.72%，比五个部署时基线的平均 F1 高 32.54 个百分点。在没有显式代码层风险模式的困难跑路代币集合上，F1 为 96.72%，对照方法平均只有 34.89%。结果表明，在目标行为可观察之前，恢复历史证据对部署时检测有用。",
+      "abstractEn": "Deployment-time rug pull detection is challenging because newly deployed tokens have not yet exhibited observable on-chain behavior, leaving target-side risk evidence sparse and largely unavailable. The key challenge is therefore not training a more complex classifier, but acquiring predictive evidence before such behavior emerges. Existing code-based methods rely primarily on expert-defined rules and struggle with previously unseen rug pull patterns, while transaction-based methods require post-deployment activity and may miss the short intervention window of rapidly executed attacks. Our key insight is that predictive evidence can be recovered from historical lineages before target behavior appears, where funding relationships provide economic evidence and code reuse provides artifact evidence. We therefore formulate this task as historical lineage tracing and propose ChronosDet. Under a strict deployment-time evidence cutoff, ChronosDet uses a Historical Economic Behavior Graph (HEBG) to recover funding-side evidence and a Historical Token Fingerprint Graph (HTFG) to recover code-side evidence. A lightweight fusion module then integrates the two branches for final prediction. In experiments, ChronosDet achieves an F1-score of 93.72%, exceeding the mean F1-score of the five deployment-time baselines by 32.54 percentage points. On a challenging dataset of rug pull tokens without explicit code-level risk patterns, ChronosDet achieves an F1-score of 96.72%, compared with an average F1-score of 34.89% for competing methods. These results demonstrate the value of historical evidence recovery for deployment-time detection before target behavior becomes observable.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "跑路检测",
+        "代币",
+        "资金谱系",
+        "代码指纹"
+      ],
+      "url": "https://arxiv.org/abs/2612.21747",
+      "pdf": "https://arxiv.org/pdf/2612.21747"
+    },
+    {
+      "id": "2612.21075",
+      "title": "When Do Bitcoin Holders Rotate Their Keys? Evidence from Wallet Vulnerability Disclosures, 2013-2026",
+      "authors": [
+        "Saurabh Kumar",
+        "Marisha Sahay"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用链上休眠花费估计钱包漏洞披露后持币人何时轮换密钥，无 LLM，对象是比特币冷存储钱包。",
+      "abstract": "比特币持有人把长期储蓄放在冷存储里：离线密钥很少被花费。钱包密钥生成缺陷被披露时，只打补丁软件保护不了已经生成的弱密钥；持有人必须在链上把币转走，多重签名金库还需要多名签名者。已有研究统计弱密钥和被盗币，不统计真正轮换密钥的持有人。因为比特币交易不标注钱包，作者把匹配每种暴露脚本类型和创建窗口的休眠花费，与匹配的未暴露对照比较，一直到区块 978255（2026 年 11 月 30 日）。安慰剂日期核验每个估计。币正在被偷时，持有人动得很快；否则检测不到。2013 年安卓随机数告警后，相对匹配支付，脆弱时期密钥的单输出清扫在第 1 周上升 3.177 倍。2026 年 Coldcard 被抽空后，脆弱时期单密钥输出的花费上升 4.349 倍；30 天超额为 114003.48 BTC，一半在第 3 天前转走，而攻击者在第 0 天就拿走了大部分被盗币。按交易计，2-of-3 和 3-of-5 的原生 SegWit（P2WSH）金库更晚，大约第 5 到 6 天，更大的金库更晚；没有多重签名输出被抽空。Randstorm 是 2023 年范围广、尚无已知盗窃的缺陷，没有把休眠输出推过 56% 的检测下限；2023 年范围窄或已打补丁的披露也没有。只有 Ledger Recover 之后 P2WSH 升级上一个小而集中的凸起，在多重检验校正后仍成立。多重签名能换来几天安全，但在主动盗窃下第 0 天损失仍占主导；事件时间线和钱包工具必须补上这几天的缺口。",
+      "abstractEn": "Bitcoin holders keep long-term savings in cold storage: offline keys rarely spent. When a wallet key-generation flaw is disclosed, patching software does not protect existing weak keys; holders must move coins on chain, and multisignature vaults require several signers. Prior studies count weak keys and stolen coins, not the holders who rotated theirs. Because Bitcoin transactions do not label wallets, we compare dormant spends matching each exposed script type and creation window against matched unexposed controls through block 978,255 (30 November 2026). Placebo dates check each estimate. Holders moved quickly when coins were being stolen, and not detectably otherwise. After the 2013 Android random-number alert, single-output sweeps of vulnerable-era keys rose 3.177-fold in Week 1 relative to matched payments. After the 2026 Coldcard drain, spends of vulnerable-era single-key outputs rose 4.349-fold; their 30-day excess was 114,003.48 BTC, half moved by day 3 while attackers took most stolen coins on day 0. Counting transactions, 2-of-3 and 3-of-5 native-SegWit (P2WSH) vaults moved later, by day 5 to 6, and larger vaults later still; no multisignature output was drained. Randstorm, a broad 2023 flaw without known theft, moved no dormant outputs above our 56% detection floor, nor did narrow or patched 2023 disclosures. Only a small, concentrated bump in P2WSH upgrades after Ledger Recover survives multiple-testing correction. Multisignature buys days of safety, but under active theft day-0 losses dominate; incident timelines and wallet tools must close that multi-day gap.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "比特币",
+        "密钥轮换",
+        "冷存储",
+        "多重签名"
+      ],
+      "url": "https://arxiv.org/abs/2612.21075",
+      "pdf": "https://arxiv.org/pdf/2612.21075"
+    },
+    {
+      "id": "2612.19865",
+      "title": "Predicting LLM Deobfuscation Failure from Structural Code Complexity",
+      "authors": [
+        "Sebastian Raubitzek",
+        "Ammara Zamir",
+        "David Schmidt",
+        "Philip König",
+        "Paolo Falcarin",
+        "Claudio Lucchese",
+        "Kevin Mallinger",
+        "Sebastian Schrittwieser"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用代码结构复杂度预测大模型对混淆程序的反混淆会不会失败，有 LLM，对象是受 Tigress 保护的 C 程序。",
+      "abstract": "大模型越来越多被用来逆向原生二进制，这让人关心代码混淆对抗自动分析还有没有效果。已有工作评估过大模型还原混淆程序有多成功，但对与反混淆失败相关的结构性质说得不多。本文研究：在真正做逆向之前，结构复杂度测量能不能帮助预测基于大模型的反混淆何时会失败。作者复用一组用单层和多层 Tigress 变换保护的 C 程序基准，把记录的反混淆结果与对应样本的复杂度测量合在一起。把反混淆失败预测做成二分类，用 56 个结构特征，并用 Binary Ninja（Binja）上的反混淆结果训练 CatBoost 分类器。该设定下数据集有 12372 个样本，其中 27.06% 对应失败尝试。分类器平均平衡准确率 0.8660，失败召回率 0.8215，失败 PR-AUC 0.8786。再用 SHAP 分析与成功和失败相关的结构特征及取值范围。结果表明，在该基准内，结构复杂度能为预测大模型反混淆结果提供有用信息，从而可以在单个受保护程序层面研究抗性，而不只看用了哪种混淆技术。失败（也就是更高抗性）与代码和决策逻辑集中在单个大函数、大量条件语句和复合条件、显式循环少、每函数参数少相关。",
+      "abstractEn": "Large language models (LLMs) are increasingly used for reverse engineering native binaries, raising concerns about the effectiveness of code obfuscation against automated analysis. Existing studies have evaluated how successfully LLMs reconstruct obfuscated programs, but provide limited insight into the structural properties associated with deobfuscation failure. In this work, we investigate whether structural code-complexity measurements can help predict when LLM-based deobfuscation fails, before a reverse-engineering attempt is performed. We reuse a benchmark of C programs protected with single and layered Tigress transformations and combine the recorded deobfuscation outcomes with complexity measurements derived from the corresponding code samples. We formulate deobfuscation failure prediction as a binary classification problem using 56 structural features and train a CatBoost classifier using the deobfuscation outcomes obtained with Binary Ninja (Binja). For the Binary Ninja setting, the dataset contains 12,372 samples, of which 27.06% correspond to failed deobfuscation attempts. The classifier achieves a mean balanced accuracy of 0.8660, failure recall of 0.8215, and failure PR-AUC of 0.8786. We further use SHAP analysis to identify the structural features and value ranges associated with successful and failed deobfuscation. Our findings show that, within the evaluated benchmark, structural code complexity provides useful information for predicting LLM deobfuscation outcomes, allowing us to study resistance at the level of individual protected programs rather than relying only on the obfuscation techniques applied. Failed deobfuscation, and thus higher resistance, is associated with code and decision logic concentrated in single large functions, many conditional statements and compound conditions, few explicit loops, and few parameters per function.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "反混淆",
+        "逆向工程",
+        "代码复杂度",
+        "C程序"
+      ],
+      "url": "https://arxiv.org/abs/2612.19865",
+      "pdf": "https://arxiv.org/pdf/2612.19865"
+    },
+    {
+      "id": "2612.20259",
+      "title": "ListFold: Field-Agnostic Polynomial Commitment with Improved Mutual Correlated Agreement",
+      "authors": [
+        "Ignacio Cascudo",
+        "Daniele Cozzo",
+        "Dario Fiore",
+        "Antonio Guimarães",
+        "Aoxuan Li"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "提出可折叠线性码上的多项式承诺协议并改进相关一致性，无 LLM，对象是零知识证明里的多项式承诺。",
+      "abstract": "本文提出 ListFold：面向可折叠线性码的、基于折叠的多项式承诺协议。对相对最小距离为 Δ 的线性码，作者证明：在折叠前对消息多项式做三次随机求值后，候选可以达到约翰逊半径 δ<1−√(1−Δ) 的相互相关一致性。在交互求值协议中，响应为给定打开确定一个邻近多项式。畸形承诺的不同打开可能选出不同多项式。作者在同一可折叠码上把 ListFold 与 Basefold 比较。码率 1/16、每次预言机折叠一次时，最大证明大小降幅在 12 个变量处为 3.3 倍，最大验证加速在 22 个变量处为 1.7 倍。后一基准中 ListFold 用 83 次一致性查询，Basefold 用 255 次。",
+      "abstractEn": "We present ListFold, a folding-based polynomial commitment protocol for foldable linear codes. For a linear code of relative minimum distance Δ, we prove mutual correlated agreement up to the Johnson radius δ<1-√(1-Δ) for candidates satisfying three random evaluations of their message polynomials before folding. In the interactive evaluation protocol, the responses identify a nearby polynomial for the given opening. Different openings of a malformed commitment may select different polynomials. We compare ListFold with Basefold on the same foldable code. At rate 1/16 with one fold per oracle, the largest proof-size reduction is a factor of 3.3 at 12 variables, and the largest verification speedup is a factor of 1.7 at 22 variables. The latter benchmark uses 83 consistency queries for ListFold and 255 for Basefold.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "多项式承诺",
+        "折叠证明",
+        "零知识",
+        "相关一致性"
+      ],
+      "url": "https://arxiv.org/abs/2612.20259",
+      "pdf": "https://arxiv.org/pdf/2612.20259"
+    },
+    {
+      "id": "2026-3326",
+      "title": "Threshold Signatures with Pre-Constrained Private Accountability and Non-Frameability: Definitions and Constructions",
+      "authors": [
+        "Wenhui Kong",
+        "Zhengan Huang",
+        "Gongxian Zeng",
+        "Ning Hu",
+        "Xingjun Wang"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "给可问责阈值签名加上预约束追踪，限制追踪者权力并防止栽赃，无 LLM，对象是阈值签名。",
+      "abstract": "已有阈值签名方案大体分成两类：完全私有，以及可问责。Boneh 和 Komlo（CRYPTO 2022）给出第一个同时做到问责和隐私的方案。他们引入一个特殊实体——追踪者——来保证私有问责。但对这样一个能力强、被高度信任的追踪者的依赖会带来新的安全顾虑，因为追踪能力可能被滥用或被攻破。为缓解这些顾虑，作者提出新原语：预约束、阈值、可问责且私有的签名（PC-TAPS）。它不仅调和问责与隐私，还限制追踪者权力，只允许追踪与预约束消息对应的签名。即便追踪者作恶，也不能栽赃诚实签名者。作者形式化了用预约束加密和多重签名构造 PC-TAPS 的一般框架，并基于一种新的集合预约束加密，给出面向集合约束族的高效实例，该加密方案本身也可能独立有用。",
+      "abstractEn": "Prior threshold signature schemes can be mainly divided into two types: fully private and accountable. Boneh and Komlo (CRYPTO 2022) present the first scheme that achieves accountability and privacy simultaneously. Their solution introduces a special entity, the tracer, to ensure private accountability. However, the reliance on such a powerful and highly trusted tracer raises new security concerns, as its tracing capabilities could be misused or compromised. To mitigate these concerns, we propose a new primitive called the pre-constrained, threshold, accountable, and private signature (PC-TAPS). PC-TAPS not only reconciles accountability and privacy but also restricts the tracer's power, allowing it to trace only signatures corresponding to pre-constrained messages. Moreover, even if the tracer acts maliciously, it cannot frame honest signers. We formalize a general framework for constructing PC-TAPS using pre-constrained encryption and multisignature schemes. In addition, we present an efficient instantiation of PC-TAPS for a particular constraint family (namely, the set constraint family) based on a novel set pre-constrained encryption scheme, which may be of independent interest.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "阈值签名",
+        "可问责",
+        "预约束",
+        "多重签名"
+      ],
+      "url": "https://eprint.iacr.org/2026/3326",
+      "pdf": "https://eprint.iacr.org/2026/3326.pdf"
+    },
+    {
+      "id": "2026-3318",
+      "title": "Fast Prover Exponent VRFs from Integer Proof Systems",
+      "authors": [
+        "Yashvanth Kondi",
+        "Sriram Sridhar"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "用整数证明系统和未知阶群构造更快的指数可验证随机函数，无 LLM，对象是阈值密码里的 VRF。",
+      "abstract": "指数可验证随机函数（eVRF）由 Boneh 等人（EUROCRYPT 2025）形式化：证明者可以证明一个伪随机 nonce 是确定性导出的，同时对其离散对数保密。Boneh 等人说明 eVRF 能支撑阈值密码中的一类应用，因此值得作为独立原语来研究。该问题需要把 PRF 求值和对其输出做指数运算这两种计算模式合在一起，现有证明工具对此没有原生匹配，于是出现多种取舍不同的做法。本文用输出与椭圆曲线标量原生兼容的 PRF，再配上一种新的正确求值证明，来缩短证明时间。作者给出基于大输出 Learning With Rounding（LWR）PRF、以及在未知阶群（这里是类群）上实例化的专用整数论证的 eVRF。设计把舍入步骤直接当成整数关系，避开通用证明系统里的非原生有限域算术。为此，作者还给出未知阶群中承诺之间二次关系的诚实验证者统计零知识论证。实现上，用保守的 3072 比特类群参数，求值证明 147 毫秒，明显快于同一平台上此前的 eVRF。单次验证较贵，但可批处理，1000 个一批时摊到每个证明 75 毫秒。实现随线程数扩展也较好：12 线程时摊到证明者和验证者分别为 70 毫秒和 12 毫秒。在额外密钥关系困难假设下的优化变体，把证明时间进一步降到 132 毫秒。",
+      "abstractEn": "Exponent Verifiable Random Functions (eVRFs), recently formalized by Boneh et al. (EUROCRYPT '25), allow a prover to certify that a pseudorandom nonce was derived deterministically while keeping its discrete logarithm private. Boneh et al. showed how eVRFs enable a range of applications across threshold cryptography, justifying its study as a primitive in its own right. Unfortunately, the nature of the problem is such that it requires combining modes of computation that thus far have not seen a native match in terms of proof machinery---PRF evaluation and exponentiation of the output---resulting in a variety of approaches with different tradeoffs. In this work, we develop an approach to minimize proving time by using a PRF with native elliptic curve scalar compatible outputs, with a novel approach to its proof of correct evaluation. We present an eVRF based on a large-output Learning With Rounding (LWR) based PRF and specialized arguments over the integers instantiated with groups of unknown order (here, class groups). Our design treats the rounding step directly as an integer relation, avoiding the non-native finite-field arithmetic incurred by generic proof systems. To support this approach, we develop honest-verifier statistical zero-knowledge arguments for quadratic relations among commitments in groups of unknown order. The protocols preserve the algebraic structure needed by fingerprinting-based integer arguments while hiding the witness through committed cross terms. Our eVRF implementation produces evaluation proofs in 147 ms using conservative 3072-bit class group parameters, improving significantly on prior eVRFs evaluated on the same platform. Although individual verification is comparatively expensive, it is amenable to batching, which reduces its amortized cost to 75 ms per proof for batches of 1000. Our implementation also shows good scaling with the number of threads, with amortized prover and verifier times decreasing to 70 ms and 12 ms respectively at 12 threads. An optimized variant, secure under an additional key-relation hardness assumption, further reduces proving time to 132 ms.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "VRF",
+        "阈值密码",
+        "整数证明",
+        "类群"
+      ],
+      "url": "https://eprint.iacr.org/2026/3318",
+      "pdf": "https://eprint.iacr.org/2026/3318.pdf"
+    }
+  ]
+}
