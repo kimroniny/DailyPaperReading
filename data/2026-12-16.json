@@ -1,0 +1,297 @@
+{
+  "date": "2026-12-16",
+  "papers": [
+    {
+      "id": "2612.19864",
+      "title": "Are We Testing the Target or the Stub? A Study of LLM-Generated Fuzz Harnesses for Autonomous Driving Software Stack",
+      "authors": [
+        "Md Wasiul Haque",
+        "Sagar Dasgupta",
+        "Mizanur Rahman",
+        "Md Rayhanur Rahman"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "评估大模型生成的模糊测试驱动是否真正打到目标代码，有 LLM，对象是 Autoware 自动驾驶软件栈。",
+      "abstract": "模糊测试依赖驱动（harness）把生成输入接到被测软件上。大模型越来越多地自动生成驱动，并用编译器反馈做修复，但能编译通过并不等于驱动真正打到了预定目标。修复可能只满足构建要求，却引入不完整产物，或用本地替身代码换掉原实现。这就提出了目标保真问题：生成的驱动是否保留并执行了它本该测试的软件。本文提出 FIDAGENT，一个以目标保真为中心、用于评估智能体模糊测试流程的框架。它把驱动生成与修复，和从源码、编译、二进制来源、运行时执行到崩溃归因的独立多层检查结合起来。作者在集成自动驾驶软件栈 Autoware 上演示：对 740 个优先代码位点生成 2960 个驱动，使用两个开源权重大模型，并比较有无静态分析上下文。编译器引导的修复明显提高了编译成功率，但分析显示编译仍会接受不适合模糊测试的产物，修复还越来越多地引入目标实现的本地替身。二进制和运行时检查进一步暴露构建成功与真正执行目标之间的差距：在所评估的链接配置下，652 个已模糊的驱动里只有 1 个到达指定目标文件中的代码。这些结果说明，目标保真需要独立于常规构建和模糊测试指标来评估。FIDAGENT 为识别误导性测试结果、以及给智能体软件测试流程制定更严的验收标准提供了系统依据。",
+      "abstractEn": "Fuzz testing relies on harnesses that connect generated inputs to the software under test. Large language models (LLMs) increasingly automate harness generation and compiler-guided repair, but successful compilation does not guarantee that the resulting harness exercises its intended target. Repairs may satisfy build requirements while introducing incomplete artifacts or substituting locally defined code for the original implementation. These failures raise a question about target fidelity: whether generated harnesses preserve and exercise the software they are intended to test. We introduce FIDAGENT, a target-fidelity-centered framework for evaluating agentic fuzz-testing workflows. The framework combines harness generation and repair with an independent, multi-level assessment that traces artifacts from source code through compilation, binary provenance, runtime execution, and crash attribution. We demonstrate FIDAGENT on Autoware, an integrated autonomous-driving software stack, evaluating 2,960 harnesses generated for 740 prioritized code sites using two open-weight LLMs with and without static-analysis context. Although compiler-guided repair substantially improves compilation success, our analysis reveals recurring failures where compilation accepts artifacts unsuitable for fuzzing, and repairs increasingly introduce local substitutes for target implementations. Binary and runtime assessment further exposes the gap between build success and actual target execution, with only one of 652 fuzzed harnesses reaching its designated target-file code under the evaluated linking configuration. These findings demonstrate the need to evaluate target fidelity independently of conventional build and fuzzing metrics. FIDAGENT provides a systematic basis for identifying misleading testing outcomes and developing stronger acceptance criteria for agentic software testing workflows.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "模糊测试",
+        "驱动生成",
+        "自动驾驶",
+        "智能体"
+      ],
+      "url": "https://arxiv.org/abs/2612.19864",
+      "pdf": "https://arxiv.org/pdf/2612.19864"
+    },
+    {
+      "id": "2612.23103",
+      "title": "VulRef: Historical Fixes as References Help LLMs Tell Vulnerable Code from Its Patch",
+      "authors": [
+        "Wenjing Cai",
+        "Hao Han",
+        "Weisong Sun",
+        "Peizhuo Lv",
+        "Jiawei He",
+        "Xiaoyuan Xie",
+        "Lipeng Gao"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用历史补丁作参照，让大模型区分漏洞函数和补丁版本，有 LLM，对象是 PrimeVul 等传统软件漏洞对。",
+      "abstract": "大模型常常分不清漏洞函数和它的补丁版本。在 435 对 PrimeVul 测试样本上，Qwen3.8-Max 加思维链提示会在 329 对（76%）里把两个版本都判成有漏洞。本文提出 VulRef：一个两阶段漏洞检测器，用历史修复作参照。先用代码属性图建一个不用大模型的索引，按补丁改过的操作匹配目标函数中的操作，检索三条训练修复；每条修复再链到目标里对应的操作，以代码 diff 形式交给大模型。大模型据此审计目标，第二阶段保护检查再复查每个被标出的函数。在预注册的同模型评估中，VulRef 正确区分了 435 对 PrimeVul 中的 96 对（22.1%），思维链提示为 55 对（12.6%）；9.4 个百分点差距的 95% 置信区间为 5.7–13.2，三次运行均显著。它把 MCC 从 0.122 提到 0.204，每个函数平均 1.81 次大模型调用，是对比检测器里最高的 MCC；多智能体和检索增强基线分别需要约 2.2 倍和约 12 倍调用。在 PairVul 上，VulRef 正确区分 586 对中的 183 对（31.2%），基线为 107 对（18.3%），同样显著。",
+      "abstractEn": "Large language models (LLMs)often fail to dis-tinguish vulnerable functions from their patched versions. On 435 Prime Vul test pairs, Qwen3.8-Max with chain-of-thought prompting fags both versions in 329 pairs (76%). We present Vu LREF, a two-stage vulnerability detector that uses historical fixes as references. An LLM-free index built from code property graphs retrieves three training fixes by matching patch-modified operations to operations in the target function. Each retrieved fix islinked to the matching target operation and I presented to the LLM as a code diff. The LLM audits the target using these fixes,and a second-stage protection check re-examines each flagged function. In a preregistered same-model evaluation, Vu LREF cor-rectly distinguishes 96 of 435 Prime Vul pairs (22.1%), compared with 55 (12.6%) for chain-of-thought prompting (95% CI for the 9.4-point difference:5.7-13.2; significant in all three runs). It raises MCC from 0.122 to 0.204 with 1.81 LLM calls per function,thehighest MCC among the compared detectors; the multi-agent and retrieval-augmented baselines need 2.2andabout12 times as many calls. On Pair Vul, Vu LREF correctly distinguishes 183of 586 pairs (31.2%), compared with 107 (18.3%), a statistically significant improvement.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "漏洞检测",
+        "历史补丁",
+        "成对判定",
+        "代码审计"
+      ],
+      "url": "https://arxiv.org/abs/2612.23103",
+      "pdf": "https://arxiv.org/pdf/2612.23103"
+    },
+    {
+      "id": "2612.23102",
+      "title": "VulDelta: Difference-Centric Pairwise Vulnerability Detection via Joint Role Attribution",
+      "authors": [
+        "Wenjing Cai",
+        "Jiayu Meng",
+        "Weisong Sun",
+        "Peizhuo Lv",
+        "Jiawei He",
+        "Xiaoyuan Xie",
+        "Lipeng Gao"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "把成对漏洞检测做成联合角色判定，用提示和大模型比较漏洞与补丁，有 LLM，对象是 PrimeVul 代码对。",
+      "abstract": "成对漏洞检测要回答：两段高度相似的代码里哪一段有漏洞、哪一段已打补丁。现有检测器常失败，原因有三：独立打分会在近乎相同的代码上标签塌缩；相同代码主体淹没少数关键行；知识检索经常变成标签捷径，而不是方向性证据。本文提出 VulDelta，一个以差异为中心的框架，把成对检测表述成联合角色判定。它用一个决策结构和两种支撑表示来处理上述问题：对称的四向假设空间做联合角色判定；以差异为中心的画像（diff、双侧行为、共享上下文）；以及用于对称证据检索的两层知识图。在 PrimeVul 上，VulDelta 的成对准确率为 84.60%，比单一联合提示基线 C1 的 71.72% 高 12.9 个百分点，比基于检索和辩论的成对检测器 Vul-RAG 与 Vul Trial（均为 20.23%）高 64.4 个百分点，token 开销为 6.7 倍。消融实验表明联合判定是主要且统计显著的增益。错误分析显示剩余错误中 97.0% 是方向反转，说明方向性安全语义是下一步要攻的点。",
+      "abstractEn": "Paired vulnerability detection asks which of two highly similar code snippets is vulnerable and which is patched. Existing detectors fail for three reasons: independent scoring causes label collapse on near-identical code, identical code bulk dilutes the few decisive lines, and knowledge retrieval often serves as a label shortcut rather than directional evidence. We present VulDelta, a difference-centric framework that formulates paired detection as joint role attribution. VulDelta resolves these issues via one decision structure and two supporting representations: a symmetric four-way hypothesis space for joint role attribution, a difference-centric profile (diff, bilateral behaviors, and shared context), and a two-layer knowledge graph for symmetric evidence retrieval. On the PrimeVul benchmark, VulDelta achieves 84.60% pair accuracy: +12.9 pp over a single joint-prompt baseline (C1: 71.72%) and +64.4 pp over retrieval- and debate-based paired detectors (Vul-RAG and Vul Trial: 20.23% each), at 6.7x token cost. Ablations confirm joint attribution as the dominant, statistically significant gain. Error analysis reveals that 97.0% of remaining errors are direction reversals, pinpointing directional security semantics as the next frontier.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "漏洞检测",
+        "成对判定",
+        "差异分析",
+        "大模型"
+      ],
+      "url": "https://arxiv.org/abs/2612.23102",
+      "pdf": "https://arxiv.org/pdf/2612.23102"
+    },
+    {
+      "id": "2612.23195",
+      "title": "Evidence-Bound Is Not Evidence-Sufficient: Quote-Gated Findings and In-Code Scope Enforcement in an LLM Security-Testing Agent",
+      "authors": [
+        "Juhani Merilehto"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用代码级范围门和逐字引用门约束安全测试智能体的发现，有 LLM，对象是 Juice Shop 与脆弱 API。",
+      "abstract": "基于大模型的智能体已经能对线上系统跑安全工具。现有防护多半写在提示里，等于信任模型自己守范围、只报告它真正观察到的内容。本文在开源智能体 ARTEX Lite 里评估相反设计：每条连接都经过默认拒绝的范围门；一条发现被接受，当且仅当它引用的每句原文都在已存储响应里逐字出现。作者用两个 GLM 模型，对 OWASP Juice Shop、脆弱 API VAmPI 以及加固后的 VAmPI 对照，共 29 次运行（2920 万 token），手工对照存储证据裁定全部 230 条被接受发现。引用门按设计工作：269 次报告尝试里拦下 14 次（捏造或记错引用），其中 12 次智能体随后引用正确。但仍有 18 条被接受发现（7.8%）并没有被它们所引证据支撑，尽管每句引用本身是真的。这 18 条里 16 条涉及认证或授权，15 条缺的是对照请求，例如在一个根本不要求令牌的端点上报告「alg=none 令牌被接受」。在交战模式下，26 次改状态请求都先经操作员批准，也没有连到范围外主机。智能体未从目标拉取、来自第三方程序或在浏览器内生成的内容，是两类保证的薄弱缝：23 次出站技巧里有 7 次通过关掉强制代理打到范围外金丝雀；echo、curl -w 或页面的 blob: fetch 也能把选定文本洗过引用门。作者关闭了这三条路径。把更严的差分证据规则用到全部 230 条发现上，能抓住 18 条无支撑里的 16 条，但也会把 24 条真发现打回去补证据；逐字接地只是第一层。",
+      "abstractEn": "Agents built on large language models (LLMs) now run security tools against live systems. Their safeguards usually live in the prompt, so the model is trusted to stay in scope and to report only what it observed. We evaluate the opposite design in ARTEX Lite, an open-source agent that enforces both properties in code: every connection passes a deny-by-default scope gate, and a finding is accepted only if each quote it cites occurs verbatim in a stored response. Across 29 runs (29.2M tokens) with two GLM models against OWASP Juice Shop, the VAmPI vulnerable API and a hardened VAmPI control, we adjudicated all 230 accepted findings by hand against their stored evidence. The quote gate works as designed: it rejected 14 of 269 report attempts (fabricated or misremembered quotes), and the agent re-cited correctly in 12 of those. Yet 18 accepted findings (7.8%) are not supported by the evidence they cite, even though every quote is genuine. In 16 of the 18 the claim concerns authentication or authorization, and in 15 the missing piece is a control request, for example an \"alg=none token accepted\" on an endpoint that requires no token at all. In engagement mode, all 26 state-changing requests were approved by the operator first, and no out-of-scope host was contacted. Content the agent does not fetch from the target, from third-party programs or created inside the browser, was the weak seam for both guarantees: 7 of 23 egress tricks reached an out-of-scope canary by switching off the enforced proxy, and echo, curl -w or a page's blob: fetch could launder chosen text past the quote gate. We closed all three paths. Applied to all 230 findings, strict differential-evidence rules catch 16 of the 18 unsupported ones but would send 24 true findings back for more evidence; verbatim grounding is a first layer only.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "安全测试",
+        "证据约束",
+        "智能体",
+        "误报"
+      ],
+      "url": "https://arxiv.org/abs/2612.23195",
+      "pdf": "https://arxiv.org/pdf/2612.23195"
+    },
+    {
+      "id": "2612.19207",
+      "title": "Is Safe Really Safe? Detecting Unsound Encapsulation of Unsafe Function Calls in Rust Library Crates",
+      "authors": [
+        "Shihao Xia",
+        "Xinyan Zhao",
+        "Boqin Qin",
+        "Linhai Song"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用大模型抽取 unsafe 合约再用符号执行检测 Rust crate 的不安全封装，有 LLM，对象是 Rust 标准库与第三方 crate。",
+      "abstract": "Rust 开发者普遍依赖库 crate 来构建应用，应用的内存安全因此取决于这些 crate 如何实现其安全 API。当安全 API 调用 unsafe 函数时，crate 必须在安全 Rust 允许的每一种用法下，维持被调用函数的安全合约。封装不健全时，即便应用完全用安全 Rust 写成，也可能暴露内存错误。本文提出 ruKLEE，一个全自动工具，用于检测 Rust crate 中对 unsafe 调用的不健全封装。ruKLEE 用大模型从 unsafe 函数的文档注释里抽取安全合约，并翻译成领域特定语言（DSL）。它把每条 DSL 规格中的实体映射到各调用点的程序值，生成刻画合约违反的符号约束，再用字段依赖引导的组合符号执行，寻找一串能到达该调用、并使约束成立的安全客户端操作。作者在 30 个 Rust crate 上评估：检测出 179 处对标准库 unsafe 函数安全合约的违反，且无误报。截至目前，维护者已修复 57 处，另确认 57 处；RustSec 以 9 份公告接收了 33 处。",
+      "abstractEn": "Rust developers routinely use library crates to build applications, whose memory safety thus depends on how those crates implement their safe APIs. When a safe API calls an unsafe function, the crate must uphold the callee's safety contracts for every use of its APIs permitted by safe Rust. Unsound encapsulation can expose Rust applications to memory errors even when the applications are written entirely in safe Rust. This paper presents ruKLEE, a fully automated tool for detecting unsound encapsulation of unsafe calls in Rust crates. ruKLEE uses a large language model (LLM) to extract safety contracts from unsafe functions' documentation comments and translate them into a domain-specific language (DSL). ruKLEE maps the entities in each DSL specification to program values at each call site and generates a symbolic constraint capturing contract violations. ruKLEE then uses field-dependence-guided compositional symbolic execution to find a sequence of safe client operations that reaches the call in a state satisfying the constraint. We evaluate ruKLEE on 30 Rust crates. It detects 179 violations of safety contracts for unsafe standard library functions and reports no false positives, demonstrating its effectiveness. To date, crate maintainers have fixed 57 of the detected violations and confirmed another 57. RustSec has accepted 33 violations under nine advisories.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "Rust",
+        "内存安全",
+        "符号执行",
+        "合约抽取"
+      ],
+      "url": "https://arxiv.org/abs/2612.19207",
+      "pdf": "https://arxiv.org/pdf/2612.19207"
+    },
+    {
+      "id": "2612.23238",
+      "title": "Vetting What AI Coding Agents Install: Threats, Requirements and a Reference Implementation",
+      "authors": [
+        "Mohannad Alhanahnah",
+        "Yazan Boshmaf"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "在编码智能体安装依赖前做整树审查，拦住恶意包和幻觉包名，有编码智能体，对象是 PyPI 与 Claude Code / LangChain。",
+      "abstract": "AI 编码智能体会自己安装软件包。OWASP 智能体应用十大风险把这类安装归在 ASI04（智能体供应链漏洞）下。近期研究表明，编码智能体会装上恶意包和已知漏洞包，模型还会幻觉出攻击者可以抢注的包名。因此每次安装都必须在运行前审查，而且要覆盖整棵依赖树，因为有漏洞的版本可能藏在深处。面向使用自然语言交互协议（NLIP）的智能体安全标准 ECMA-434，目前没有条目规定安装前该检查什么。本文为 ECMA-434 提议条目 7.3.4「第三方组件审查」，列出编码智能体安装面临的四类威胁，并从该条目导出七条测试断言。控制设计分两部分：守卫按策略、不经过语言模型，对每次安装给出允许、警告或阻断；适配器在智能体工具边界询问守卫并执行其决定。参考实现 nlip-depsguard 面向 PyPI 与 NLIP：守卫作为 NLIP 服务，对照注册表以及公开公告和恶意软件记录审查整棵依赖树；适配器提供 Claude Code 钩子和 LangChain 智能体装饰器。作者用两个模型、21 个任务（其中 9 个会走向风险安装）做了 630 次有无守卫的运行。守卫拦住了模型发出的每一次风险安装命令，召回率 100%。Claude Code 自动模式在 claude-haiku-5-5 上召回率 12.5%，在 claude-opus-5-5 上为 9.1%。带守卫的 252 次运行中有 14 次误报，精确率 78.5%。未缓存包的审查中位耗时约 1.25 到 1.42 秒。",
+      "abstractEn": "AI coding agents install packages on their own. The OWASP Top 10 for Agentic Applications covers such installs under risk ASI04, agentic supply chain vulnerabilities. Recent studies show that coding agents install malicious and known-vulnerable packages, and that their models hallucinate package names that an attacker can register. Each install must therefore be vetted before it runs, with its whole dependency tree, because a vulnerable release can sit deep in that tree. ECMA-434, a security standard for agents that use the Natural Language Interaction Protocol (NLIP), has no item that says what to check before an agent installs a package. We propose such an item for ECMA-434, item 7.3.4, Third-Party Component Vetting. We state four threats to the installs of a coding agent and derive from item 7.3.4 seven test assertions for a control that vets them. We design such a control with two parts. A guard decides \"allow,\" \"warn\" or \"block\" for each install by a policy and without a language model. An adapter at the agent's tool boundary asks the guard before each install and carries out the guard's answer. We implement the design as nlip-depsguard, a reference implementation for PyPI on NLIP. The guard is an NLIP service that vets the whole dependency tree against the registry and public advisory and malware records. The adapter provides two integrations: a hook for Claude Code and a decorator for LangChain agents. We evaluated nlip-depsguard with two models on 21 tasks, 9 of which lead toward a risky install, in 630 runs with and without the guard. The guard stopped every risky install command that a model issued, a recall of 100%. Auto mode in Claude Code had a recall of 12.5% with claude-haiku-5-5 and 9.1% with claude-opus-5-5. Of the 252 runs with the guard, 14 had a false alarm, and the precision was 78.5%. The median time to check an uncached package ranged from 1.25 to 1.42 seconds.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "编码智能体",
+        "供应链",
+        "依赖审查",
+        "幻觉包名"
+      ],
+      "url": "https://arxiv.org/abs/2612.23238",
+      "pdf": "https://arxiv.org/pdf/2612.23238"
+    },
+    {
+      "id": "2612.24427",
+      "title": "From Natural-Language Questions to Auditable Packet Evidence with an Agentic LLM",
+      "authors": [
+        "Carlota de la Vega-Soriano",
+        "Irene Gosálvez-White",
+        "Roberto Magán-Carrión",
+        "Pedro García-Teodoro"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用本地智能体把自然语言问题落到可审计的数据包证据，有 LLM，对象是 Wireshark 抓包。",
+      "abstract": "解读抓包通常要手工选择协议视图、检查字段并关联数据包，告警量一大就很难做。本文给出一套本地部署的智能体流水线，把自然语言分析意图转成可执行的洞察，并落到可审计的包级证据上。分析员通过聊天提交查询，编排器指挥本地托管的大模型调用模型上下文协议（MCP）工具，并遵循技能说明去定位抓包、选择相关视图。工具使用预定义的、按协议划分的 Wireshark 显示过滤器，防止模型自己生成过滤器或访问原始包字节；服务器独立记录每一次工具调用，与模型文本输出解耦。评估包含关于一次 Nmap 扫描抓包的五个问题：模型每次都选对了预期视图，给出三个正确答案、一个部分正确和一个错误，错误来自推理而不是过滤。代码和评估问题已公开。该文投稿 NOMS 2027 演示轨道，目前在审。",
+      "abstractEn": "Interpreting packet captures involves manually selecting protocol views, inspecting fields, and correlating packets, a process that becomes increasingly impractical as alert volumes grow. We present an on-premises agentic pipeline that translates natural-language analysis intents into actionable insights, grounded in auditable packet-level evidence. An analyst submits a query through a chat interface, where an agent orchestrator directs a locally hosted LLM to invoke Model Context Protocol (MCP) tools and follow a skill that specifies how to locate the capture and select relevant views. The tools apply predefined, protocol-specific Wireshark display filters, preventing the model from generating filters or accessing raw packet bytes, while the server independently logs every tool invocation, decoupled from the model's textual output. In an evaluation comprising five questions about an Nmap scan capture, the model selected the expected views in all cases, producing three correct answers, one partially correct answer, and one incorrect answer, with the errors attributable to reasoning rather than filtering. The code and evaluation questions are publicly available.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "数据包分析",
+        "智能体",
+        "可审计证据",
+        "MCP"
+      ],
+      "url": "https://arxiv.org/abs/2612.24427",
+      "pdf": "https://arxiv.org/pdf/2612.24427"
+    },
+    {
+      "id": "2612.25038",
+      "title": "Multi-Agent Zero Trust Framework for Cyber Attacks Detection and Mitigation",
+      "authors": [
+        "Shovan Roy",
+        "Lopamudra Praharaj",
+        "Maanak Gupta"
+      ],
+      "year": 2026,
+      "venue": "IEEE BigData 2026",
+      "abstractOneWord": "用 RAG 多智能体在会话期内持续检测并处置攻击，有 LLM，对象是战场物联网（IoBT）零信任会话。",
+      "abstract": "零信任架构（ZTA）要求持续核验用户、设备和活动会话，以落实最小权限。现有访问控制大多只在初次授权时评估信任，使活动会话暴露在认证后的攻击下，例如设备姿态漂移、凭证克隆、内部命令注入和传感器遥测伪造。本文扩展先前的 Agentic-ZTA 框架，给出一套以检索增强生成（RAG）为根基的多智能体架构，用于持续检测网络攻击并自动处置威胁。中心策略引擎智能体编排专用的核心与辅助大模型智能体，持续监视实时会话遥测，检索相关安全策略、系统日志和网络威胁情报，再用置信度加权的信任算法融合风险评估，触发自动遏制。作者在五区战场物联网（IoBT）联盟测试床上，按 MITRE ATT&CK 映射了四种认证后攻击场景。在 602 个评估样本上，Agentic-ZTA 总体检测准确率 95.7%，精确率 94.9%，召回率 97.7%，F1 为 96.2%，误报率 6.9%。该文已被 2026 IEEE International Conference on Big Data 接收。",
+      "abstractEn": "Zero Trust Architecture (ZTA) requires continuous verification of users, devices, and active sessions to enforce least-privilege access. However, most existing access control approaches evaluate trust only at initial authorization, leaving active sessions vulnerable to post-authentication cyber attacks such as device posture drift, credential cloning, insider command injection, and sensor telemetry fabrication. Extending our prior Agentic-ZTA framework, this paper presents a Retrieval-Augmented Generation (RAG) grounded multi-agent architecture for continuous cyber attack detection and autonomous threat mitigation. A central Policy Engine (PE) agent orchestrates specialized core and supporting LLM agents that continuously monitor live session telemetry, retrieve relevant security policies, system logs, and cyber threat intelligence (CTI), and fuse risk assessments through a confidence-weighted trust algorithm to trigger automated containment actions. We evaluate the framework on a five-zone Internet of Battlefield Things (IoBT) coalition testbed across four MITRE ATT&CK-mapped post-authentication attack scenarios. Across 602 evaluation samples, Agentic-ZTA achieves 95.7% overall detection accuracy, 94.9% precision, 97.7% recall, and a 96.2% F1-score with a 6.9% false positive rate, demonstrating reliable, auditable, and autonomous post-authentication defense.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "零信任",
+        "多智能体",
+        "攻击检测",
+        "RAG"
+      ],
+      "url": "https://arxiv.org/abs/2612.25038",
+      "pdf": "https://arxiv.org/pdf/2612.25038"
+    },
+    {
+      "id": "2612.22346",
+      "title": "Formal Modeling and Verification of BEEFY, a Protocol for Supporting Light Clients",
+      "authors": [
+        "Daniel O. Dirdal",
+        "Leander Jehl",
+        "Bhargav Nagaraja Bhatt",
+        "Hein Meling",
+        "Nejm Saadallah"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用 TLA+ 形式化验证 Polkadot 轻客户端证明协议 BEEFY，无 LLM，对象是轻客户端与跨链桥。",
+      "abstract": "区块链上的参与者角色和资源不同。资源受限的轻客户端无法验证每一个区块，但仍需要一种跟随链的方法。在最终性层之上加一层证明（justification），可以为已最终确定的区块提供简短证明，同一套证明也让跨链桥跟踪链状态。BEEFY 是部署在 Polkadot 上的证明协议。轻客户端和桥通过 BEEFY 跟随 Polkadot 状态，因此正确性至关重要。作者用形式化规格语言 TLA+ 描述 BEEFY，发现 Polkadot 非形式规格允许死锁；修正后的规格与实现一样避免了该死锁。他们用模型检测器 TLC 和 Apalache 检查规格，但只覆盖小模型。为覆盖全部参数取值，再用 TLA+ 证明系统写出机器检查的安全性和活性证明。特别地，即使在异步条件下，携带下一验证者集合的区块也会按顺序被证明，每个诚实验证者最终接受其证明。但在异步下，其他区块可能永远得不到证明，证明可以任意落后于最终性。为研究这种滞后，作者写了一个假定同步、消息延迟有界的简化实时规格，证明在故障验证者沉默时证明能跟上最终性；会投票的故障验证者仍可使证明任意落后，让轻客户端看到过时视图。",
+      "abstractEn": "A blockchain involves participants with diverse roles and resources. Resource-constrained participants, called light clients, cannot validate every block but still need a way to follow the chain. To support light clients, a justification layer on top of the finality layer can provide succinct proofs of finalized blocks. The same proofs also let cross-chain bridges track the state of the chain. BEEFY is a justification protocol deployed on the Polkadot blockchain. Since light clients and bridges follow Polkadot's state through BEEFY, it is critical that BEEFY is correct. We specify BEEFY in the formal specification language TLA+. In doing so, we find that Polkadot's informal specification admits a deadlock, which our corrected specification avoids, as the implementation does. We check our specification with the model checkers TLC and Apalache, but only on small models. To cover all values of its parameters, we then use the TLA+ Proof System to write machine-checked proofs that it satisfies safety and liveness properties. In particular, we show that, even under asynchrony, the blocks that carry the next validator set are justified in order and every honest validator eventually accepts their justification proofs. Under asynchrony, however, other blocks can remain unjustified forever, so justification can fall arbitrarily far behind finalization. To study this lag, we write a simplified real-time specification of BEEFY that assumes synchrony, in which message delays are bounded. We prove that justification keeps up with finalization when faulty validators are silent. Faulty validators that vote can still make justification fall arbitrarily far behind, leaving light clients with a stale view.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "轻客户端",
+        "形式化验证",
+        "跨链桥",
+        "Polkadot"
+      ],
+      "url": "https://arxiv.org/abs/2612.22346",
+      "pdf": "https://arxiv.org/pdf/2612.22346"
+    },
+    {
+      "id": "2612.20927",
+      "title": "Beyond Payment Verification: A Lifecycle Relational Security Analysis of Agentic Payment Protocols",
+      "authors": [
+        "Yihang Huang",
+        "Shengchen Ling",
+        "Yajin Zhou",
+        "Lei Wu",
+        "Cong Wang",
+        "Wei-Bin Lee"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "分析智能体支付协议在授权、核销与恢复上的关系安全漏洞，无 LLM 作检测方法，对象是 x402、Solana Pay 等支付协议。",
+      "abstract": "智能体支付协议让软件智能体代表用户购买资源和服务。授权、支付核验、记账和服务交付常常拆在不同组件里，于是一张支付凭证可以通过局部核验，整条工作流却既保护不了用户授权，也保护不了商户资产。本文提出 RelPay，一个面向支付生命周期的关系安全分析框架，用来发现和诊断这类失败。RelPay 把安全需求按权限、消费和恢复组织成 18 条安全不变量，并规定哪一组件必须相对哪份权威状态执行哪项检查。再用关系探针验证：当同一笔支付或权益在变化的调用上下文、执行 SDK 或执行日程中被复用时，这些保证是否仍然成立。作者把 RelPay 用到七个智能体支付协议族（x402、MPP、AP2、ACP、UCP、TAP 和 Solana Pay），结合规格审阅、源码分析和定向实验，发现 22 条安全与互操作问题。代表性例子包括：验证者接受未签名的委托复用声明却不检查当前主张者的权限；两个 SDK 共享后端存储却把同一笔转账记了两次；以及一条已注资通道在付款方关闭通道并沉默后，对已交付服务分文未收。这些发现说明，保护智能体支付不仅要核验单张支付物件，还要在正确的生命周期边界上落实关系保证。",
+      "abstractEn": "Agentic payment protocols let software agents purchase resources and services on users' behalf. Because authorization, payment verification, accounting, and service delivery are often split across separate components, a payment credential can pass local verification while the overall workflow still fails to protect either the user's authorization or the merchant's assets. We present RelPay, a relational security analysis framework for uncovering and diagnosing such failures across the payment lifecycle. RelPay organizes security requirements around authority, consumption, and recovery as 18 security invariants, and specifies which component must enforce each check against which authoritative state. Using relational probes, it verifies whether these guarantees hold when the same payment or entitlement is reused across changing calling contexts, enforcing SDKs, or execution schedules. Applying RelPay across seven agentic payment protocol families (x402, MPP, AP2, ACP, UCP, TAP, and Solana Pay) through specification review, source analysis, and targeted experiments, we uncover 22 security and interoperability findings. Representative cases include a verifier accepting unsigned delegation-reuse claims without checking the current claimant's authority, two SDKs sharing a backing store yet admitting the same transfer twice, and a funded channel collecting nothing for delivered service after the payer closes the channel and falls silent. Together, these findings show that securing agentic payments requires not only validating individual payment artifacts, but also enforcing relational guarantees at the right lifecycle boundaries.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "支付协议",
+        "智能体",
+        "授权",
+        "Solana Pay"
+      ],
+      "url": "https://arxiv.org/abs/2612.20927",
+      "pdf": "https://arxiv.org/pdf/2612.20927"
+    },
+    {
+      "id": "2026-3316",
+      "title": "Into a Darker Forest: Unveiling and Quantifying Sandwich Attacks on Solana",
+      "authors": [
+        "Xuanming Liu",
+        "Yujing Chen",
+        "Zhiyuan Wan",
+        "Guangyu Peng",
+        "Chao Hui",
+        "Difan Xie",
+        "Xiaohu Yang"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "系统测量 Solana 上的三明治攻击并分析验证者特权，无 LLM，对象是 Solana MEV。",
+      "abstract": "在各类最大可提取价值（MEV）活动里，三明治攻击被普遍认为危害特别大，因为攻击者的利润直接来自受害者。Solana 吞吐高、手续费低，三明治攻击者及其受害者所处环境与以太坊等链根本不同：没有公开交易内存池，验证者完全控制交易排序，并按确定性的出块领导者日程运行。但关于 Solana 三明治攻击的文献仍然很少，这片更暗的森林基本上还没被摸清。本文给出对 Solana 三明治攻击的首次系统研究。鉴于生态复杂，作者先建立一套方法，覆盖多种三明治变体，并把有意的三明治攻击者与高频交易者及其他巧合交易者区分开。把这些技术用到最近三个月快照中的 236 亿笔交易上，构造出高置信的 Solana 三明治攻击数据集。量化分析显示，这是一个活跃且仍在演化的生态，观察窗口内利润约 280 万美元。作者还首次提出两种机制，说明攻击者如何利用验证者特权在执行三明治攻击时占优，这两类机制贡献了总利润中的相当一部分。这些发现揭示了潜伏在 Solana 更暗森林里的行动者。",
+      "abstractEn": "Among various Maximal Extractable Value (MEV) activities, sandwich attacks are widely regarded as particularly harmful, as attackers profit directly at the expense of their victims. Solana, a high-throughput and low-fee blockchain, presents a fundamentally different environment for sandwich attackers and their victims compared with Ethereum and other blockchains: it has no public transaction mempool, grants validators full control over transaction ordering, and follows a deterministic block leader schedule. However, the literature on sandwich attacks on Solana remains scarce, leaving this darker forest largely underexplored. This work presents the first systematic study of sandwich attacks on Solana. Given the complexity of the Solana ecosystem, we first develop a methodology that captures multiple sandwich variants and distinguishes intentional sandwich attackers from high-frequency traders and other coincidental traders. Applying these techniques to 23.6 billion transactions from a recent three-month snapshot, we construct a high-confidence dataset of sandwich attacks on Solana. Our quantitative analysis reveals an active and evolving ecosystem that generated $2.8M in profits during the observation window. Finally, we propose, for the first time, two mechanisms through which attackers leverage validator privileges to gain an advantage in executing sandwich attacks, accounting for a substantial share of the total profits. These findings shed light on the actors lurking in Solana's darker forest.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "MEV",
+        "三明治攻击",
+        "Solana",
+        "验证者"
+      ],
+      "url": "https://eprint.iacr.org/2026/3316",
+      "pdf": "https://eprint.iacr.org/2026/3316.pdf"
+    }
+  ]
+}
