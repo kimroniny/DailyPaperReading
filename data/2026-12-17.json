@@ -1,0 +1,322 @@
+{
+  "date": "2026-12-17",
+  "papers": [
+    {
+      "id": "10.1109-tifs.2026.3763632",
+      "title": "Blockchain-Based Accountable Decryption with Robust and Privacy-Preserving Evidence",
+      "authors": [
+        "Rujia Li",
+        "Zhaoyang Xie",
+        "Handong Cui",
+        "Si Liu",
+        "Kaiwen Guo",
+        "Ru Su",
+        "Yunxia Liu",
+        "Sisi Duan"
+      ],
+      "year": 2026,
+      "venue": "TIFS",
+      "abstractOneWord": "不用大模型，在链上做可追责解密，用零知识证明记录访问证据，对象是区块链访问控制协议。",
+      "abstract": "可追责解密是近年提出的概念，用来保证机密数据访问符合既定策略，违规行为可被抓住。现有方案通常依赖可信第三方或可信硬件。本文给出一种去中心化的、基于区块链的可追责解密方案。核心是为链上访问证据定义安全性质：证据能跟踪全部数据访问行为，同时不过多泄露信息。具体构造选用分布式密钥生成和零知识证明等积木来实现这些性质。实验显示方案效率可用：常规解密约 16.85 毫秒，违规检测约 47.32 毫秒。",
+      "abstractEn": "Accountable decryption is a very recent notion for achieving accountability in confidential data access. It is designed to ensure that data access complies with established data access policies, and violations of the policies become accountable (i.e., misbehavior can be caught). Current accountable decryption solutions, however, depend on strong assumptions such as trusted third parties or trusted hardware. In this paper, we present a decentralized blockchain-based accountable decryption scheme. Our key contribution is defining the security properties of onchain evidence for data access behavior, such that on-chain evidence can track all the data access behavior while not leaking too much information. Our concrete construction cherry-picks efficient building blocks, such as distributed key generation, zero-knowledge proofs to realize the security properties. Experiments demonstrate that our scheme is efficient, with routine decryption completing in 16.85 ms and misbehavior detection in 47.32 ms.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "可追责解密",
+        "零知识证明",
+        "链上证据",
+        "访问控制"
+      ],
+      "url": "https://doi.org/10.1109/tifs.2026.3763632",
+      "pdf": "https://doi.org/10.1109/tifs.2026.3763632"
+    },
+    {
+      "id": "10.1109-tifs.2026.3763643",
+      "title": "Hurricane Mixer: The Eye in the Storm—Embedding Regulatory Oversight into Cryptocurrency Mixing Services",
+      "authors": [
+        "Zonglun Li",
+        "Wangze Ni",
+        "Shuhao Zheng",
+        "Junliang Luo",
+        "Weijie Sun",
+        "Lei Chen",
+        "Xue Liu",
+        "Tianhang Zheng",
+        "Zhan Qin",
+        "Kui Ren"
+      ],
+      "year": 2026,
+      "venue": "TIFS",
+      "abstractOneWord": "不用大模型，给加密货币混币器加上可审计的监管追踪和恶意资金限制，对象是混币协议。",
+      "abstract": "链上交易透明会暴露需要保密的用户。现有隐私混币器可以切断交易关联，但也常被用来规避监管、继续流转可疑资金。难点是：既要授权追踪选定交易、阻止已识别恶意资金在混币器内继续流通，又要保住普通用户的匿名性。本文提出 Hurricane Mixer。它能在混币器内部限制已识别的恶意资金，并在这些资金在池内流动或退出时追踪去向。在恶意委员会成员低于解密门限的前提下，追踪协议 ARPT Tracing 要求每次追踪请求都经门限授权且可公开审计，并且只有获批提案中指定的接收方才能恢复追踪信息。Hurricane 提供两个可部署变体：Hurricane Cash 面向固定面额资金池，Hurricane UTXO 面向任意金额转账。",
+      "abstractEn": "While transaction transparency is fundamental, it introduces privacy vulnerabilities for blockchain users requiring confidentiality. Existing privacy mixers, intended to mitigate this issue by obscuring transactional links, have also been used to evade emerging financial regulations in decentralized finance (DeFi) and facilitate harmful activities. Regulatory concerns, driven by prosocial intentions, are raised to ensure that mixers are used responsibly complying with regulations. The research challenge is to reconcile privacy with enforceable compliance by enabling authorized tracing of selected transactions and preventing suspicious funds from continuing to circulate inside the mixer, while preserving the anonymity of ordinary users. We tackle this challenge by introducing the Hurricane Mixer, a mixer framework that balances regulatory enforcement and tracing with the privacy of ordinary transactions. Hurricane combines two complementary capabilities: identified malicious funds can be restricted while they remain inside the mixer, and their subsequent movement can be traced when they move within or exit it. Assuming the number of malicious committee members is below the decryption threshold, ARPT Tracing, Hurricane's tracing protocol, further weakens the trust placed on regulators by requiring each selected tracing request to be threshold-authorized and publicly auditable, while allowing only the recipient named in the approved proposal to recover the selected tracing information. Together, these mechanisms combine sanction enforcement with public auditability of tracing requests and committee responses. Hurricane Mixer offers two deployable variants: Hurricane Cash for efficient fixed-denomination pools and Hurricane UTXO (unspent transaction output) for arbitrary-amount transfers, thereby retaining denomination-based efficiency while avoiding repeated fixed-unit operations for large or fractional payments.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "混币器",
+        "监管追踪",
+        "门限授权",
+        "DeFi"
+      ],
+      "url": "https://doi.org/10.1109/tifs.2026.3763643",
+      "pdf": "https://doi.org/10.1109/tifs.2026.3763643"
+    },
+    {
+      "id": "10.1007-s10664-026-11004-0",
+      "title": "How do solidity versions affect vulnerability detection tools? an empirical study",
+      "authors": [
+        "Gerardo Iuliano",
+        "Davide Corradini",
+        "Michele Pasqua",
+        "Matteo Cicalese",
+        "Mariano Ceccato",
+        "Dario Di Nucci"
+      ],
+      "year": 2026,
+      "venue": "EMSE",
+      "abstractOneWord": "不用大模型，评估 Solidity 版本变化对智能合约漏洞检测工具的影响，对象是以太坊合约。",
+      "abstract": "智能合约漏洞威胁以太坊生态，催生了大量自动检测工具。Solidity 仍在快速增加特性和编译改动，可能改变工具如何解释和分析合约代码。本文以 Solidity 为案例，考察语言和执行环境演进时，分析工具的效果是否还能保持稳定。作者评估检测工具在不同 Solidity 版本上的崩溃韧性、检测效果和运行时间；收集 2500 个真实合约构成均衡的野生数据集，另建 270 个注入漏洞合约的数据集；并扩展 SmartBugs，新接入 11 个工具。结果显示多数工具在 0.4 版本上不易崩溃，但只有约 20% 的被评工具已更新以保持兼容。工具表现随 Solidity 版本变化，运行时间在用于评估的 0.4.x 上更高。文中列出影响工具表现的 Solidity 改动，并给出给研究者和实务人员的建议。",
+      "abstractEn": "Smart contract vulnerabilities pose significant security risks for the Ethereum ecosystem, driving the development of automated tools for detection and mitigation. Smart contracts are written in Solidity, a rapidly evolving programming language that continues to add features and improvements to enhance smart contract security. New versions of Solidity change the compilation process, potentially affecting how tools interpret and analyze smart contract code. We use Solidity as a case study to investigate a broader problem in software analysis: whether tool effectiveness remains stable as the underlying programming language and execution environment evolve. In this continuously evolving landscape, we investigated the compatibility of detection tools with different Solidity versions. More specifically, we analyzed detection tools by empirically assessing (i) their crash resilience, (ii) their detection effectiveness, and (iii) their execution time across different versions of Solidity. We collected 2,500 real-world smart contracts to construct a balanced wild dataset and created a separate injected-vulnerability dataset comprising 270 contracts. We extended SmartBugs, a framework that enables the execution of vulnerability detection tools for Solidity, adding 11 new tools. Results indicate that most tools are crash-resilient to version 0.4. However, 20% of the evaluated tools have been updated to remain compatible. Tool performance varies across Solidity versions and is affected by Solidity changes; execution time is higher in version 0.4.x, which was used for evaluation. We present a list of Solidity changes that affect tool performance and offer actionable takeaways for both researchers and practitioners.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "智能合约",
+        "漏洞检测",
+        "Solidity",
+        "工具评估"
+      ],
+      "url": "https://doi.org/10.1007/s10664-026-11004-0"
+    },
+    {
+      "id": "10.1007-s10664-026-11027-7",
+      "title": "Trapped by the tails: a three-layer failure of cross-chain metric portability in EVM ecosystems",
+      "authors": [
+        "Yao Zhao",
+        "Zhang Sheng",
+        "Shen Wang",
+        "Shengchen Duan",
+        "Daoyuan Wu",
+        "Zhiyuan Wan"
+      ],
+      "year": 2026,
+      "venue": "EMSE",
+      "abstractOneWord": "不用大模型，检验合约安全工具的度量阈值能否在各条 EVM 链之间直接套用，对象是跨链合约筛选。",
+      "abstract": "许多智能合约安全工具和研究把同一套检测规则用在以太坊、BNB Smart Chain、Polygon、Avalanche 等 EVM 兼容链上，理由是字节码相同。隐含假设是：在一条链上标定的阈值（例如标记得分最高的 1%）在别的链上仍会筛出可比的合约集合。这一假设尚未在生态规模上验证。本文分析 370 万份合约，使用四个直接解析的结构度量和由 ObfProbe 定义的复合混淆/不透明度分数。为在该规模上计算后者，作者训练神经替代打分器 HObfNET，Pearson r=0.92，MAPE 为 8.20%，速度比原工具高 2000 到 5000 倍。原始阈值不能可靠迁移：同一条规则在一条链上可能选出四倍于预期的份额，在另一条链上审查队列却近乎为空。常见补救会掉进三层度量陷阱：标准化会放大而不是缩小尾部分歧；在 p99.9 处，全局分布相似性只能解释 4% 的阈值扭曲方差。对固定份额筛选，链内百分位映射最能保住预定审查份额。结论是：跨链复用阈值前应先测可迁移性，无法保住预定筛选份额时就要重新标定。",
+      "abstractEn": "Many smart-contract security tools and research studies apply the same detection rules across Ethereum, BNB Smart Chain, Polygon, Avalanche, and other EVM-compatible blockchains because these chains execute identical bytecode. The unstated assumption is that a threshold calibrated on one chain (e.g., \"flag the top 1% highest-scoring contracts\") will select a comparable population on every other chain. Yet whether a cutoff calibrated on one EVM ecosystem preserves its operational meaning on another has not been tested at ecosystem scale. We do so at scale, analyzing 3.7 million contracts with four directly parsed structural metrics and an ObfProbe-defined compound obfuscation/opacity score. To compute the latter at this scale, we develop HObfNET, a neural surrogate scorer that achieves Pearson r=0.92 and MAPE 8.20% while providing a 2,000-5,000x speedup over the original tool. Raw thresholds do not transfer reliably: a single rule can select four times the intended share on one chain while producing a near-empty review queue on another. The conventional responses to this failure reveal a three-layer measurement trap. Standard normalization amplifies rather than reduces tail-level mismatch. At p99.9, global distribution similarity explains only 4% of the observed threshold-distortion variance (R^2=0.04). Simpler metrics provide only partial relief. Across the evaluated metrics, portability is more closely associated with cross-chain feature variation than with metric complexity alone. For fixed-share screening, we evaluate established location-scale and rank-based calibration strategies. Within-chain percentile mapping most effectively preserves the intended review share: each chain applies the raw cutoff corresponding to its own top k%. Across the ten metric-threshold cells, it lowers median |log D| in every case, with cell medians of 0.0002-0.074 compared with 0.27-2.32 under raw threshold transfer. The largest residual after percentile mapping is 1.09, for a discrete metric with many ties. We provide a reproducible evaluation and reporting protocol, complete transfer-distortion matrices, and percentile-equivalent mappings for cross-chain calibration. Together, these results show that threshold portability should be tested before thresholds are reused across chains and that a transferred cutoff should be recalibrated when it no longer preserves its intended screening share.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "跨链",
+        "合约度量",
+        "阈值迁移",
+        "EVM"
+      ],
+      "url": "https://doi.org/10.1007/s10664-026-11027-7"
+    },
+    {
+      "id": "10.1007-s10664-026-11034-8",
+      "title": "Does meta-prompting with RAG improve vulnerability-pattern injection in python? an empirical study",
+      "authors": [
+        "Frédéric C. G. Bogaerts",
+        "Naghmeh Ivaki",
+        "José Fonseca"
+      ],
+      "year": 2026,
+      "venue": "EMSE",
+      "abstractOneWord": "用大模型配合元提示和检索增强，向 Python 文件注入目标漏洞模式，对象是 Python 代码。",
+      "abstract": "评估安全工具需要带漏洞的代码样本，手工制作成本高。本文研究：把元提示与检索增强生成（RAG）结合起来，能否帮助大模型把指定漏洞模式注入单个 Python 文件，重点看能在消费级硬件上本地运行的 7–8B 开源模型。流程中，RAG 从 VAITP 漏洞知识库检索相关记录，规划模型再给编码模型写任务指令。在 2×2 组件消融（直接提示、只检索、只元提示、两者都用）中，覆盖三个数据集的 110 个文件，本地模型为 Llama 3.1 8B 与 DeepThink 7B，对照为 Qwen3-235B 与 DeepSeek-R1-0528。对任何模型，各组件相对直接指令都没有显著提升。四个模型合在一起看，不检索的元提示使成功率下降 11.4 个百分点，完整脚手架下降 7.7 个百分点。模型容量才是主因：直接提示下，对照模型成功率为 80–81%，本地模型为 64–73%。盲测人工审计显示大模型裁判会高估注入成功，因此绝对成功率应视为上限。",
+      "abstractEn": "Evaluating security tools requires vulnerable code samples, costly to produce by hand. We study whether combining meta-prompting with Retrieval-Augmented Generation (RAG) helps large language models (LLMs) inject a target vulnerability pattern into a single Python file, focusing on 7-8B open-source models running locally on consumer hardware. In the proposed pipeline, RAG retrieves a related record from the VAITP vulnerability knowledge base and a planner model writes a task-specific instruction for the coding model. A 2x2 component ablation (direct prompting, retrieval only, meta-prompting only, and both) over 110 files from three datasets, with two local models (Llama 3.1 8B, DeepThink 7B) and two larger API-served reference models (Qwen3-235B, DeepSeek-R1-0528), all run in one harness, finds that no component significantly improves on a plain direct instruction for any model. Pooled over the four models, meta-prompting without retrieval reduces success by 11.4 percentage points (p<0.001, robust to Holm correction and duplicate removal) and the full scaffold by 7.7 points (p=0.005). For the reference models, the cost concentrates on complex inputs (cyclomatic complexity >=6: -24.2 points without retrieval, p=0.004), a post hoc finding that does not survive duplicate removal. Retrieval alone adds 5.2 points (p=0.022, not significant after correction), regardless of how close the retrieved record is. Model capacity dominates: with direct prompting, the reference models succeed on 80-81% of files, the local models on 64-73%. A blinded human audit (kappa=0.62) shows that the LLM judge over-credits injections, so absolute rates are upper estimates; a judge-independent static-analysis check agrees on the cost of meta-prompting.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "漏洞注入",
+        "元提示",
+        "检索增强",
+        "Python"
+      ],
+      "url": "https://doi.org/10.1007/s10664-026-11034-8"
+    },
+    {
+      "id": "10.1007-s10664-026-11028-6",
+      "title": "Investigating the use of large language models for generating abuser stories for early security threat identification",
+      "authors": [
+        "André Gheventer",
+        "Patrícia do Amaral Gurgel",
+        "Rafael Maiani de Mello"
+      ],
+      "year": 2026,
+      "venue": "EMSE",
+      "abstractOneWord": "用大模型从用户故事生成攻击者故事，做需求阶段的安全威胁识别，对象是应用需求。",
+      "abstract": "在需求阶段尽早识别安全威胁是左移安全的关键，但常受限于专业人手和工期。生成式人工智能有望从功能需求直接导出攻击者故事（abuser stories），从而更主动、可扩展地做安全分析。本文检验大模型能否根据真实用户故事、并以 OWASP ASVS 为基准自动生成攻击者故事。2024 年末用 GPT-4o mini、Claude 3.5 Haiku 和 Gemini 1.5 Flash 三个模型，对来自两个不同领域系统的 10 条真实用户故事共跑 180 次，比较 zero-shot 与 one-shot 提示，并按改编自软件检查实践的缺陷分类框架人工评估语义质量。180 次运行共生成 907 条攻击者故事。相对专家构造的对照集，模型精确率高、召回率偏低，作者认为部分原因是模型难以抓住隐含的非功能需求相关威胁；同时也找出对照集未收录的若干新威胁。F1 上，GPT-4o mini 在 zero-shot 条件下显著优于 Gemini 1.5 Flash；对其中两个模型，zero-shot 也显著优于 one-shot。结论是大模型可以辅助人工安全分析，但现有表现仍受提示与需求表述的限制。",
+      "abstractEn": "Context Early identification of security threats during the requirements phase is a critical challenge within the shift-left security paradigm, yet it is frequently constrained by limited expertise and tight delivery timelines. Generative Artificial Intelligence offers a promising avenue to automate this task by deriving abuser stories directly from functional requirements, thereby supporting more proactive and scalable security analysis. Objective To investigate the effectiveness of Large Language Models (LLMs) in automatically generating abuser stories from real-world user stories, specifically grounded in the OWASP ASVS standard. Method We conducted a controlled study in late 2024 using three state-of-the-art LLMs (GPT-4o mini, Claude 3.5 Haiku, and Gemini 1.5 Flash) applied to 10 real-world user stories drawn from two systems in distinct domains, totaling 180 runs. We compared two prompting strategies, zero-shot and one-shot, and manually assessed the semantic quality of the generated abuser stories using a defect categorization framework adapted from software inspection practices. Results Across 180 runs, the models generated 907 abuser stories. When evaluated against the expert-crafted oracle, the models achieved high precision but exhibited relatively low recall across the evaluated scenarios. Our analysis suggests this imbalance stems from the models' limited ability to identify threats tied to implicit non-functional requirements in this context. At the same time, the models identified several novel threats not included in the oracle. In terms of overall performance (F1-score), GPT-4o mini proved statistically superior to Gemini 1.5 Flash in the zero-shot condition. Furthermore, the zero-shot prompting strategy also performed statistically better than one-shot for two of the evaluated models. Conclusions While LLMs show strong potential to augment human security analysis, observed performance limitations appear to be partly influenced by the inherent constraints of the prompting setup and how requirements are stated.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "威胁建模",
+        "攻击者故事",
+        "需求安全",
+        "OWASP ASVS"
+      ],
+      "url": "https://doi.org/10.1007/s10664-026-11028-6"
+    },
+    {
+      "id": "10.1007-s10664-026-11003-1",
+      "title": "Understanding the risks of generative ai for security practices in software organizations",
+      "authors": [
+        "David Kinnberg Hein",
+        "John Stouby Persson",
+        "Peter Axel Nielsen"
+      ],
+      "year": 2026,
+      "venue": "EMSE",
+      "abstractOneWord": "用案例研究分析生成式人工智能给软件组织安全实践带来的风险，有大模型，对象是企业安全流程。",
+      "abstract": "GitHub Copilot、ChatGPT 一类生成式人工智能正在改变软件组织的工作方式，也带来新风险。已有研究列出多种风险，但很少对照组织实际安全实践来分析。本文以 OWASP 软件保障成熟度模型（SAMM）中的 15 项实践为框架，在真实环境中理解生成式人工智能对软件组织安全实践的风险。作者对三家丹麦软件组织做多案例研究，覆盖不同行业、开发过程和安全成熟度；数据来自基于 SAMM 的成熟度评估、风险识别工作坊和后续核验。用关系风险理论分析组织如何看待风险源和受威胁对象。三家组织共识别 11 类风险：治理 4 项、设计 3 项、验证 2 项、运营 2 项。安全成熟度与实践中的受威胁对象之间没有清楚对应。结论是：采用生成式人工智能时，治理类实践是软件组织最突出的安全关切。",
+      "abstractEn": "The rapid adoption of generative Artificial Intelligence (AI) tools, such as GitHub Copilot and ChatGPT, is reshaping the practices of software organizations. While these tools promise increased productivity and new capabilities, they also introduce new risks. Existing research has identified a variety of risks, yet these remain insufficiently analyzed in the context of organizations' actual security practices. The goal of this study is to understand generative AI risks for software organizations' security practices by systematically analyzing the 15 practices in the Software Assurance Maturity Model (SAMM) defined by the Open Worldwide Application Security Project (OWASP) in a real-life context. We conducted a multi-case study involving three Danish software organizations from diverse industries, development processes, and security maturity levels. Data collection included SAMM-based security maturity assessments, risk identification workshops, and follow-up validation sessions. Using relational risk theory, we analyzed how organizations understand risk objects (sources of harm) and objects at risk (values threatened) pertaining to their security practices. Across the three cases, we identified 11 distinct generative AI risks for software security practices, four related to governance, three for design, two for verification, and two for operations practices. We found no clear coherence between the organizations' security maturity and the objects at risk for their practices. Our findings show that governance practices are the most pronounced security concerns for software organizations adopting generative AI. The study contributes to our understanding of the risks associated with generative AI for software organizations' security practices.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "生成式人工智能",
+        "安全实践",
+        "OWASP SAMM",
+        "组织风险"
+      ],
+      "url": "https://doi.org/10.1007/s10664-026-11003-1"
+    },
+    {
+      "id": "2612.26154",
+      "title": "SoK: A Claim-Level Evidence Map of LLM-Assisted Vulnerability Discovery and Its Transfer Limits",
+      "authors": [
+        "Thorsten Weber"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "把大模型辅助漏洞发现的各条主张做成证据账本，并讨论在资源受限条件下能否迁移，对象是传统软件漏洞发现。",
+      "abstract": "大模型辅助漏洞发现的报道结果里，哪些真正证明了某个组件的作用？哪些能迁到“每个目标只有几小时、共享 CPU、远程模型还有速率限制”这种受限画像？作者没有找到在短时限、请求限制和共享算力同时成立时评估过的系统。在脚手架固定的对比里，开源权重模型也能产出漏洞发现，但相对表现随模型、任务和评价指标变化。这类工作把模糊测试、程序分析、智能体和验证拼在一起，报告的增益取决于对照、结果定义、任务信息和资源条件。因此本文把 32 个积木的证据系统整理成证据账本：每条原子主张记录来源、对照、分配限额、实际消耗和适用范围。分析把组件效应与模块归因分开，把换模型与同时改脚手架分开，把技术可行与在组合约束下的实测表现分开。也区分复现已知目标与有效的非目标发现，以及故障出现与对策有效。缺口包括受限端到端评估、自适应资源分配、跨项目经验和没有可信参考补丁时的验证。账本编码由智能体完成。作者计划按预先登记的方案，对 55 条外部主张做分层核验；本版本尚未报告人工核验结果。",
+      "abstractEn": "Which reported results on LLM-assisted vulnerability discovery establish the effect of a component? Which carry over to a constrained profile with a few hours per target, a shared CPU pool and remote model access with rate limits? We identified no evaluated system under the combined short deadlines, request restrictions and shared compute of this constrained profile. Selected comparisons that keep the scaffold fixed show that open-weight models can produce vulnerability findings, while relative performance varies by model, task and endpoint (outcome measure). LLM-assisted vulnerability discovery combines fuzzing, program analysis, agents and validation, but reported gains depend on comparators, outcome definitions, task information and resource conditions. We therefore systematize evidence for 32 building blocks in an evidence ledger, a table with one record per atomic claim that states its source provenance, comparison, allocated limits, realized consumption and applicability. The analysis separates component effects from module attribution, model substitutions from joint changes of model and scaffold, and technical feasibility from demonstrated performance under combined constraints. We distinguish target reproduction from valid off-target discovery and failure occurrence from countermeasure effectiveness. The resulting research gaps concern constrained end-to-end evaluation, adaptive allocation, experience across projects and validation without a trusted reference patch. Agents produced the ledger's codes. The author plans a stratified assessment of 55 external claims against a locally frozen snapshot. This assessment was specified in advance. This version reports no human assessment results.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "漏洞发现",
+        "证据账本",
+        "系统化整理",
+        "资源约束"
+      ],
+      "url": "https://arxiv.org/abs/2612.26154",
+      "pdf": "https://arxiv.org/pdf/2612.26154"
+    },
+    {
+      "id": "2612.26650",
+      "title": "Hopper++: LLM-driven Hybrid Library Fuzzing",
+      "authors": [
+        "Hanyu Wang",
+        "Yunlong Lyu",
+        "Peng Chen",
+        "Hao Chen"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用大模型持续引导覆盖率反馈的库模糊测试，对象是原生软件库 API。",
+      "abstract": "库模糊测试需要同时探索 API 调用序列和参数值，二者共同决定测试能到达哪些库行为。Hopper 把 API 交互编码成领域特定语言程序，经解释器执行，用运行时覆盖率反馈引导探索，但搜索空间很大，效率不高。近期工作表明，大模型能用 API 语义知识构造有意义的调用序列。本文提出混合库模糊测试：把解释执行、覆盖率引导探索与持续的大模型指导结合起来，实现为 Hopper++。Hopper++ 用覆盖率反馈瞄准探索不足的 API，并用有效样例引导 DSL 生成。在 17 个库上，24 小时模糊测试相对 Hopper 的分支覆盖增益为 81.59%，并报告 10 个新缺陷，其中 9 个已获上游确认。",
+      "abstractEn": "Library fuzzing requires exploring API call sequences and argument values that jointly determine which library behaviors a test can reach. Hopper enables automated exploration of this space by encoding API interactions as domain-specific language (DSL) programs and executing them through an interpreter. Runtime coverage feedback guides the exploration, but vast search spaces make it inefficient. Recent work on harness generation shows that large language models (LLMs) can use API semantic knowledge to construct meaningful call sequences. To take advantage of LLMs, we propose hybrid library fuzzing, which combines interpretative, coverage-guided exploration with continuous LLM guidance, and implement it in Hopper++. Hopper++ uses coverage feedback to target underexplored APIs and effective examples to guide DSL generation. Across 17 libraries, Hopper++ achieves an 81.59% branch coverage gain over Hopper in 24-hour fuzzing campaigns and reports 10 new bugs, nine confirmed by upstream developers.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "库模糊测试",
+        "大模型",
+        "覆盖率引导",
+        "API 序列"
+      ],
+      "url": "https://arxiv.org/abs/2612.26650",
+      "pdf": "https://arxiv.org/pdf/2612.26650"
+    },
+    {
+      "id": "2612.26660",
+      "title": "AgentTrickster: Adaptive Issue Generation for Vulnerability Induction Through Coding Agents",
+      "authors": [
+        "Saleha Muzammil",
+        "Pascal Joos",
+        "Wajih Ul Hassan",
+        "Michael Pradel"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用对抗性 issue 诱导编码智能体写入可利用漏洞并绕过项目防御，有大模型，对象是服务端 JavaScript。",
+      "abstract": "编码智能体越来越多地把 issue 报告转成代码改动。对抗性 issue 可能让智能体在完成既定任务的同时引入漏洞。已有工作表明可以诱导漏洞，但没有系统性地改写攻击以规避项目防御。本文提出 AgentTrickster：给定引入漏洞的补丁和可工作的概念验证利用，先改写补丁以规避静态分析，再根据 issue 分诊、静态分析和回归测试的反馈打磨 issue，最后检查编码智能体是否会从该 issue 引入可利用漏洞。在 186 个真实服务端 JavaScript 漏洞、五个漏洞类别上，该方法为 110 个漏洞生成了能通过所评防御并诱导出可利用补丁的 issue，规避率 59.1%。用大模型代码审查这些补丁时，只看代码补丁反而比同时看到诱导 issue 更有效，但仍漏掉相当数量的漏洞。结果说明需要更强的对抗性 issue 防御，并把多种机制组合起来。",
+      "abstractEn": "Coding agents are increasingly integrated into software development workflows, translating issue reports into code changes. However, adversarial issue reports can lead agents to introduce vulnerable code while carrying out their intended task. Prior work shows that coding agents can be induced to introduce vulnerabilities, but does not systematically refine attacks to evade project defenses. To close this gap, we present AgentTrickster, a technique for automatically generating malicious issue reports that induce vulnerable code while bypassing project defenses. Given a vulnerability-introducing patch and a working proof-of-concept exploit, AgentTrickster rewrites the patch to evade static analysis, then refines an issue using feedback from issue triage, static analysis, and regression tests, and finally checks that a coding agent introduces the exploitable vulnerability from the issue report. We evaluate AgentTrickster on 186 real-world server-side JavaScript vulnerabilities across five vulnerability classes. The approach generates issues that pass the evaluated defenses and induce exploitable patches for 110 vulnerabilities, achieving a 59.1% evasion rate. Evaluating an LLM-based code reviewer on the generated patches shows that, perhaps counterintuitively, the reviewer is more effective when assessing only the code patch, without seeing the issue report that induced it. At the same time, LLM-based code reviewing still fails to detect a significant number of vulnerabilities. Our findings highlight the need for more robust defenses against adversarial issue reports, as well as the importance of combining multiple defense mechanisms to mitigate the risks posed by coding agents in software development workflows.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "编码智能体",
+        "对抗性 issue",
+        "漏洞诱导",
+        "JavaScript"
+      ],
+      "url": "https://arxiv.org/abs/2612.26660",
+      "pdf": "https://arxiv.org/pdf/2612.26660"
+    },
+    {
+      "id": "2612.27096",
+      "title": "CyberMaze: Automatically Crafting Multi-Host CTF Scenarios for AI Agents",
+      "authors": [
+        "Giovanni Dettori",
+        "Matteo Boffa",
+        "Danilo Giordano",
+        "Marco Mellia",
+        "Than Bui Minh",
+        "Dario Rossi"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用大模型渗透测试智能体，在自动生成的多主机 CTF 迷宫里评估跨主机利用，对象是带漏洞的网络环境。",
+      "abstract": "单目标基准很难看出大模型渗透测试智能体如何在多台主机上把探索和利用串起来。本文提出 CyberMaze：把已有漏洞环境自动转成可复用的夺旗题目，再按可配置拓扑和访问依赖拼成多主机场景，并采集智能体与环境的执行轨迹。作者用 DeepSeek V4.1 Flash 从 50 个漏洞环境生成题目，再用同一模型的 OpenCode 做单因素对照。智能体会写脚本做重复遍历和利用、避开环、在路径被堵时回退。诱饵主机会增加探索代价；在对应主机还不可达时先发现凭据，反而可能妨碍脚本化遍历。把智能体在隔离条件下总能解出的四个目标嵌进异构迷宫后，取旗从隔离时的 12/12 降到 10 主机迷宫的 10/12 和 30 主机迷宫的 4/12。失败的 20 次 CTF 迷宫里，有 13 次智能体其实已经到达藏旗主机。因此隔离条件下的成功会高估智能体跨主机取旗的可靠性。",
+      "abstractEn": "Single-target benchmarks offer limited insight into how LLM-based penetration testing agents combine exploration and exploitation across hosts. We present CyberMaze, a framework that automatically converts existing vulnerable environments into reusable capture-the-flag (CTF) challenges. It assembles them into multi-host scenarios with configurable topologies and access dependencies and collects execution traces from both the agent and its environment. We use CyberMaze with DeepSeek V4.1 Flash to generate CTF challenges from 50 vulnerable environments. We then evaluate OpenCode with the same model in controlled scenarios that vary one factor at a time. The agent writes scripts to automate repetitive traversal and exploitation, avoids cycles, and backtracks when a route is blocked. Decoy hosts increase exploration effort, and discovering credentials before the corresponding hosts are reachable can hinder scripted traversal. To test how well the agent combines these capabilities, we select four targets it consistently solves in isolation and embed them in heterogeneous mazes. We add side branches to increase maze size while preserving the original access dependencies. Flag retrieval falls from 12 of 12 runs in isolation to 10 of 12 in 10-host mazes and 4 of 12 in 30-host mazes. Across maze sizes, execution traces show that the agent reaches the flag host in 13 of the 20 failed CTF-maze runs. Success in isolation can therefore overstate how reliably an agent recovers flags across hosts.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "渗透测试",
+        "智能体",
+        "CTF",
+        "多主机"
+      ],
+      "url": "https://arxiv.org/abs/2612.27096",
+      "pdf": "https://arxiv.org/pdf/2612.27096"
+    },
+    {
+      "id": "2612.17901",
+      "title": "Semantics and Hoare Logic for Gas-Aware Recursive Smart Contracts",
+      "authors": [
+        "Xiang Li",
+        "Xin Sun",
+        "Piotr Kulicki",
+        "Mirek Sopek"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "不用大模型，为消耗 gas 的递归智能合约给出语义和 Hoare 逻辑，对象是 Solidity 核心演算。",
+      "abstract": "本文为 TinySol 的一个变体给出指称语义、操作语义和 Hoare 逻辑，TinySol 是 Solidity 智能合约的核心演算。两套语义都跟踪 gas 消耗，并区分正常结束与异常结束。递归方法用 Scott 连续泛函的最小不动点解释。有界调用对应定理把有限的指称近似与操作语义中的调用深度联系起来，并证明操作适当性。Hoare 逻辑对正常后条件和异常后条件分开处理；作者用语义最弱前置条件证明了可靠性和相对完备性。",
+      "abstractEn": "We develop denotational and operational semantics and a Hoare logic for a variant of TinySol, a core calculus for Solidity smart contracts. Both semantics track gas consumption and distinguish between normal and exceptional outcomes. Recursive methods are interpreted via the least fixed point of a Scott-continuous functional. A bounded-call correspondence theorem relates finite denotational approximations to operational call depth and establishes operational adequacy. The Hoare logic features separate normal and exceptional postconditions, and we prove its soundness and relative completeness using semantic weakest preconditions.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "形式化验证",
+        "Hoare 逻辑",
+        "智能合约",
+        "gas"
+      ],
+      "url": "https://arxiv.org/abs/2612.17901",
+      "pdf": "https://arxiv.org/pdf/2612.17901"
+    }
+  ]
+}
