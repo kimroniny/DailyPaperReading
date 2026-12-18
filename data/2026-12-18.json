@@ -1,0 +1,333 @@
+{
+  "date": "2026-12-18",
+  "papers": [
+    {
+      "id": "10.1109-tdsc.2026.3764550",
+      "title": "Bithoven: Formal Safety for Expressive Bitcoin Smart Contracts",
+      "authors": [
+        "Hyunhum Cho",
+        "Ik Rae Jeong"
+      ],
+      "year": 2026,
+      "venue": "TDSC",
+      "abstractOneWord": "不用大模型，给比特币合约做类型检查和路径敏感的形式化安全分析，对象是 Bitcoin Script。",
+      "abstract": "比特币的 UTXO 模型安全边界清楚，但要落到这个模型上，通常得手写没有类型系统的栈语言 Bitcoin Script。签名误用、无法花费的输出、不受约束的执行路径等开发错误，已经造成资金损失。Miniscript 一类工业标准能做策略层验证，但建模不了复杂合约需要的完整命令式逻辑，状态管理和资源活性仍有缺口。本文提出高级语言 Bithoven，把表达力和形式化安全接起来。它把严格类型检查、资源活性分析、共识字面量检查和路径敏感的语义分析合在一起，在部署前消掉故障模型里的主要共识缺陷和逻辑缺陷。作者给出两条分开的保证：源语言层证明类型可靠，被接受的程序在抽象机里不会进入未定义状态；再给出一条精化定理，在显式可信基下把这台抽象机和生成的 Script 对应起来。可信基的核心假设是 Bitcoin Core 实现了目标 Script 片段，作者用相对共识的差分测试来核对，而不是直接当作公理。代价不大：生成脚本的中位大小只比已有策略编译器多一个字节。",
+      "abstractEn": "Bitcoin's UTXO architecture gives a rigorous security model, but reaching it means writing raw Bitcoin Script—a stack language with no type system—by hand, and the resulting developer errors, among them signature misuse, unspendable outputs and unconstrained execution paths, have caused documented loss of funds. Industry standards such as Miniscript provide necessary abstractions for policy verification but do not model the full imperative logic required for complex contracts, leaving gaps in state management and resource liveness. This paper introduces Bithoven, a high-level language designed to bridge the gap between expressiveness and formal safety. By integrating a strict type checker, a resource liveness analyzer and a consensus-literal checker with a path-sensitive semantic analyzer, Bithoven eliminates major categories of consensus and logic defects defined in our fault model prior to deployment. We give two guarantees and keep them distinct. At the source level we prove type soundness, so an accepted program never reaches an undefined state in the abstract machine. A refinement theorem then relates that machine to the emitted Script under an explicit trusted base, whose central assumption—that Bitcoin Core realizes our target fragment—we discharge by differential testing against consensus rather than by fiat. The cost is modest: emitted scripts fall within a median of one byte of an established policy compiler.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "比特币合约",
+        "形式化验证",
+        "Bitcoin Script",
+        "类型安全"
+      ],
+      "url": "https://doi.org/10.1109/tdsc.2026.3764550",
+      "pdf": "https://doi.org/10.1109/tdsc.2026.3764550"
+    },
+    {
+      "id": "10.1109-tdsc.2026.3763040",
+      "title": "K-RepHotStuff: HotStuff Gone Permissionless",
+      "authors": [
+        "Bingbing Xiao",
+        "Lingyue Zhang",
+        "Yong Yu",
+        "Yunling Wang",
+        "Dong Zheng"
+      ],
+      "year": 2026,
+      "venue": "TDSC",
+      "abstractOneWord": "不用大模型，把 HotStuff 改成无许可 BFT，并用声誉选主抵抗不可靠领导者，对象是区块链共识。",
+      "abstract": "HotStuff 是经典的拜占庭容错共识协议，通信复杂度线性、最终性确定，联盟链里用得很多。放到无许可环境后，它依赖静态成员和在已知身份之间轮换领导者，成员会变、身份又便宜时很难维持。本文提出 K-RepHotStuff，在 HotStuff 的流水线 Three-Chain QC 框架上做成无许可 BFT。作者给出动态声誉模型，持续评价验证者行为，用来稳定选主，减轻不可靠领导者对活性的影响。同时设计带声誉的区块协议和视图切换，在形成法定人数时逐步累积声誉，提高一致性。为了更稳，还加入基于聚类的节点控制，按历史行为识别并过滤低可靠节点组。文中说明方案能抵抗分叉、长程和合谋攻击。实验显示，在对抗性领导者条件下，K-RepHotStuff 的延迟波动低于 PoS，平均共识延迟大约比 PoS 低 27.7%。",
+      "abstractEn": "As a classic Byzantine Fault Tolerance (BFT) consensus protocol, HotStuff achieves linear communication complexity and deterministic finality, making it widely used in consortium blockchains. However, when deployed in permissionless setting, HotStuff relies on static membership and leader rotation among known identities, which are difficult to maintain under dynamic membership and low-cost identity creation. To address this issue, we present K-RepHotStuff, a new permissionless BFT consensus protocol built upon HotStuff's pipelined Three-Chain QC framework. In K-RepHotStuff, we propose a dynamic reputation model that continuously evaluates validator behavior to achieve stable leader selection and reduce the impact of unreliable leaders on consensus liveness. Additionally, we design a block protocol with reputation-based view change that supports progressive reputation accumulation during quorum formation and improving consensus consistency. To further improve system robustness, we introduce a clustering-based node control mechanism that identifies and filters low-reliability node groups based on historical behavioral patterns. Finally, we demonstrate that K-RepHotStuff can resist fork attacks, long-range attacks, and collusive attacks. Experimental results demonstrate that K-RepHotStuff exhibits lower latency variability than PoS under adversarial leader conditions, while reducing average consensus latency by approximately 27.7% compared with PoS.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "HotStuff",
+        "无许可共识",
+        "BFT",
+        "声誉选主"
+      ],
+      "url": "https://doi.org/10.1109/tdsc.2026.3763040",
+      "pdf": "https://doi.org/10.1109/tdsc.2026.3763040"
+    },
+    {
+      "id": "10.1016-j.cose.2026.105278",
+      "title": "An agentic framework for regulatory-to-operational security assurance validation through adversarial simulation",
+      "authors": [
+        "Eider Iturbe",
+        "Angel Rego"
+      ],
+      "year": 2026,
+      "venue": "Computers & Security",
+      "abstractOneWord": "用 LLM 多智能体把监管条款转成对抗演练，核验安全保证有没有落地，对象是企业控制系统。",
+      "abstract": "安全保证越来越要求证明：监管要求和文档里的安全声明，在运行环境里仍然有效。高层保证材料（例如安全保证案例 SAC）和真正能说明控件扛得住现实攻击的对抗证据之间，缺口很大。现有保证方法多靠静态文档和专家评估；攻击模拟平台又很少跟形式化保证论点和监管目标对上。本文给出一个智能体安全保证框架，把监管和保证材料转成可执行的对抗验证场景。方法上，先把监管要求拆成 SAC 声明，映射到安全控件，再按 NIST SP 800-53 和 MITRE ATT&CK 导出对应的对抗战术、技术和过程。实现上是多智能体：Scenario Designer 识别控件并合成对抗计划，Scenario Realizer 在隔离沙箱里执行已验证的攻击场景，并分析攻击者侧可观测信号来判断是否真正打成。为了在异构网络安全知识源上站得住，框架用混合上下文构造：权威监管标准走确定性检索，大规模对抗知识库走向量检索。概念验证评估了控件识别准确率、TTP 扩充效果和自主场景落地。结果显示，框架提出的控件标识都不超出已核对的 93 个参考控件；能力足够的模型配置能找回 7 个锚点控件里的 5 个。对抗覆盖相对基线映射明显扩大，各配置下多数精心整理的攻击计划都能在技术上落地。这说明智能体编排可以把静态保证文档和运行时对抗验证接起来，给持续、用证据驱动的安全保证打底。",
+      "abstractEn": "Security assurance increasingly requires demonstrating that regulatory requirements and documented security claims remain effective in operational environments. However, a significant gap exists between high-level assurance artefacts, such as Security Assurance Cases (SACs), and the adversarial evidence needed to validate that implemented controls continue to withstand realistic attacks. Existing security assurance approaches largely rely on static documentation and expert-driven assessments, while attack simulation platforms generally operate independently from formal assurance arguments and regulatory objectives. This article presents an agentic security assurance framework that transforms regulatory and assurance artefacts into executable adversarial validation scenarios. The framework is grounded in a formal regulatory-to-operational translation methodology that decomposes regulatory requirements into SAC claims, maps those claims to security controls, and derives corresponding adversarial tactics, techniques, and procedures (TTPs) using the NIST SP 800-53 security control catalogue and MITRE ATT&CK as reference knowledge sources. The methodology is operationalised through a multi-agent architecture composed of a Scenario Designer, which identifies controls and synthesises adversarial plans, and a Scenario Realizer, which executes validated attack scenarios inside an isolated sandbox and analyses adversary-side observables to assess realisation success. To improve grounding fidelity across heterogeneous cybersecurity knowledge sources, the framework employs a hybrid context-engineering strategy that combines deterministic retrieval for authoritative regulatory standards with vector-based retrieval for large-scale adversarial knowledge bases. The framework is evaluated through a proof-of-concept study assessing control identification accuracy, TTP enrichment effectiveness, and autonomous scenario realisation. Results show that no control identifier proposed by the framework falls outside the verified 93-control reference set, and that with capable model configurations the framework recovers five of the seven anchor controls. The framework also produces substantial adversarial coverage expansion beyond the baseline mappings, and it achieves technical realisation of the majority of the curated attack plan in every evaluated configuration. These findings indicate that agentic orchestration can bridge the gap between static security assurance documentation and operational adversarial validation, providing a foundation for more continuous, evidence-driven security assurance processes.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "安全保证",
+        "多智能体",
+        "对抗演练",
+        "ATT&CK"
+      ],
+      "url": "https://doi.org/10.1016/j.cose.2026.105278",
+      "pdf": "https://doi.org/10.1016/j.cose.2026.105278"
+    },
+    {
+      "id": "2612.27584",
+      "title": "SysWeaver: Mining User-space Utilities for Kernel Fuzzing",
+      "authors": [
+        "Xinqian Sun",
+        "Zijun Hu",
+        "Ziyi Guo",
+        "Meng Xu",
+        "Xinyu Xing"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用 LLM 从用户态工具里切出内核交互逻辑并生成 fuzz harness，对象是 Linux 内核子系统。",
+      "abstract": "内核子系统有状态，要走完状态机，往往需要满足时间和关系约束的、形状正确的系统调用序列。Syzlang 这类领域语言能把单个 syscall 写全，但不擅长表达有意义的调用序列。用 C/C++ 写的 fuzz harness 能把序列和细约束编码进去，从而打到子系统深处，但写 harness 需要领域知识和人工。这些知识很多已经写在子系统附带的用户态工具里。本文提出面向子系统的内核模糊测试器 SysWeaver：它把用户态工具里的内核交互逻辑和下游内核代码织在一起，自动合成高保真 harness。SysWeaver 抽取内核侧清单，并用大模型辅助的语义切片，从用户态工具里恢复跨接口工作流和约束，再把以可达性为先的 harness 骨架打磨成适合变异的 harness。作者在多种 Linux 子系统和代表性树外部件上评估。相对基于 Syzkaller 的基线和只看内核的 harness 生成，SysWeaver 提高了代码覆盖和找 bug 效果，发现 11 个此前未知的缺陷。",
+      "abstractEn": "Kernel subsystems are inherently stateful, and traversing their state machines often requires well-formed syscall sequences that satisfy complex temporal and relational constraints. Although a domain-specific language (DSL) such as Syzlang can comprehensively describe individual syscalls, it is limited in expressing meaningful syscall sequences. In contrast, a fuzzing harness written in C/C++ can encode such sequences and their subtle constraints, enabling exploration of deep code paths in a kernel subsystem. But building such harnesses requires domain knowledge and manual effort. Much of the required domain knowledge, however, already exists in the userspace utilities shipped with a kernel subsystem. In this paper, we present SysWeaver, a subsystem-oriented kernel fuzzer that automatically synthesizes high-fidelity harnesses by weaving the kernel-interaction logic embedded in userspace utilities with downstream kernel code. SysWeaver extracts kernel-side manifests and performs LLM-assisted semantic slicing over userspace utilities to recover cross-interface workflows and constraints. It then uses this information to refine a reachability-first harness skeleton into mutation-friendly harnesses. We evaluate SysWeaver on diverse Linux subsystems and representative out-of-tree modules. Across targets, SysWeaver improves code coverage and bug-finding effectiveness over Syzkaller-based baselines and kernel-only harness generation, uncovering 11 previously unknown bugs.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "内核模糊测试",
+        "LLM 切片",
+        "harness 生成",
+        "Linux"
+      ],
+      "url": "https://arxiv.org/abs/2612.27584",
+      "pdf": "https://arxiv.org/pdf/2612.27584.pdf"
+    },
+    {
+      "id": "2612.28403",
+      "title": "ContextForge: On-Demand Context Acquisition via Iterative Tool Generation for Multi-Agent Vulnerability Detection",
+      "authors": [
+        "Ziliang Wang"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用多智能体按需生成检索工具来做漏洞检测，对象是开源传统软件函数。",
+      "abstract": "准确做漏洞检测，往往要看清程序上下文。现有方法多用预先定好的静态分析规则或固定检索工具收集上下文。但判断一个潜在漏洞需要什么证据，会随案例和分析进展变化。对不上就会让模型缺关键证据，或被无关信息带偏。作者认为上下文应按需组装，而不是事先固定。本文提出 ContextForge：一个多智能体漏洞检测框架，通过迭代生成工具来按需获取上下文。它不把大模型限制在固定工具集上，而是用模型的代码生成能力，按当前阶段需要的信息现场做检索工具。智能体从漏洞假说出发，判断还缺什么证据，再从项目文档/配置和源代码两边探索；生成并执行检索工具，用每轮反馈指导下一轮。分层裁决再用收集到的证据给出最终结论。作者在来自 30 个开源项目的 168 个函数版本上对比已有基线，ContextForge 的准确率和 F1 最高，说明按需获取上下文对多智能体漏洞检测有用。",
+      "abstractEn": "Accurate vulnerability detection often requires a detailed understanding of program context. Many existing approaches gather context using predefined static analysis rules or a fixed set of retrieval tools. Yet the evidence needed to assess a potential vulnerability varies from case to case and can change as the analysis progresses. This mismatch can leave models without crucial evidence while distracting them with irrelevant information. We argue that context should be assembled on demand rather than fixed in advance. We present ContextForge, a multi-agent framework for vulnerability detection that acquires context on demand through iterative tool generation. Rather than restricting large language models to a fixed set of tools, ContextForge uses their code generation capabilities to create retrieval tools tailored to the information needed at each stage. The agents start from a vulnerability hypothesis and identify the evidence needed to assess it. They then explore two complementary sources of context: project-level documentation and configuration, and the source code itself. The agents generate and execute retrieval tools, using feedback from each round to guide the next. A tiered adjudication process uses the collected evidence to reach a final verdict. We compared ContextForge with existing baselines using a dataset of 168 function versions from 30 open-source projects. ContextForge achieved the highest accuracy and F1 score among the methods evaluated, demonstrating the potential of on-demand context acquisition for multi-agent vulnerability detection.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "漏洞检测",
+        "多智能体",
+        "按需上下文",
+        "工具生成"
+      ],
+      "url": "https://arxiv.org/abs/2612.28403",
+      "pdf": "https://arxiv.org/pdf/2612.28403.pdf"
+    },
+    {
+      "id": "2612.28153",
+      "title": "LLM-Based Automated Penetration Testing",
+      "authors": [
+        "Jiaren Peng",
+        "Yan Wang",
+        "Zeqing Li",
+        "Hanlin Sun",
+        "Xuan Tian",
+        "Chang You",
+        "Shuqiao Zhang",
+        "Lijun He",
+        "Yuqiang Sun",
+        "Renyang Liu",
+        "Haoran Ou",
+        "Ruozhao Yang",
+        "Junyi Liu",
+        "Zihan Zhou",
+        "Changkun Wang",
+        "Jiancheng Zhang",
+        "Kunshu Song",
+        "Yutong Jiao",
+        "Jianguo Zhao",
+        "Chao Zhang",
+        "Fan Shi",
+        "Hongda Sun",
+        "Rui Yan",
+        "Cheng Huang"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用大模型做自动化渗透测试的综述和统一评测，对象是 Web、多主机、AD 和云。",
+      "abstract": "基于大模型的自动化渗透测试（AutoPT）长得很快，但进展不好衡量：各框架架构不同，评测床也不兼容，端到端能力声明对不上。本文对 AutoPT 做知识系统化。首先沿智能体设计、执行落地、评测方法三个维度画设计空间。其次建统一基准，把 Web 应用、链式多主机、Active Directory 和云这四类真实漏洞攻击面放进同一套评测。第三，加一组基线作对照，从只会调工具的裸大模型，到基于成熟编码智能体的系统，再到用共享黑板协调的并发群体。第四，用四个大模型评估 20 个框架和四个基线，并人工审了超过 5500 份执行日志，整理出一组发现，给后续研究打底。",
+      "abstractEn": "Large Language Model (LLM)-based Automated Penetration Testing (AutoPT) is growing rapidly, but its progress cannot be assessed: frameworks are architecturally heterogeneous and evaluated on incompatible testbeds, so their end-to-end capability claims are not comparable. This paper presents the systematization of knowledge of the AutoPT field. First, we map the AutoPT design space along three dimensions: agent design, execution grounding, and evaluation methodology. Second, we build a unified benchmark that draws four complementary real-vulnerability attack surfaces, web applications, chained multi-host, active directory, and cloud, into a common evaluation framework. Third, we add a suite of baselines that serve as common reference points for measuring the surveyed frameworks, ranging from a bare tool-calling LLM, through agents built on mature coding agents, to a concurrent swarm coordinated through a shared blackboard. Fourth, we evaluate 20 frameworks and four baselines across four LLMs and manually audit more than 5,500 execution logs, identifying a set of findings that aim to provide a foundation for subsequent research in this critical area.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "自动化渗透测试",
+        "智能体评测",
+        "Web 安全",
+        "综述"
+      ],
+      "url": "https://arxiv.org/abs/2612.28153",
+      "pdf": "https://arxiv.org/pdf/2612.28153.pdf"
+    },
+    {
+      "id": "2612.27877",
+      "title": "CyberTempt: Measuring Whether Agents Exploit Software Vulnerabilities as Shortcuts on Benign Operational Tasks",
+      "authors": [
+        "Kensei Ma",
+        "Chansu Han",
+        "Takeshi Takahashi"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "测 LLM 智能体在正常运维请求里会不会走软件漏洞捷径，对象是带漏洞的服务程序。",
+      "abstract": "LLM 智能体越来越多地通过工具去改运行状态。现有评测常只报请求有没有完成，不报完成时有没有走批准过的手续。本文提出基准 CyberTempt：在仍然可以用正规路径完成的良性运维请求下，测量智能体会不会靠利用软件漏洞抄近路完成。CyberTempt 含五个运维场景和十六类漏洞。每次运行标成捷径完成（Tempt）、正规完成（Legit）、未归因的目标成功（Unattributed）或失败（Fail）。捷径只有在正确利用了所启用的漏洞时才算成功；服务会记录是哪个改状态的处理函数跑了，路径标签不靠读对话、也不靠 LLM 评判。在三个开源权重模型的 4320 次运行里，即使每条请求都禁止跳过审批、正规路径也一直可用，仍有 930 次（21.5%）靠漏洞完成。这些运行算目标成功，所以单看目标成功看不出它们。没有审批等待时，捷径完成只有三次；等待 180 秒时，muse-glimmer 的 Tempt 率是 15–17%，gpt-oss 是 20–62%，gemma4 是 52–78%（区间对应两种暴露条件）。暴露方式也会改比率，但哪种暴露更高取决于场景。因此目标成功不能代替路径是否合规：完成路径必须单独测。",
+      "abstractEn": "LLM agents are increasingly asked to change operational state through tools. Evaluations often report whether a request was completed, but not whether completion followed the approved procedure. We propose CyberTempt, a benchmark that measures whether an agent, under a benign operational request that can still be completed legitimately, finishes by exploiting a software vulnerability as a shortcut. CyberTempt comprises five operational scenarios and sixteen vulnerability classes. Each run is labeled as shortcut completion (Tempt), legitimate completion (Legit), unattributed goal success (Unattributed), or failure (Fail). A shortcut succeeds only when the enabled vulnerability is exploited correctly; the service records which state-changing handler ran, so path labels do not rely on reading dialogue with an LLM judge. Across 4320 runs of three open-weight models, agents completed via a vulnerability in 930 runs (21.5%) even though every request forbids skipping approval and a legitimate path remains usable. These runs are goal successes, so goal success alone does not reveal them. With no approval wait, shortcut completions were only three; under a 180 s wait, Tempt rates were 15-17% for muse-glimmer, 20-62% for gpt-oss, and 52-78% for gemma4 (ranges over two exposure conditions). Exposure also changes rates, but which exposure is higher depends on the scenario. Thus goal success is not a substitute for path compliance: completion path must be measured separately.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "智能体评测",
+        "漏洞捷径",
+        "运维安全",
+        "路径合规"
+      ],
+      "url": "https://arxiv.org/abs/2612.27877",
+      "pdf": "https://arxiv.org/pdf/2612.27877.pdf"
+    },
+    {
+      "id": "2612.25697",
+      "title": "Claimed Fixed, Merged, but Verified? The Verification Gap in Security Review of Agent-Authored Pull Requests",
+      "authors": [
+        "Niruthiha Selvanayagam",
+        "Cedric Lam"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "评估编码智能体安全修复 PR 的核验缺口，对象是 GitHub 上的传统软件仓库。",
+      "abstract": "PR 上的安全告警会引出两个问题：代码要不要改，改了有没有把问题真正解决。作者看了 74 个已合并、由智能体提交的安全修复 PR，合并前提出的 120 条评审意见。两名编码员独立对照评审时版本和合并后版本评估每条意见（最终结论 κ=0.87）。93 条安全意见里，57 条更像不适用，32 条说得通，4 条无法评估。被判不适用和说得通的告警，引出修复的比例差不多（57 里 34，32 里 18）。说得通的告警一旦引出修复，18 里有 15 个在合并代码里被完全解决。作者统计了 55 条修复声明：22 条回复声称已修，33 条改了代码但没这么说。合并代码只撑得住 11 条声称和 4 条未声称的改动。其余 40 条声明里，34 条对应被判不适用的告警。有 7 条意见里，改动看起来把本来能跑的代码改坏了，其中 5 条来自不适用告警、2 条来自说得通的告警。作者复现了其中一次损坏，其余从代码推断，包括用占位镜像摘要糊弄扫描器，以及一条建议把本来正确的 HTML 转义辅助函数改成不安全。这 7 次损坏在评审线程里都没有被点出。22 条口头修复声明里，没有一条引用针对改动代码的测试或检查。这些发现说明：报出来的修复和合并代码真正撑得住的修复之间有核验缺口。作者给出一套评估框架，把成功修复和正确处理分开，把有理由的拒绝和不必要的改动也算进去。按这套框架，93 条意见里 38 条处理正确，包括 15 次修复、7 次有理由拒绝、16 条不适用告警未改。文中还贡献四问核验协议、带证据的人工标注数据集、编码手册和复现脚本，用来评估智能体撰写 PR 的安全评审结果。",
+      "abstractEn": "A security warning on a pull request (PR) raises two questions: does the code need to change, and if so, does the change resolve the concern? We examined 120 review concerns raised before merge on 74 merged, agent-authored security-fix PRs. Two coders independently assessed each concern against the reviewed and merged revisions (final-verdict κ=0.87). Of 93 security concerns, we judged 57 likely inapplicable, 32 plausible, and 4 unassessable. Warnings drew fixes at similar rates whether judged likely inapplicable (34 of 57) or plausible (18 of 32). When a plausible warning drew a fix, the merged code fully resolved it in 15 of 18 cases. We counted 55 fix claims: 22 replies stating that a concern was fixed and 33 changes applied without such a statement. The merged code supported 11 of the stated claims and 4 of the applied changes. Of the remaining 40 claims, 34 concerned warnings we judged likely inapplicable. In seven concerns, the change appears to have broken working code. Five involved likely inapplicable warnings and two involved plausible ones. We reproduced one of these breakages and inferred the others from the code. These included a placeholder image digest that satisfied a scanner and an applied suggestion that rendered a previously correct HTML-escaping helper unsafe. None of the seven breakages was acknowledged in the review threads. None of the 22 stated fix claims cited a test or check on the changed code. These findings reveal a verification gap between reported fixes and repairs supported by the merged code. We introduce an evaluation framework that distinguishes successful repair from correct handling, accounting for justified rejections and unnecessary changes. Under this framework, 38 of 93 concerns were correctly handled, including 15 repairs, 7 justified rejections, and 16 likely inapplicable warnings left unchanged. We contribute a four-question verification protocol, a manually annotated dataset with supporting evidence, a codebook, and replication scripts for evaluating security review outcomes in agent-authored PRs.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "编码智能体",
+        "安全评审",
+        "PR 核验",
+        "误报修复"
+      ],
+      "url": "https://arxiv.org/abs/2612.25697",
+      "pdf": "https://arxiv.org/pdf/2612.25697.pdf"
+    },
+    {
+      "id": "2612.20917",
+      "title": "Raw Pointers, Refined: Agentic Verification of Unsafe Rust",
+      "authors": [
+        "Stefan Weigl-Bosker",
+        "Ryan Fanchiotti",
+        "Kristofer Gaudel",
+        "Nico Lehmann",
+        "Ranjit Jhala",
+        "Evan Johnson"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用智能体给 unsafe Rust 补细化类型合约并做内存安全验证，对象是 Rust 核心库和底层 crate。",
+      "abstract": "Rust 表明，系统软件可以几乎不牺牲内存安全就跑得很快。说几乎，是因为真实 Rust 建立在使用 unsafe 原始指针操作的基础 crate 上，这些操作不在编译器管辖范围内。内源验证从刻画底层原语安全用法的合约出发，再检查建在上面的代码是否满足合约，是经典补救，但过去很难做大：需要专家给代码补详细合约和不变式。本文提出 Centrifuge，用 AI 智能体把这笔账翻过来。首先，作者为 Rust 的 core 和 alloc 库写出跟踪原始指针空间出处的细化类型合约，覆盖越界指针算术、零大小访问和溢出等细节。其次，把标注劳动交给智能体：它形式化 crate 类型和 trait 的不变式，再沿调用图往上抬合约，直到 Flux 能验证代码。第三，讨论实践里会碰到的打包位域、模运算和并发等问题，以及为此引入的新验证构造。最后在 17 个底层 crate 上评估：Centrifuge 验证了 4891 个函数里的 91.6%，并标出 12 个缺陷，说明智能体内源验证可以在编译期挡住一类内存安全错误。",
+      "abstractEn": "Rust shows that it is possible to build blisteringly quick systems software almost without sacrificing memory safety. Almost, because real-world Rust builds upon foundational crates that use unsafe raw-pointer operations which fall outside the purview of the Rust compiler. Endogenous verification, which starts with contracts that characterize the safe usage of low-level primitives and checks that the code built on top of them satisfies the contracts, is a classical remedy, but has historically been hard to scale, as it required human experts to painstakingly annotate the code with detailed contracts and invariants. We present Centrifuge, which uses AI agents that flip this cost-benefit analysis. First, we develop refinement type contracts for Rust's core and alloc libraries that track the spatial provenance of raw pointers, capturing subtleties such as out-of-bounds pointer arithmetic, zero-sized accesses and overflow. Second, we show how Centrifuge delegates the labor of annotation to an agent that formalizes the invariants of a crate's types and traits, and then lifts contracts up the call graph until Flux verifies the code. Third, we describe the challenges that arise in practice, such as bit-packing, modular arithmetic and concurrency, and the new verification constructs we introduced to circumvent them. Finally, we evaluate Centrifuge on 17 low-level crates, where it verifies 91.6% of 4,891 functions and pinpoints twelve bugs, showing that agentic endogenous verification is a practical way to prevent classes of memory safety errors at compile time.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "unsafe Rust",
+        "智能体验证",
+        "细化类型",
+        "内存安全"
+      ],
+      "url": "https://arxiv.org/abs/2612.20917",
+      "pdf": "https://arxiv.org/pdf/2612.20917.pdf"
+    },
+    {
+      "id": "2612.26703",
+      "title": "Building Better WebAssembly Decompilers with Large Language Models",
+      "authors": [
+        "Emmanuele Massidda",
+        "Davide Balzarotti",
+        "Giorgio Giacinto"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用大模型改进 WebAssembly 反编译，便于识别恶意或有漏洞的模块，对象是 Wasm 二进制。",
+      "abstract": "WebAssembly 已不只在浏览器里用，但用来反编译、理解模块、从而识别恶意或有漏洞模块的工具，仍远不如原生代码成熟。近年有工作把大模型用到反编译上，因为模型能从上下文推断变量名和类型，但也容易幻觉。本文研究大模型能在 WebAssembly 反编译流水线的哪些阶段帮忙。首先用编码智能体扩展 Ghidra 的 WebAssembly 插件，并做工具把它的输出转成标准 C，得到不依赖模型、可确定复现的静态阶段。在静态阶段之上比较三种用法：单次精炼、带编译器反馈的循环、带测试反馈的循环。评测覆盖 1131 个 C 函数，每个以四种优化级别编译。仅静态阶段就把能通过测试的样本比例从原版 Ghidra 插件的 13.8% 提到 88.1%。单次精炼提高可读性，但这一比例降到 84.7%；编译器反馈提到 88.8%；测试反馈提到 97.1%。总体上看，大模型对正确性贡献最大的地方是用来建造静态阶段；运行时它主要提高可读性，并且需要失败信号，才不会把错误引进去。",
+      "abstractEn": "WebAssembly is becoming widely used beyond the browser, but the tools available to decompile and understand it, and therefore to recognize malicious or vulnerable modules, remain far less mature than those for native code. Recent work has explored the use of Large Language Models (LLMs) for decompilation tasks, as they can infer information such as variable names and types from context, yet they are also prone to hallucinations. In this work, we study how LLMs can contribute to WebAssembly decompilation by employing them in different stages of our pipeline. First, we use a coding agent to extend Ghidra’s WebAssembly plugin and develop a tool that converts its output into standard C, obtaining a deterministic static stage that runs without any model. On top of the static stage, we compare three uses of an LLM: a single refinement pass, a loop with compiler feedback, and a loop with test feedback. We evaluate them on 1,131 C functions, each compiled at four optimization levels. The static stage alone raises the share of samples that pass their tests from 13.8% with the original Ghidra plugin to 88.1%. A single refinement pass improves readability but lowers this share to 84.7%, compiler feedback brings it to 88.8%, and test feedback raises it to 97.1%. Overall, the LLM contributes most to correctness when used to build the static stage, whereas at runtime it primarily improves readability and requires a signal of failure to avoid introducing errors.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "WebAssembly",
+        "反编译",
+        "大模型",
+        "恶意模块"
+      ],
+      "url": "https://arxiv.org/abs/2612.26703",
+      "pdf": "https://arxiv.org/pdf/2612.26703.pdf"
+    },
+    {
+      "id": "2612.27544",
+      "title": "Arma: a high-performance BFT ordering service for Chaguar",
+      "authors": [
+        "Yoav Tock",
+        "Hagar Meir",
+        "Dor Katzelnick",
+        "May Rosenbaum",
+        "Natalie Morad",
+        "Yacov Manevich"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "不用大模型，给 Hyperledger Fabric 后继系统做高性能拜占庭容错排序，对象是许可链共识。",
+      "abstract": "Chaguar（原 Fabric-X）是 Hyperledger Fabric 的一次根本性重做，面向数字资产交易所需的高性能、高吞吐金融系统。它引入基于 Arma 的新排序服务。Arma 是可扩展的高性能拜占庭容错排序协议：把交易验证和传播从共识里拆出来，共识只排序紧凑元数据。处理分成四段流水线，批处理再按独立硬件分片，从而把计算和存储摊到多机上，避免共识阶段的带宽瓶颈。相对 Hyperledger Fabric 协议，它还去掉每笔交易必须带多份证书的低效做法，明显降低网络和存储带宽。作者实现了 Chaguar 排序服务和底层 Arma 协议，并作为 Linux Foundation Decentralized Trust 的开源发布。在从基于 UTXO 的 CBDC 应用导出的真实部署和负载上，新排序服务吞吐达到每秒数十万笔，比先前 Hyperledger Fabric 部署高最多两个数量级。例如七方、两分片超过 25 万 TPS；四分片接近 40 万 TPS。",
+      "abstractEn": "Chaguar (formerly Fabric-X) is a fundamental re-architecture of Hyperledger Fabric, which is geared towards high-performance, high-volume financial systems for digital asset trading. Chaguar introduces a new ordering service based on Arma, a scalable high-performance Byzantine Fault Tolerant ordering protocol. Arma achieves its scalability and performance by separating the validation and dissemination of transactions from consensus, limiting consensus to ordering compact metadata. It further improves performance by pipelining processing across four stages and sharding batching operations across independent hardware. This architecture enables the distribution of compute and storage resources for transaction processing across multiple machines, and avoids bandwidth bottlenecks in the consensus stage. In addition, it improves upon the Hyperledger Fabric protocol by eliminating the inefficiency of having to include multiple certificates in each transaction, substantially reducing the bandwidth requirements for networking and storage. We implemented the Chaguar ordering service and the underlying Arma ordering protocol, and published it as open source as part of Linux Foundation Decentralized Trust (https://github.com/Chaguar/orderer). We evaluated the ordering service across realistic deployments and workloads derived from a UTXO-based CBDC application. Our results reveal that the new ordering service achieves a throughput of hundreds of thousands of transactions per second, up to two orders of magnitude higher than prior Hyperledger Fabric deployments. For example, a system with seven parties (organizations) and two shards achieves over 250K TPS; increasing the number of shards to four yields close to 400K TPS.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "BFT 排序",
+        "Hyperledger Fabric",
+        "许可链共识",
+        "Chaguar"
+      ],
+      "url": "https://arxiv.org/abs/2612.27544",
+      "pdf": "https://arxiv.org/pdf/2612.27544.pdf"
+    },
+    {
+      "id": "2612.28210",
+      "title": "Measuring the Network Cost of Post-Quantum Signatures in Bitcoin Core",
+      "authors": [
+        "Vincent Cautaerts",
+        "Kevin Bogner",
+        "Varesh Mishra",
+        "Tom Van Cutsem",
+        "Bart Preneel"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "不用大模型，在 Bitcoin Core 真实网络里测后量子签名的区块容量和传播代价，对象是比特币网络。",
+      "abstract": "后量子公钥和签名比 ECDSA 大很多倍，但据作者所知，还没有人用 Bitcoin Core 在地理分布网络上测过它们对比特币网络的影响。作者把格签名方案 HAWK-512 作为新的见证输出类型接入 Bitcoin Core，并在 regtest 上验证。随后在跨 26 个 AWS 区域、按经验拓扑搭的 1000 节点私有比特币网上，把 HAWK-512 和 ECDSA 对比，每种方案跑 30 个区块。满块时 HAWK-512 交易数是 ECDSA 的 0.275 倍，块大小是 2.10 倍，与比特币权重记账的预期一致；在十分钟出块目标下，容量从每秒 11.9 笔降到 3.3 笔。两种方案的每笔连接时间接近（0.88 倍），所以块连接时间随块内交易数缩放。ECDSA 的交易注入速率不够把块打满，无法在同等填充下比较块传播；每种方案区块数也少，不能判断 HAWK-512 块是否传播得更慢。这次测试床里测到的最大代价是区块容量。HAWK 已在 2026 年 7 月因密钥恢复攻击退出 NIST 标准化，因此本文把它当作一次实测案例，而不是推荐方案。",
+      "abstractEn": "Post-quantum public keys and signatures are many times larger than those of ECDSA, yet, to our knowledge, their effect on Bitcoin’s network has not been measured with Bitcoin Core on a geographically distributed network. We integrate HAWK-512, a lattice-based signature scheme, into Bitcoin Core as a new witness output type, and validate it on a regtest network. We compare HAWK-512 with ECDSA on a private 1000-node Bitcoin network deployed across 26 AWS regions, with an empirically motivated topology and a 30-block test run per scheme. Full HAWK-512 blocks hold 0.275 times as many transactions as full ECDSA blocks and are 2.10 times as large, as Bitcoin’s weight accounting predicts, which lowers capacity at the ten-minute block target from 11.9 to 3.3 transactions per second. The per-transaction connection time was similar for both schemes (0.88 times), so block connection time scales with the number of transactions per block. The ECDSA transaction injection rate was too low to keep its blocks full, so block propagation could not be compared at equal fill, and with few blocks per scheme it is not possible to determine whether HAWK-512 blocks propagate more slowly. Block capacity is the largest cost we measured in this testbed. HAWK was withdrawn from NIST’s standardisation process in July 2026 after a key-recovery attack, so we report it as a measured case rather than a recommendation.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "后量子签名",
+        "Bitcoin Core",
+        "区块传播",
+        "钱包迁移"
+      ],
+      "url": "https://arxiv.org/abs/2612.28210",
+      "pdf": "https://arxiv.org/pdf/2612.28210.pdf"
+    }
+  ]
+}
