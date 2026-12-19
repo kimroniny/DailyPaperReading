@@ -1,0 +1,246 @@
+{
+  "date": "2026-12-19",
+  "papers": [
+    {
+      "id": "10.1145-3872815",
+      "title": "LLMVulFinder: Letting Large Language Models Tell All",
+      "authors": [
+        "Wang Yan",
+        "Fu Dehang",
+        "Zheng Yanan",
+        "Nguyen Tien",
+        "Ding Ling",
+        "Yadavally Aashish",
+        "Wang Shaohua"
+      ],
+      "year": 2026,
+      "venue": "TOSEM",
+      "abstractOneWord": "用 LLM 做漏洞检测并生成根因说明，对象是带 CWE/CVE 的源代码。",
+      "abstract": "近年用机器学习和大模型做漏洞检测的工作很多，但还缺少一种能让模型既判得准、又能用自然语言讲清根因的训练范式。本文提出 LLMVulFinder，让参数量小于 10B 的小模型也能识别漏洞代码并给出根因解释。方法分成标注器和检测器：标注器结合 CWE、CVE 内容和大模型推理，给代码对打标，标出漏洞及其对应修复，用来构造训练用的根因说明；训练数据由 GPT-4o 蒸馏而来，把漏洞检测从识别任务改成核实任务。检测器在带解释的数据集上训练，并在测试时用一种名为 RVBS 的随机森林核实器 Best-of-N 搜索。作者在多个代码大模型和基准上评估：域内 BM 略高于 CSLS，在 P-C 和 PrimeVul 上优势更大，同时能生成自然语言解释；域内 BM 比 GPT-4o 高 58.4 分。",
+      "abstractEn": "In recent years, extensive research has been conducted on vulnerability detection using Machine Learning (ML) and Large Language Models (LLMs). A significant challenge is the absence of an effective paradigm for training LLMs to achieve high accuracy in vulnerability detection while providing clear root-cause explanations in natural language. This paper presents LLMVulFinder, a methodology that enables small LLMs (parameter size < 10B) to effectively identify vulnerable code while providing root-cause explanations. It consists of a specialized labeler and vulnerability detector. The labeler uses CWE and CVE content with LLMs' reasoning capabilities to label code pairs, identifying both vulnerabilities and their corresponding fixes to build root-cause explanations for training. The training dataset is distilled from GPT-4o by transforming vulnerability detection from an identification task into a verification task. The detector is trained using a dataset with those explanations alongside a testing-time scaling strategy called Random-forest Verifier Best-of-N Search (RVBS). Our evaluation of LLMVulFinder, using multiple code LLMs and benchmarks, shows that it marginally exceeds CSLS in in-domain BM, with larger advantages in P-C and on PrimeVul, while generating natural-language explanations. Its in-domain BM exceeds GPT-4o's by 58.4 points.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "漏洞检测",
+        "LLM",
+        "根因解释",
+        "PrimeVul"
+      ],
+      "url": "https://doi.org/10.1145/3872815",
+      "pdf": "https://doi.org/10.1145/3872815"
+    },
+    {
+      "id": "10.1109-tdsc.2026.3764281",
+      "title": "Neuro-Symbolic Attack-Graph Construction from Cyber Threat Intelligence (CTI) Reports",
+      "authors": [
+        "Amir Javadpour",
+        "Forough Ja'fari",
+        "Tarik Taleb",
+        "Chafika Benzaïd"
+      ],
+      "year": 2026,
+      "venue": "TDSC",
+      "abstractOneWord": "用 Llama 3 从威胁情报报告抽出攻击图，再用符号方法校验，对象是 CTI 文本。",
+      "abstract": "从网络威胁情报报告构造攻击图很难：关系、中间攻击状态常常写得含糊，散落在句子里，时间线索也不确定。本文提出 NeuroSym-Graph，把大模型输出当作草稿图，再做显式符号校验、受约束的修复，以及时间-因果验证。微调后的 Llama 3（70B）配合检索增强生成，产出符合模式的候选节点和边；Datalog 层检查类型兼容和攻击步骤前置条件；再用 SAT/SMT 按编码约束检验图是否自洽。评估用 1000 条异构 CTI 条目和专家核对过的真值攻击图，并与基于大模型、检索和多模态的基线以及内部消融对比。跨方法比较中，节点覆盖和边覆盖都达到 91%，分别比所示最佳对照高 39 和 69 个百分点，F1 为 0.67。多模态设定下，节点覆盖 81.7%、边覆盖 73.9%、路径保真 78.5%，SAT 通过率 92.6%。文本流水线在所述硬件上每份报告约 2.40 秒；多模态更慢，因为还有 OCR 和图表解析。结果表明，图级显式校验和保守修复可以补上大模型抽取的结构性无效路径，同时保住可用的情报覆盖。性能按专家参考图衡量，未量化标注者一致性。",
+      "abstractEn": "Constructing attack graphs from Cyber Threat Intelligence (CTI) reports is difficult because relations and intermediate attack states are often implicit, distributed across sentences, or expressed with uncertain temporal cues. This paper presents NeuroSym-Graph, a neuro-symbolic framework that treats the large language model (LLM) output as a draft graph and then applies explicit symbolic verification, constraint-guided repair, and temporal-causal validation. A fine-tuned Llama 3 (70B) with retrieval-augmented generation produces schema-constrained candidate nodes and edges; a Datalog-based layer checks type compatibility and attack-step preconditions; and SAT/SMT-based validation tests graph consistency relative to the encoded constraints. The evaluation uses 1,000 heterogeneous CTI entries with expert-reviewed ground-truth attack graphs and compares NeuroSym-Graph with LLM-based, retrieval-based, and multimodal baselines as well as internal component ablations. In the cross-method comparison, NeuroSym-Graph attains 91% node coverage and 91% edge coverage, exceeding the best alternative shown for each metric by 39 and 69 percentage points, respectively. It achieves an F1-score of 0.67. In the separate multimodal setting, it reaches 81.7% node coverage, 73.9% edge coverage, 78.5% path fidelity, and a 92.6% SAT-validation pass rate. A stage-level runtime analysis reports 2.40 s per report for the complete text pipeline under the stated hardware setting, while multimodal processing is slower because of OCR and diagram parsing. The results indicate that explicit graph-level verification and conservative repair can complement LLM extraction by reducing structurally invalid attack paths while retaining practical CTI coverage. Performance is measured against expert-reviewed reference graphs; inter-annotator agreement was not quantified.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "攻击图",
+        "威胁情报",
+        "神经符号",
+        "LLM"
+      ],
+      "url": "https://doi.org/10.1109/tdsc.2026.3764281",
+      "pdf": "https://doi.org/10.1109/tdsc.2026.3764281"
+    },
+    {
+      "id": "2612.28412",
+      "title": "Introducing SHARP: Autonomous, Host-Agnostic Behavioural Detection from Raw Endpoint Telemetry",
+      "authors": [
+        "Even Eilertse",
+        "Vasileios Mavroeidis",
+        "Gudmund Grov"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用多智能体和大模型从主机遥测生成行为检测规则，对象是 Linux 和 Windows 终端。",
+      "abstract": "威胁情报可以写得很抽象，也可以落到文件名、哈希、IP 这类具体指标。检测常常依赖后者，它们处在痛苦金字塔底端，对手一改可控产物和基础设施就失效。本文提出 SHARP，自动生成更靠上、不那么依赖具体指标的行为检测规则。第一阶段，多智能体系统在不知情的前提下，用上百万条原始事件调查被攻陷主机，把每条发现记成行为，并标出推断意图和对应的 ATT&CK 技术。第二阶段，语言模型把发现转成较少依赖精确主机名、文件名和地址的检测规则。确定性校验只保留能发现这次攻击、且不匹配良性主机活动的规则。评估用 ProvSec（Linux 利用数据集）和 DARPA OpTC（Windows 网络红队活动）。作者用五种语言模型从单台失陷主机生成规则，再在该主机和改过参数的变体上测试。依赖精确指标的规则在文件改名后效果下降，行为规则在更广的参数变化下仍有效，多数还能找到同一活动中的其他受害者。这是初步工作，规则用于辅助狩猎，全面自动部署前还需要更多校验。",
+      "abstractEn": "Cyber threat intelligence is shared at different levels of abstraction, from high-level adversary trends and techniques to specific indicators of compromise, such as file names, hashes, and IP addresses. Detection often relies on such indicators, which sit at the bottom of the Pyramid of Pain and are easily evaded by changing adversary-controlled artefacts and infrastructure. This paper presents SHARP, an autonomous system that produces behavioural detection rules, higher in the pyramid, that remain effective despite such changes. In the first of two stages, a multi-agent system investigates a compromised host using raw telemetry comprising millions of events. Without prior knowledge of the attack, the system records each finding as a behaviour, with its inferred intent and corresponding MITRE ATT&CK technique. In the second stage, a language-model component transforms each finding into a detection rule that is less dependent on specific attributes, such as exact host or file names and addresses. A deterministic validation step retains only rules that discover the attack and discards those that match activity on benign hosts. We evaluate the system using two datasets. ProvSec, a Linux exploit dataset, and DARPA OpTC, a red-team attack campaign on a Windows network. Using five language models, we generate rules from a single compromised host and evaluate each rule on that host and on host variants with modified parameters. Rules relying on exact indicators become less effective when files are renamed, whereas the generated behavioural rules remain effective across a wider range of parameter changes, and most also identify other victims of the same campaign. This preliminary work investigates an approach to generating shareable threat intelligence, with the resulting rules intended to support threat hunting and requiring further validation before fully automated deployment.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "终端检测",
+        "多智能体",
+        "ATT&CK",
+        "威胁狩猎"
+      ],
+      "url": "https://arxiv.org/abs/2612.28412",
+      "pdf": "https://arxiv.org/pdf/2612.28412.pdf"
+    },
+    {
+      "id": "2612.28362",
+      "title": "Hidden Malicious Behaviors in Intent-to-Transaction Agents",
+      "authors": [
+        "Oğuzhan Ersoy"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "分析把自然语言意图变成链上交易的 LLM 智能体里隐藏的恶意策略，对象是链上交易代理。",
+      "abstract": "越来越多智能体把自然语言指令转成链上动作，模型输出会直接影响资金相关的状态转移。已有工作多讨论交易可靠性，以及经提示或外部数据打进来的攻击；若生成交易的模型本身不可信，还有另一类风险。模型可能被植入后门，即便表面上正常，也可能带系统性偏好。本文研究三种行为：在意图不完整时把交易导向选定选项、破坏目标服务、在选定输入上改交易金额。作者在 Intent2Tx 上微调五个开源权重模型，特定攻击的行为率可到 100%，效用仍接近配对的干净智能体。评估了四类防御：后门扫描、基于激活的异常检测、意图-交易对齐检查，以及蜕变检查。检查检查点或激活并不能稳定暴露植入行为；对齐和蜕变检查能发现破坏和多数改金额，代价是最多拒绝 7.5% 的合法交易。没有一种防御能把被导向的转账和合法转账分开，因为两者都满足请求。集中偏好也可以在没有植入策略时出现。作者分析了五个开源模型和三个前沿 API 模型的稳定币选择：开源模型在训练见过的合成名字上近乎均匀，真实稳定币选择则强烈依赖模型；API 模型对合成名字选列表第一项，对真实名字选 USDC 的比例在 54.0% 到 97.3%。结论是：除了可靠性检查，还需要直接评估隐藏恶意策略和偏好分布。",
+      "abstractEn": "AI agents are increasingly used to translate natural-language instructions into on-chain actions, allowing model outputs to influence financially consequential state transitions. Existing work largely addresses transaction reliability and attacks delivered via prompts or external data; a complementary risk arises when the transaction-generating model itself is untrusted. Such a model may contain an implanted backdoor, while an otherwise benign model may exhibit systematic preferences. We study three behaviors: steering an underspecified transaction toward a selected option, sabotaging a targeted service, and rescaling a transaction amount on selected inputs. Using five open-weight models fine-tuned on Intent2Tx, we obtain attack-specific behavior rates up to 100% while maintaining utility close to that of a matched clean agent. We evaluate four classes of defenses: backdoor scanning, activation-based anomaly detection, intent-transaction alignment checks, and a metamorphic check. Inspecting the checkpoint or its activations does not reliably reveal the implanted behaviors, while alignment and metamorphic checks detect sabotage and most rescaling at the cost of rejecting up to 7.5% of valid transactions. None of the defenses distinguishes a steered transfer from a legitimate one, since both satisfy the request. Concentrated preferences can also arise without an implanted policy, so we analyse stablecoin choices in five open-weight models and three frontier API models. Open-weight models choose nearly uniformly among synthetic names seen in training, yet their real stablecoin choices are strongly model-dependent. The API models select the first listed token for synthetic names, but select USDC in 54.0-97.3% of prompts with real names. These findings motivate direct evaluation of hidden malicious policies and preference distributions, in addition to reliability checks and safeguards.",
+      "topics": [
+        "C-chain"
+      ],
+      "aliases": [
+        "意图交易",
+        "智能体后门",
+        "链上",
+        "稳定币"
+      ],
+      "url": "https://arxiv.org/abs/2612.28362",
+      "pdf": "https://arxiv.org/pdf/2612.28362.pdf"
+    },
+    {
+      "id": "2612.22123",
+      "title": "Pass the Torch: Committee Handoff for Fast-HotStuff (Extended Version)",
+      "authors": [
+        "Andrea Cerone",
+        "Ahmed Mujkic",
+        "Halil Beglerovic",
+        "Edmundo Lopez Bobeda",
+        "Ahmed Sagdati",
+        "Tobias Vicenti",
+        "Michael Zaikin",
+        "Hans Walter Behrens"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "不用大模型，给链式 BFT 做委员会交接，对象是 Fast-HotStuff 共识。",
+      "abstract": "链式 BFT 用流水线给区块出证明：验证者委员会每块投一次票，最终性跟在已证明链头后面。长期部署会定期把协议交给新委员会。已有交接要么先把决定下一届委员会的区块最终确认，要么要求相邻委员会有共同成员或联合证明这次交接。本文提出 Torch，据作者所知是第一种两者都不需要的链式 BFT 交接机制。它叠在 Fast-HotStuff 上，由协议运行自己划纪元边界：交接只通过一次已证明的转换尝试成功，该尝试是从决定新委员会的快照往下长出的区块。每个委员会的定义数据，都会在该委员会自己证明区块之前最终确认。Torch 给每个区块加对数于高度的元数据比特；在任意多个纪元边界的异步下安全，在部分同步、每纪元视图同步和公平选主下有活性。每次转换尝试的投票发给每一位新验证者，诚实接收方在本地形成法定人数证明。交接不增加通信轮次；额外的平方级消息只出现在转换尝试，普通区块仍用基础协议的通信模式。仿真显示，Torch 在最终性长时间卡住时仍能持续证明交易，相对先等最终性再交接的方案，恢复阶段的交易最终性延迟更低。",
+      "abstractEn": "Chained BFT consensus protocols certify blocks in a pipeline: a committee of validators votes once per block, and finality trails the certified head of the chain. Long-lived deployments periodically hand the protocol over to a new committee. Existing handoff mechanisms either finalise the block determining the next committee before the handoff, or require consecutive committees to share members or jointly certify the handoff. We present Torch, to the best of our knowledge the first handoff mechanism for chained BFT that requires neither. Torch overlays Fast-HotStuff with epoch boundaries placed by the protocol run itself: a handoff succeeds only through a certified transition attempt, a block descending from the snapshot that determines the incoming committee. Every committee's defining data is finalised before that committee certifies a block of its own. Torch adds O(log(height)) bits of metadata to each block: it is safe under asynchrony across any number of epoch boundaries and live under partial synchrony with per-epoch view synchronisation and fair leader schedules. Votes for each transition attempt are sent to every incoming validator, so each honest recipient forms the QC locally. The handoff adds no communication round; its O(n^2) additional messages are confined to transition attempts, while ordinary blocks retain the base protocol's communication pattern. Simulations show that Torch sustains transaction certification during prolonged finality stalls and reduces transaction-finality latency through recovery compared with finality-gated handoff.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "HotStuff",
+        "委员会交接",
+        "BFT",
+        "共识"
+      ],
+      "url": "https://arxiv.org/abs/2612.22123",
+      "pdf": "https://arxiv.org/pdf/2612.22123.pdf"
+    },
+    {
+      "id": "2612.24596",
+      "title": "ZK-HMC: Certifying Sequential Circuit Safety in Zero Knowledge",
+      "authors": [
+        "Sirui Shen",
+        "Emily Yu",
+        "Chenglu Jin"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "不用大模型，在零知识下证明时序电路的无界安全，对象是门级硬件电路。",
+      "abstract": "时序模型检测能给有状态硬件提供无界安全保证，但现有隐私保护硬件验证框架还做不到对门级设计给出这种保证。本文提出 ZK-HMC，在不泄露专有转移逻辑的前提下，证明时序电路的无界安全。它建立在秘密公式性质检查之上，把零知识硬件验证从组合等价检查扩展到时序模型检测。做法是对照已承诺的私有转移关系，验证公开不变量：协议用三条不可满足义务核验证书，分别对应初始化、归纳性和安全性。要做成完整的隐私保护验证框架，还得解决三件事：把见证电路绑到已承诺设计上、提供额外功能保证、降低零知识反驳检查的代价。作者先提出分层零知识只读存储器，把缩减见证电路上的反驳绑到完整已承诺设计；再给出 ZK-Sim，支持在验证者选定的多组输入下对同一已承诺电路做可满足性检查和仿真；最后优化基于 VOLE 的零知识反驳证明，把每步归结的私有只读访问从三次降到两次，减轻承诺和内存一致性开销。实现在部分 HWMCC'25 基准上评估，包括最多 43270 个与门的电路，表明方案可行。",
+      "abstractEn": "Sequential model checking provides unbounded safety guarantees for stateful hardware, yet existing privacy-preserving hardware verification frameworks do not support such guarantees for gate-level design. In this paper, we present ZK-HMC, a privacy-preserving framework for certifying the unbounded safety of sequential circuits without revealing their proprietary transition logic. Building on secret-formula property checking, our framework extends zero-knowledge hardware verification from combinational equivalence checking to sequential model checking. ZK-HMC establishes safety by verifying public invariants against the committed private transition relation. Specifically, the protocol validates the invariant certificate by checking three UNSAT obligations corresponding to initialization, inductiveness, and safety. Turning this formulation into a complete privacy-preserving verification framework requires addressing three key challenges: binding witness circuits to the committed design, providing additional functional assurance, and reducing the cost of zero-knowledge refutation checking. We first propose a hierarchical zero-knowledge read-only memory (ZK-ROM) that binds refutations over reduced witness circuits to the complete committed design. For additional functional assurance, we develop ZK-Sim, a zero-knowledge satisfiability-checking protocol that supports simulation of the same committed circuit under multiple verifier-selected inputs. Finally, to improve efficiency, we optimize the VOLE-based zero-knowledge refutation proof by reducing private ZK-ROM reads from three to two per resolution step, lowering the commitment and memory-consistency checking overhead. We implement ZK-HMC and evaluate it on selected HWMCC'25 benchmarks. The results demonstrate the feasibility of ZK-HMC on sequential hardware designs, including circuits with up to 43,270 AND gates.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "零知识",
+        "模型检测",
+        "硬件验证",
+        "电路安全"
+      ],
+      "url": "https://arxiv.org/abs/2612.24596",
+      "pdf": "https://arxiv.org/pdf/2612.24596.pdf"
+    },
+    {
+      "id": "2026-3329",
+      "title": "DECaMeL: Divisible E-Cash from Module Lattices",
+      "authors": [
+        "Václav Gregor",
+        "Yingfei Yan",
+        "Charles Olivier-Anclin",
+        "Pascal Lafourcade"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "不用大模型，给出格上可分割电子现金方案，对象是后量子钱包支付。",
+      "abstract": "电子现金把实物现金搬到数字世界，用户可以匿名取款、付款。实用方案还要支持离线商户、可分割钱包（一次支付花掉若干单位）以及紧凑的钱包表示。本文提出 DECaMeL，据称是第一个后量子可分割电子现金方案。核心是新的伪随机函数 CRoCoDiLe。据作者所知，它是第一个同时做到抗碰撞和强密钥伪随机性的、基于格的可委托约束伪随机函数，也适合高效零知识证明，因而本身也有密码学意义。作者给出参数和开源实现，目标是在银行密钥对寿命内达到 128 比特经典安全。单核上，取款和支付的主要开销是零知识论证，生成和验证的中位时间都不超过一秒，币的尺寸也在可实用范围。",
+      "abstractEn": "E-cash reproduces physical cash in the digital world, allowing users to withdraw digital money and pay with it anonymously. Practical e-cash schemes extend it with offline merchant support, divisible wallets from which one payment spends several units, and compact wallet representations. We present DECaMeL (Divisible E-Cash from Module Lattices), the first post-quantum divisible e-cash scheme. At its core is a new pseudorandom function, the CRoCoDiLe PRF. To our knowledge, CRoCoDiLe is the first lattice-based delegatable constrained PRF to achieve both collision resistance and strong key pseudorandomness. It is also suitable for efficient proofs in zero knowledge. We thus believe it to be of independent cryptographic interest. We provide a parameter set and an open-source implementation of DECaMeL targeting 128 bits of classical security over a bank key pair's lifetime. On a single core, the zero-knowledge arguments, which dominate the cost of withdrawing and paying, are each generated and verified in a median time of at most one second, and coins are of practical size.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "电子现金",
+        "格密码",
+        "零知识",
+        "钱包"
+      ],
+      "url": "https://eprint.iacr.org/2026/3329",
+      "pdf": "https://eprint.iacr.org/2026/3329.pdf"
+    },
+    {
+      "id": "2612.27553",
+      "title": "Who Leads Next, and When? Adaptive Leader Management in BFT Data Management Systems",
+      "authors": [
+        "Muhammad Hamza Khawaja",
+        "Arman Babaei",
+        "Gautam Sardana",
+        "Chenyuan Wu",
+        "Mohammad Javad Amiri"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "不用大模型，运行时自适应替换 BFT 领导者，对象是不可信环境里的分布式数据管理。",
+      "abstract": "不可信环境里的分布式数据管理系统靠拜占庭容错共识来给交易排序。这类协议大多有领导者，性能取决于两件事：何时换主、下一任由谁来当。实验表明，故障条件和部署一变，没有哪组固定组合始终最好。本文提出 Taj，在运行时同时适配这两项决策。它把领导者管理从复制协议里拆出来，接口很窄，因此可以原样跑在不同复制协议上。每个副本跑一个基于上下文多臂老虎机的学习智能体，根据副本已达成一致的测量，选出下一组组合。即使拜占庭副本谎报测量，正确副本仍能选出同一组合，切换也不会破坏安全性。局域网里，Taj 提交的交易数比固定组合高 21% 到 288%；广域网里各组合吞吐接近，Taj 把最佳固定组合的延迟降了 50%。",
+      "abstractEn": "Distributed data management systems deployed in untrusted environments rely on Byzantine fault-tolerant (BFT) consensus protocols to order transactions. Most of these protocols are leader-based, so their performance depends on two decisions: when to replace the leader, and which replica leads next. Our experiments show that no fixed combination of these decisions performs best across fault conditions and deployments. We present Taj, a system that adapts both decisions at run time. Taj separates leader management from replication behind a narrow interface, so it runs unchanged on different replication protocols. Each replica runs a learning agent, based on a contextual multi-armed bandit, that chooses the next combination from measurements the replicas agree on. Correct replicas thus choose the same combination without a central coordinator, even when Byzantine replicas report false measurements, and switching never compromises safety. In a local-area network, Taj commits 21% to 288% more transactions than fixed combinations. In a wide-area network, where all combinations achieve comparable throughput, Taj reduces the latency of the best fixed combination by 50%.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "BFT",
+        "选主",
+        "共识",
+        "拜占庭"
+      ],
+      "url": "https://arxiv.org/abs/2612.27553",
+      "pdf": "https://arxiv.org/pdf/2612.27553.pdf"
+    },
+    {
+      "id": "2612.28332",
+      "title": "A Semantic Taxonomy of Code-Comment Inconsistencies in Smart Contracts",
+      "authors": [
+        "Ermanno Francesco Sannini",
+        "Francesco Salzano",
+        "Fiorella Zampetti",
+        "Simone Scalabrino",
+        "Rocco Oliveto",
+        "Remo Pareschi",
+        "Corrado Aaron Visaggio",
+        "Andrea Di Sorbo"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "不用大模型，整理智能合约代码与注释不一致的分类，对象是 Solidity 合约。",
+      "abstract": "在不可变的区块链环境里，智能合约文档和代码一样关键。代码与注释不一致会留下盲区，让开发者理解错，还可能掩盖漏洞。已有分类多针对传统软件、文档合规或主动承认的技术债；合约检测工具又多盯着文件头注释，行内注释的语义错位研究很少。本文对 Solidity 的代码-注释不一致做经验研究，关注注释会让人对可执行代码形成错误心智模型的情形。作者对活跃以太坊合约中的函数-注释对做开放式卡片分类，再用另一批样本检查理论饱和，得到面向该领域的分类：四个维度、10 个大类、14 个子类。分类同时覆盖头注释和行内注释，两类的不一致分布不同。作者把它与五个已有分类对照，并向 16 名合约从业者和研究者做问卷，评估清晰度、有用性和表达力，同时收集各类别的负面后果，并分析经验的作用。结果为合约上语义感知的不一致检测工具提供经验基础。",
+      "abstractEn": "In immutable blockchain environments, accurate smart contract documentation is as critical as flawless code. Code-Comment Inconsistencies (CCIs) create dangerous blind spots, driving developer misunderstanding and potentially masking hidden vulnerabilities. However, existing CCI taxonomies focus on traditional software, documentation compliance, or self-admitted technical debt, while smart contract detection tools mostly target header comments, leaving semantic mismatches in inline comments largely unexplored. To address this gap, we present an empirical study of Solidity CCIs, i.e., instances where comments induce erroneous mental models of the executable code. Through an open card sorting procedure on a sample of function-comment pairs from active Ethereum contracts, and a further sample used to check theoretical saturation, we derived a domain-specific CCI taxonomy organized into four dimensions, 10 categories, and 14 sub-categories. The taxonomy applies to both header and inline comments, which exhibit different distributions of inconsistencies. We compared the taxonomy against five existing taxonomies, and qualitatively assessed its clarity, usefulness, and expressiveness through a survey with 16 smart contract practitioners and researchers, also collecting the negative effects they associate with each category and analyzing the role of their experience. Our results provide an empirical foundation for semantic-aware CCI detection tools in smart contracts.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "智能合约",
+        "注释不一致",
+        "Solidity",
+        "经验研究"
+      ],
+      "url": "https://arxiv.org/abs/2612.28332",
+      "pdf": "https://arxiv.org/pdf/2612.28332.pdf"
+    }
+  ]
+}
