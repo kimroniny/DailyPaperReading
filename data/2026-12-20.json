@@ -1,0 +1,232 @@
+{
+  "date": "2026-12-20",
+  "papers": [
+    {
+      "id": "10.1109-tdsc.2026.3763747",
+      "title": "FlowContrast: A Contrastive Learning Framework for Ethereum RPC Transactions Deanonymization via Traffic Flow",
+      "authors": [
+        "Yifan Wang",
+        "Zijian Zhang",
+        "Cong Wu",
+        "Yebo Feng",
+        "Ye Liu",
+        "Shuyu Ji",
+        "Liehuang Zhu"
+      ],
+      "year": 2026,
+      "venue": "TDSC",
+      "abstractOneWord": "不用大模型，用对比学习从以太坊 RPC 流量侧做交易去匿名，对象是 Ethereum JSON-RPC 流量。",
+      "abstract": "以太坊节点通过 JSON-RPC 处理交易时，流量侧特征可能把交易和身份对应起来。本文提出 FlowContrast，用对比学习框架，从以太坊 RPC 交易流量中做去匿名。公开页面上读不到英文摘要，中文摘要只根据标题概括，不补充未公开的实验数字。",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "去匿名",
+        "RPC 流量",
+        "以太坊",
+        "对比学习"
+      ],
+      "url": "https://doi.org/10.1109/tdsc.2026.3763747",
+      "pdf": "https://doi.org/10.1109/tdsc.2026.3763747"
+    },
+    {
+      "id": "2612.22221",
+      "title": "CoHiKer++: Towards End-to-End Linux Kernel Fault Repair",
+      "authors": [
+        "Dong Wang",
+        "Yesong Pang",
+        "Haichi Wang",
+        "Yingquan Zhao",
+        "Mei Yu",
+        "Junjie Chen"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用 LLM 多智能体修 Linux 内核故障，对象是 syzbot/KGYM 内核崩溃。",
+      "abstract": "自动修 Linux 内核很难：定位到出错代码，并不等于能生成正确补丁。已有工作大多把定位和修复拆开，定位得到的根因证据用不上。作者此前提出 CoHiKer，用通过与失败执行的对比推理来定位故障代码及其原因，但停在定位，没有把证据变成可执行修复。本文提出 CoHiKer++，把它扩成端到端的内核故障修复框架。方法引入两类知识库，分别保存历史修复策略和可复用的代码改写；再由多智能体流程根据定位证据构造修复假设、生成候选补丁，并用验证反馈反复改。作者在扩展后的 Linux 内核缺陷数据集上评估：文件级和函数级 Top@1 分别比最强定位基线高 4.42% 和 26.21%；修复率比 Agentless 高 77.78%，补丁正确性比 SWE-agent 高 144.83%。本文是 ICSE 2026 论文 CoHiKer 的扩展，实验从定位做到修复。",
+      "abstractEn": "Automated Linux kernel repair remains challenging because identifying faulty code does not directly translate into generating correct patches. Existing approaches largely address fault localization and repair separately, leaving valuable root-cause evidence underutilized. To improve fault localization, we previously proposed CoHiKer, which leverages contrastive reasoning over passing and failing executions to identify faulty code and its underlying causes. However, it stops at localization without translating such evidence into executable repairs. To bridge this gap, we propose CoHiKer++, extending CoHiKer into an end-to-end Linux kernel fault repair framework. It introduces two complementary knowledge bases capturing historical repair strategies and reusable code transformations. Building on these knowledge sources, a multi-agent workflow leverages localization evidence to construct repair hypotheses and generate candidate patches, iteratively refining them through validation feedback. We evaluate CoHiKer++ on an extended Linux kernel bug dataset. Experimental results show that CoHiKer++ outperforms the strongest localization baselines by 4.42% and 26.21% in file- and method-level Top@1 accuracy, respectively. More importantly, it improves repair rate by 77.78% over Agentless and patch correctness by 144.83% over SWE-agent, demonstrating the effectiveness of integrating fault localization evidence with knowledge-guided automated repair.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "修订",
+        "内核修复",
+        "多智能体",
+        "syzbot"
+      ],
+      "url": "https://arxiv.org/abs/2612.22221",
+      "pdf": "https://arxiv.org/pdf/2612.22221"
+    },
+    {
+      "id": "2612.25269",
+      "title": "Legate: Trust-Boundary Conformance Testing for AI-Integrated Software",
+      "authors": [
+        "Debjyoti Paul"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用编程智能体重建信任边界图，对照 OWASP/NIST 做符合性测试，对象是接入大模型的软件系统。",
+      "abstract": "大模型正被接到高风险、面向公众的软件里，监管方写了政策，却很难按同样标准落实和核验。本文提出 Legate，由专家驱动、只出报告的测试框架：把接入大模型的系统（从单次模型调用到自主智能体）重建成信任边界图，再按政策给这张图做认证。框架分五层：标出不受信内容或特权进入系统的安全边界；由编程智能体从设计或代码编成有向信任边界图，并对说不清的部件做反思分析和按严重程度排序的未知项；把 OWASP（LLM 与 Agentic Top 10）和 NIST AI RMF 的控制项译成图上可机检的谓词；调度 garak、promptfoo、AgentDojo 和静态扫描器当这些谓词的证据，而不是重写这些工具；最后给出明确覆盖范围的符合性证明，说不清的部分会拉低覆盖分，不会被悄悄判过。作者给出形式模型，证明证明是可靠的（不会在未评估边界上给出通过）、严重程度随盲区所挡权限单调、监测点放置可用子模最大化做到 (1-1/e) 近似。文中给出基准规格，并在政府公众服务助手上演示流水线；完整基准研究尚未发表。",
+      "abstractEn": "AI is being integrated into high-stakes, citizen-facing software faster than it can be assured, and the governments regulating it write policy they can neither implement nor verify at scale. We present Legate, an expert-driven, report-only harness that assesses an AI-integrated system -- from a single model call to an autonomous agent -- by reconstructing it as a trust-boundary graph and certifying that graph against policy. Legate has five layers. It identifies the security boundaries where untrusted content or privileged authority crosses into the system; compiles them into a directed trust-boundary graph, derived from design and/or code by a coding agent, with reflexion analysis and severity-ranked unknowns for under-specified components; translates controls from OWASP (the LLM and Agentic Top 10) and NIST (the AI RMF) into machine-checkable predicates over the graph; orchestrates existing tools -- garak, promptfoo, AgentDojo, static scanners -- as witnesses for those predicates rather than reimplementing them; and emits a conformance attestation explicit about coverage, so under-specified parts lower a coverage score and are never silently passed. We give a formal model and prove the attestation is sound -- it never issues a passing verdict that conceals an unassessed boundary -- that its severity ranking is monotone in the authority a blind spot gates, and that monitor placement admits a (1-1/e) approximation via submodular maximization. We specify a benchmark (graph fidelity, detection, orchestration lift, and coverage honesty under partial input) against single-tool baselines, demonstrate the pipeline on a government citizen-services assistant, and report a first measured instantiation of the detection claim across five model families that grounds the model transmission probability in real compliance data. The full benchmark study is forthcoming.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "信任边界",
+        "符合性测试",
+        "编程智能体",
+        "OWASP"
+      ],
+      "url": "https://arxiv.org/abs/2612.25269",
+      "pdf": "https://arxiv.org/pdf/2612.25269"
+    },
+    {
+      "id": "2612.23106",
+      "title": "Would It Say That About Any System? Swap Tests Expose Generic Credit in LLM Threat-Model Evaluation",
+      "authors": [
+        "Samrudh Vandakudari",
+        "Pranav Aggarwal"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用替换测试检查大模型威胁建模是否只是套用通用威胁，对象是系统威胁模型。",
+      "abstract": "大模型威胁建模工具通常用覆盖率打分：模型复现了专家威胁列表的多大比例，由大模型评审来判。覆盖率分不出这份威胁模型是针对这个系统写的，还是换任何系统都说得通。本文在已有基准 ACSE-Eval 上加了三项低成本对照：替换测试（拿另一套系统的专家列表来给输出打分）、一份 20 条通用 STRIDE 云威胁清单（按模型同样打分），以及两份不依赖模型的组件模板（把现成威胁贴到系统自己的组件上）。宽松覆盖率（对常见做法的近似）并不能稳定地把这份清单和九个前沿及开源权重模型分开：一个评审把它排在十个里第一，另一个排第八。在严格、感知组件的评审下（用近似干扰项做过校验，与人工标注中等一致，kappa 0.44–0.57），在 20 个试点系统上，每个模型经替换折扣后的特异性都比清单高 0.43 到 0.68。只点名系统组件的列表已经能拿到大部分这个差距。作者发布代码、数据、人工标注和全部生成结果。",
+      "abstractEn": "LLM threat-modelling tools are usually scored by coverage: the fraction of an expert's threat list that the model reproduces, as decided by an LLM judge. Coverage cannot tell a threat model written for this system from one that would fit any system. We add three cheap controls to an existing benchmark, ACSE-Eval: a swap test, which scores each output against a different system's expert list; a fixed checklist of 20 generic STRIDE cloud threats, scored like a model; and two model-free component templates that attach canned threats to the system's own components. Lenient coverage, our approximation of common practice, does not reliably separate the checklist from nine frontier and open-weight models: one judge ranks it first of ten, another eighth. Under a strict, component-aware judge, validated on near-miss decoys and in moderate agreement with adjudicated human labels (kappa 0.44-0.57), every model's swap-discounted specificity beats the checklist's by +0.43 to +0.68 on 20 pilot systems. Lists that only name the system's components reach most of that margin: on all 100 systems, models beat the better template by +0.11 to +0.24 and, at an equal 20-threat cap, the strongest single model-free list each judge scored by +0.11 to +0.17 and +0.11 to +0.21, every CI above zero. About one expert threat in ten is reached by a model but by none of eight model-free lists pooled (about 135 threats per system), an upper bound on what such lists leave; on the pilot, about half of what models add beyond the checklist and templates is also reached from the system's name alone. On ten CNCF projects, the margin over a component-named cloud-native checklist, not written blind, is not significant after correction. Judges rank models differently, so specificity should test models against baselines, not rank them. We release code, data, human labels and all generations.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "威胁建模",
+        "评测污染",
+        "STRIDE",
+        "LLM 评审"
+      ],
+      "url": "https://arxiv.org/abs/2612.23106",
+      "pdf": "https://arxiv.org/pdf/2612.23106"
+    },
+    {
+      "id": "2026-3380",
+      "title": "QRMVL: Bounded-State Hash-Based Signatures for Bitcoin with a Stateless Fallback",
+      "authors": [
+        "Eunji (Karin) Lee"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "不用大模型，给比特币钱包设计有状态哈希签名加无状态回退，对象是 Bitcoin 钱包。",
+      "abstract": "哈希签名假设更少，适合替换比特币的 Schnorr，但标准化的无状态方案 SLH-DSA 签名至少 7856 字节。有状态的 LMS 小树签名小 3 到 10 倍，代价是一次性密钥用两次就会被攻破。本文问：比特币钱包能不能安全使用有状态签名。草稿 BIP 363 的 SHRINCS 也是有状态加回退，其安全分析假定状态管理正确。作者先说明一个自然想法不安全：用被花费的 outpoint 推导一次性密钥下标。手续费替换（RBF）会给同一 outpoint 再签一次，下标会在生日界上碰撞；从已确认历史重建计数器也会少计，因为被替换交易带着从未上链的签名，链不能当签名者的计数器。一次复用后伪造成功的中位代价降到 2^27 到 2^61 次哈希，取决于参数。接着提出 QRMVL：每个输出承诺一棵两叶脚本树，小 LMS 树（32 个一次性密钥）用于日常花费，SLH-DSA 叶作无状态回退，只用标准化方案。四条钱包状态纪律（签名前预留、永不重签、每次签名用新的一次性密钥、从备份恢复后只用无状态）在明确假设下保证没有一次性密钥签两个摘要。用基于游戏的归约证明输出不可伪造性来自 LMS 和 SLH-DSA 的 EUF-CMA、SHA-256 抗碰撞以及钱包密钥派生的伪随机性。LMS-SHA256/192-H5-W4 下一笔输入约 408 vB，大约是 SLH-DSA-SHA2-128s 的五分之一。",
+      "abstractEn": "Hash-based signatures rest on fewer assumptions than any other post-quantum signature family, which makes them a natural replacement for Bitcoin's Schnorr signatures, but the standardized stateless scheme SLH-DSA produces signatures of 7,856 bytes or more. Stateful LMS signatures with small trees are 3–10× smaller, at the price that a one-time key used twice is compromised. We ask whether Bitcoin wallets can use stateful signatures safely. The same question arises for SHRINCS (draft BIP 363), a purpose-built scheme of the same stateful-plus-fallback shape whose security analysis assumes correct state management. We first show that a natural idea, deriving the one-time key index from the spent outpoint, is insecure: a fee replacement (RBF) re-signs the same outpoint, and indices collide by the birthday bound. For the same reason a counter rebuilt from confirmed history undercounts: replaced transactions carry signatures that never confirm, so the chain is not the signer's counter. We compute the exact success probability of a forgery after one such reuse and find that its median cost falls to between 2^27 and 2^61 hash evaluations, depending on parameters. We then present QRMVL, in which every output commits to a two-leaf script tree: a small LMS tree (32 one-time keys) for ordinary spends and an SLH-DSA leaf as a stateless fallback. It uses standardized schemes only and needs no new signature scheme or key format. A four-rule wallet state discipline (reserve before signing, never re-sign, a fresh one-time key per signature, stateless-only after any restore from backup) guarantees, under explicit assumptions, that no one-time key signs two digests, while keys created after a restore sign statefully again. We prove, by a game-based reduction, that output unforgeability follows from the EUF-CMA security of LMS and SLH-DSA, the collision resistance of SHA-256 and the pseudorandomness of the wallet's key derivation. With LMS-SHA256/192-H5-W4 an input costs 408 vB, about 5× less than an SLH-DSA-SHA2-128s input, at an upper-bound validation cost per witness byte comparable to SLH-DSA; the signature is about 2.5× the size of the smallest SHRINCS stateful signature, the price of standardized schemes. Every number is reproduced by a public script and a reference implementation that matches the RFC 8554 test vectors.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "哈希签名",
+        "钱包状态",
+        "后量子",
+        "Bitcoin"
+      ],
+      "url": "https://eprint.iacr.org/2026/3380",
+      "pdf": "https://eprint.iacr.org/2026/3380.pdf"
+    },
+    {
+      "id": "2026-3387",
+      "title": "Rich Preprocessing for MPC-in-the-Head: Practical Mixed-Domain Proofs with Applications to Post-Quantum Bitcoin Custody",
+      "authors": [
+        "Yehuda Lindell",
+        "Gil Segev"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "不用大模型，用 MPCitH 证明持有比特币私钥且不泄露公钥，对象是休眠比特币地址托管。",
+      "abstract": "MPC-in-the-head（MPCitH）是高效零知识证明的一条主线。Katz、Kolesnikov 和 Wang（CCS 2018）给布尔电路加上预处理，显著提高了布尔域上的具体效率。本文把带预处理的 MPCitH 扩到布尔域之外，提出面向混合域计算的丰富预处理，可同时在域、椭圆曲线和布尔电路上运算。在保住后量子姿态的前提下，作者给出域运算、算术与布尔表示转换、以及椭圆曲线运算的若干具体高效协议，从而不必把椭圆曲线算术嵌进大型布尔电路或非本地域。应用是降低休眠比特币地址在审计和密钥备份时的量子风险：这些地址的公钥尚未暴露，常规所有权证明或备份核验会泄露公钥，使资金面对量子攻击者。作者构造实用的非交互证明：证明知道对应某比特币地址的私钥，但不泄露公钥；并构造可公开验证的私钥加密，使备份正确性可核验且不暴露公钥。还构造了相对比特币地址的 ECDSA 签名知识证明，同样不泄露公钥。实现表明链下性能可用，计算时间和证明大小可配置权衡。",
+      "abstractEn": "MPC-in-the-head (MPCitH), introduced by Ishai, Kushilevitz, Ostrovsky and Sahai (STOC '07), is a central paradigm for efficient zero-knowledge proofs. Katz, Kolesnikov, and Wang (CCS '18) extended the paradigm to support preprocessing for Boolean circuits, significantly improving its concrete efficiency in the Boolean domain. In this work we extend MPCitH with preprocessing beyond the Boolean domain, introducing rich preprocessing for mixed-domain computations that may simultaneously operate over fields, elliptic curves, and Boolean circuits. Preserving the paradigm's post-quantum posture, we present a variety of concretely efficient protocols for field arithmetic, conversions between arithmetic and Boolean representations, and elliptic-curve operations. Together, our protocols support expressive statements combining algebraic and Boolean computations without embedding elliptic-curve arithmetic into large Boolean circuits or non-native fields. We apply our techniques to mitigating quantum risk in the auditing and key backup of dormant Bitcoin addresses whose public keys have not been revealed. Conventional mechanisms for proving ownership or verifying key backups reveal the public key, thereby making the corresponding funds vulnerable to a quantum attacker. We construct a practical non-interactive proof of knowledge of a private key corresponding to a Bitcoin address without revealing the corresponding public key. We additionally construct publicly verifiable encryption of the corresponding private key, enabling the correctness of a backup to be verified without revealing the public key. To further demonstrate the expressiveness of our techniques, we construct a practical non-interactive proof of knowledge of an ECDSA signature relative to Bitcoin addresses without revealing the corresponding public key. Our implementation demonstrates practical off-chain performance with configurable tradeoffs between computation time and proof size.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "MPCitH",
+        "零知识",
+        "比特币托管",
+        "后量子"
+      ],
+      "url": "https://eprint.iacr.org/2026/3387",
+      "pdf": "https://eprint.iacr.org/2026/3387.pdf"
+    },
+    {
+      "id": "2026-3358",
+      "title": "COSMIX: Efficient Controlled OverSight for Blockchain Mixers",
+      "authors": [
+        "Qi Liu",
+        "Lizheng Wang",
+        "Yuncong Hu",
+        "Kang Yang",
+        "Yu Yu"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "不用大模型，给混币器做可控监管审计，对象是区块链 mixer。",
+      "abstract": "混币器是隐私支付的基础设施，不可链接性也会掩护非法资金。AuditPay（CCS 2026）提出可控监管：只有涉及预先承诺的一组被监控地址时，审计者才能把混币交易关联起来。其选择性加密按地址派生公钥加密提款关联数据，审计者仅在交易碰到被监控地址时才能解密。但每个被监控地址都要独立密钥，审计隐藏存款人的一笔提款时必须扫全部监控密钥；监控集每次更新还要做很重的周期预处理。本文提出 COSMIX，建立在新的单密钥选择性加密（SSSE）上：所有被监控地址的公钥由一把密钥派生，审计者一次解密即可打开被监控提款，不必扫密钥，监控集更新从数小时降到数秒，未被监控的交易仍不可链接。经典实例基于 DDH，并向 MLWE 的后量子方向做了扩展。在 8K–64K 向量项上相对 AuditPay：生成审计向量 11.1–57.5 秒（快 15–1246 倍），在线审计平均 5.1 毫秒；两端都未被监控时，在线审计比全量扫密钥快 37604–296788 倍。客户端相对 AuditPay，每对存取的链上 gas 降 19.3%，链下证明时间只多 9.9–12.1%。",
+      "abstractEn": "Blockchain mixers are foundational infrastructure for private payments, yet their unlinkability also shelters illicit fund flows. To reconcile user privacy with regulatory accountability, AuditPay (CCS'26) recently introduced controlled oversight, allowing an auditor to link mixer transactions only when they involve a hidden, precommitted set of monitored addresses. Technically, AuditPay relies on a selective encryption mechanism in which users encrypt withdrawal linkage data under address-derived public keys, allowing the auditor to decrypt only when the transaction touches a monitored address. However, their design inherently requires an independent secret key for each monitored address, forcing the auditor to scan all monitored keys to audit a single withdrawal from a hidden depositor. Furthermore, maintaining this hidden oversight incurs substantial epoch-level preprocessing upon each monitored-set update. We present COSMIX, an efficient controlled-oversight mixer built on our new single-secret selective encryption (SSSE) scheme. Whereas AuditPay requires a separate secret key for each monitored address, SSSE derives the public keys of all monitored addresses from a single secret key. The auditor can open any monitored withdrawal with a single decryption and no key scanning, and update the monitored set in seconds rather than hours, while unmonitored transactions remain unlinkable. We instantiate COSMIX in the classical setting from Decisional Diffie-Hellman (DDH), with an extension toward the post-quantum setting via Module Learning With Errors (MLWE). We implemented COSMIX and evaluated it against AuditPay across 8K–64K vector entries. COSMIX generates audit vectors in 11.1–57.5 s (15–1,246× faster than AuditPay) and averages 5.1 ms per online audit after 9.05–10.20 ms of initial preprocessing. When neither endpoint is monitored, online auditing is 37,604–296,788× faster than AuditPay's full key scan. On the client side, compared to AuditPay, our COSMIX reduces the total on-chain gas per deposit-withdrawal pair by 19.3% while incurring only 9.9–12.1% off-chain proving-time overhead.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "混币器",
+        "可控监管",
+        "选择性加密",
+        "AuditPay"
+      ],
+      "url": "https://eprint.iacr.org/2026/3358",
+      "pdf": "https://eprint.iacr.org/2026/3358.pdf"
+    },
+    {
+      "id": "2026-3397",
+      "title": "Improving Confidential Transfers for Multi-Purpose Tokens on the XRP Ledger: Unified and Compact Proofs and Key Rotation",
+      "authors": [
+        "Murat Cenk",
+        "Aanchal Malhotra",
+        "Tess Dore",
+        "Joseph Ayo Akinyele"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "不用大模型，改进 XRP 账本机密代币的证明、抗 DoS 和密钥轮换，对象是 XRPL Confidential MPT。",
+      "abstract": "机密多用途代币（Confidential MPT）在 XRP 账本 XLS-33 多用途代币标准上加上 EC-ElGamal 加密余额和零知识证明，同时保住公开供应量可验证。本文对原设计（Cenk、Malhotra、Akinyele，IEEE Access 2026）做三处改进。第一，把分开的密文相等、金额关联和余额充足 sigma 证明收成统一、紧凑的 AND 组合 sigma 协议；把密文加密随机数兼作 Pedersen 承诺的盲因子，去掉多余的关联证明，Fiat-Shamir 只传挑战和响应标量。ConfidentialMPTSend 的证明材料从 619 字节降到 192 字节（降 69%），密码学载荷从 1703 降到 1276 字节（降 25%）。第二，在 Send 状态转换里做密文再随机化，防止选定密文随机数把接收方收件箱推到不可序列化的群单位元，从而锁死收件箱；复用 Send 证明已算好的 Fiat-Shamir 挑战，不增加交易大小。第三，给出发行方、持有人和审计方的 ElGamal 密钥轮换协议及紧凑零知识证明，补上原设计里密钥泄露或丢失没有补救路径的缺口。全部证明是随机预言机模型下的非交互紧凑 sigma 协议；协议可靠性依赖离散对数假设，加密余额的机密性依赖 DDH。",
+      "abstractEn": "Confidential Multi-Purpose Tokens (Confidential MPTs) extend the XRP Ledger's XLS-33 Multi-Purpose Token standard with EC-ElGamal-encrypted balances and zero-knowledge proofs that preserve public supply verifiability. This paper presents three improvements to the original design (Cenk, Malhotra, Akinyele, IEEE Access, 2026). First, we replace its modular proof constructions that separate sigma proofs for ciphertext equality, amount linkage, and balance sufficiency with unified, compact AND-composed sigma protocols. Reusing ciphertext encryption randomness as the Pedersen commitment blinding factor eliminates a redundant linkage proof entirely, and a compact Fiat-Shamir serialization transmits only challenge and response scalars. These reduce ConfidentialMPTSend's proof material from 619 to 192 bytes, a 69% reduction, and its total cryptographic payload from 1703 to 1276 bytes, a 25% reduction, with smaller compact proofs for ConfidentialMPTConvert (64 bytes), ConfidentialMPTConvertBack (128 bytes) and ConfidentialMPTClawback (64 bytes). Second, we introduce ciphertext re-randomization in the Send state transition to prevent an inbox-locking denial-of-service in which chosen ciphertext randomness could drive a receiver's inbox to the unserializable group identity. This approach reuses the Fiat-Shamir challenge already computed for the Send proof, at no additional transaction size. Third, we present the ElGamal key rotation protocol for issuer, holder, and auditor roles, together with compact zero-knowledge proofs for it, addressing a gap the original design left open: a compromised or lost ElGamal key had no remediation path, unlike XRPL signing keys. The construction spans three new transaction types and nine proof variants of 64 to 224 bytes. All proofs are compact sigma protocols made non-interactive in the random oracle model; soundness of the protocol rests on the discrete logarithm assumption, and confidentiality of encrypted balances on the decisional Diffie-Hellman assumption.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "XRPL",
+        "机密代币",
+        "密钥轮换",
+        "DoS"
+      ],
+      "url": "https://eprint.iacr.org/2026/3397",
+      "pdf": "https://eprint.iacr.org/2026/3397.pdf"
+    },
+    {
+      "id": "2612.26891",
+      "title": "Do Bitcoin Holders Move Quantum-Exposed Coins? Evidence from Key-Level Exposure and Flows, 2009-2026",
+      "authors": [
+        "Saurabh Kumar",
+        "Marisha Sahay"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "不用大模型，按密钥统计比特币量子暴露币是否被转移，对象是公钥已上链的 Bitcoin UTXO。",
+      "abstract": "足够强的量子计算机可以从公钥推出比特币私钥，已经出现在账本上的公钥对应的币会先受影响。已有工作给出快照或地址级序列，但没有把暴露存量的流入流出分开，也没有检验威胁临近时持有人是否把币挪走。本文按草稿标准 BIP 362，给每个输出标暴露高度，按密钥而不是地址匹配，并从 2009 年到 2026 年 11 月按月跟踪暴露存量。计数与另一份独立的密钥级计数相差不超过 0.009%。到 2026 年 11 月 30 日，大部分暴露价值没有移动，存量还在涨：持有 724 万 BTC（占供给 35.96%），高于 2021 年 1 月的 29.0%，主要来自被其他花费就地暴露的重用 SegWit 输出。2024 到 2026 年 12 项预先登记的节点检验里，转到新密钥的增加在多重检验校正后都不显著，休眠的早期 P2PK 几乎从未移动。截稿后核到 2026 年 12 月 13 日，美国政府咨询和开发者表态之后，暴露存量减少 878277 BTC，落到 636 万 BTC（31.59%）。至少 100 BTC 的输出和重用的哈希格式各贡献了该降幅的 92.2%，而 98.8% 的 P2PK 仍未花费。停止地址重用就能在不软分叉的情况下削掉当前大部分暴露，但仍有约三分之一供给留在休眠币里。",
+      "abstractEn": "A large quantum computer could derive a Bitcoin private key from its public key, and coins whose key is already on the ledger would be the first at risk. Counts of those coins exist as snapshots and address-level series, but none separates the flows into and out of the exposed stock or tests whether holders moved as the threat drew closer. We assign every output an exposure height under the draft standard BIP 362, matching keys rather than addresses, and follow the exposed stock month by month from 2009 to November 2026. Our count is within 0.009% of an independent key-level count. Through 30 November 2026, most exposed value had not moved, and the stock was growing. It held 7.24 million BTC (35.96% of supply), up from 29.0% in January 2021, mostly in reused SegWit outputs exposed in place by other spends. Across 12 pre-registered milestone tests from 2024 to 2026, no increase in moves to fresh keys survives multiple-testing correction, and dormant early P2PK coins almost never moved. In a post-cut check through 13 December 2026, after a U.S. government advisory and developer statements, the exposed stock fell by 878,277 BTC to 6.36 million BTC (31.59%). Outputs of at least 100 BTC (92.2% of that drop) and reused hash-based formats (92.2%) drove the decline, while 98.8% of P2PK stayed unspent. Stopping address reuse shrinks most current exposure without a soft fork, yet roughly a third of supply stays in dormant coins.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "量子暴露",
+        "密钥轮换",
+        "UTXO",
+        "BIP 362"
+      ],
+      "url": "https://arxiv.org/abs/2612.26891",
+      "pdf": "https://arxiv.org/pdf/2612.26891"
+    }
+  ]
+}
