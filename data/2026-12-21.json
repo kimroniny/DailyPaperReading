@@ -1,0 +1,235 @@
+{
+  "date": "2026-12-21",
+  "papers": [
+    {
+      "id": "10.1145-3815184",
+      "title": "TaskFlow: LLMs for Android Taint Specification",
+      "authors": [
+        "Marco Alecci",
+        "Jordan Samhi",
+        "Marc Miltenberger",
+        "Steven Arzt",
+        "Tegawendé F. Bissyandé",
+        "Jacques Klein"
+      ],
+      "year": 2026,
+      "venue": "TOSEM",
+      "abstractOneWord": "用 LLM 按分析目标生成 Android 污点分析的 SOURCE/SINK 列表，对象是 Android API。",
+      "abstract": "污点分析常用来跟踪 Android 应用里的数据流。关键一步是判断哪些方法是 SOURCE（数据从哪来）和 SINK（数据可能在哪暴露）。现有做法主要有两类：手工列表容易不全、很快过时；自动化方法能规模化，但会过近似、误报多，难点在于如何定义什么算 SOURCE。SINK 一般更好认，因为对应明确的暴露点；SOURCE 很难给出通用标准。例如 isMicrophoneMute() 通常不算 SOURCE，但在特定场景下可能涉及隐私。这种上下文依赖说明静态通用 SOURCE 列表不够。本文提出 TaskFlow，用大模型按具体分析目标生成任务相关的 SOURCE（或 SINK）方法列表。它根据 API 语义和上下文用法来推理，从而减轻过宽列表带来的噪声，让污点分析更准，也补上手工列表的缺口。",
+      "abstractEn": "Taint analysis is a widely used technique to analyze Android apps, enabling the tracking of dataflow within an app. A key step consists in identifying which methods act as SOURCEs (i.e., where a data of interest originates) and SINKs (where data might be exposed). Existing approaches typically fall into two categories: ① Handcrafted lists, which suffer from incompleteness and quickly become outdated; and ② Automated techniques, which, although scalable, over-approximate and produce many false positives, primarily due to the challenge of defining what qualifies as a SOURCE . While identifying SINK s is generally more straightforward (as they correspond to explicit exposure points), defining a universal criterion for what constitutes a SOURCE remains inherently challenging. For example, isMicrophoneMute() may not typically be considered a SOURCE , yet in specific contexts it could represent a significant privacy concern. This context dependence highlights the limitations of static, generic lists of SOURCE methods. We present TaskFlow , a novel LLM-driven framework for generating task-specific lists of SOURCE (or SINK ) methods aligned with specific analysis goals. By reasoning over API semantics and contextual usage, TaskFlow ① mitigates the noise commonly introduced by overly broad lists, leading to more precise taint analyses; and ② addresses the incompleteness of manual approaches.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "污点分析",
+        "Android",
+        "LLM",
+        "SOURCE/SINK"
+      ],
+      "url": "https://doi.org/10.1145/3815184",
+      "pdf": "https://doi.org/10.1145/3815184"
+    },
+    {
+      "id": "10.1145-3806397",
+      "title": "As Long As I See It—OSVHunter: Understanding and Detecting Open-Secret Vulnerabilities in Smart Contracts",
+      "authors": [
+        "Songyan Ji",
+        "Jin Wu",
+        "Wei Zhang",
+        "Ming Han",
+        "Limin Ma",
+        "Jian Dong"
+      ],
+      "year": 2026,
+      "venue": "TOSEM",
+      "abstractOneWord": "不用大模型，形式化并检测智能合约里的公开秘密类漏洞，对象是 Ethereum 合约。",
+      "abstract": "本文关注公开秘密类漏洞（OSV）：攻击者利用区块链天然透明，从合约里公开可见的信息发出能赚钱的交易，同时不违反合约业务逻辑。这类漏洞很难检。据作者所知，此前没有工作系统讨论 OSV。本文给出 OSV 的形式化定义，并提出 OSVHunter，据称是首个专门检测智能合约 OSV 的工具。检测结果显示，真实合约里这类漏洞并不少见，有的甚至藏在很热门的以太坊合约中，单个合约估值超过五十万美元。漏洞出现在金融、游戏、博彩等场景。作者希望引起社区对 OSV 的重视，并为后续研究打下基础。",
+      "abstractEn": "This article centers on open-secret vulnerabilities (OSVs), a kind of smart contract vulnerability that allows attackers to exploit the natural transparency feature of blockchains to gain illegal monetary profits from problematic smart contracts. Attackers can easily launch OSV attacks by leveraging publicly visible information from a smart contract to issue a profitable transaction without violating its business logic. This poses significant challenges in detecting OSVs. Despite the severe impacts of OSVs, there is no prior research work that systematically discusses OSVs (to the best of our knowledge). To fill this knowledge gap, this article presents a formal definition of OSVs, and OSVHunter, the first-ever tool aiming to detect OSVs in smart contracts. The detection results show that OSVs are prevalent in real-world smart contracts. Some of these vulnerabilities are even concealed within highly popular Ethereum contracts, with individual contract valuations exceeding five hundred thousand U.S. dollars. These vulnerabilities appear in finance, gaming, gambling, and so on. We hope this article can arouse our community’s attention to the significance of OSVs and lay the technical foundation for future research.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "智能合约",
+        "公开秘密漏洞",
+        "以太坊",
+        "漏洞检测"
+      ],
+      "url": "https://doi.org/10.1145/3806397",
+      "pdf": "https://doi.org/10.1145/3806397"
+    },
+    {
+      "id": "10.1145-3809489",
+      "title": "Bytecode Obfuscation for Smart Contracts via Structural and Semantic Perturbation",
+      "authors": [
+        "Pengcheng Zhang",
+        "Xiao Wang",
+        "Yanxiang Tong",
+        "Hai Dong",
+        "Yan Xiao",
+        "Shunhui Ji"
+      ],
+      "year": 2026,
+      "venue": "TOSEM",
+      "abstractOneWord": "不用大模型，从结构和语义扰动 Solidity 字节码做混淆，对象是智能合约字节码。",
+      "abstract": "智能合约对区块链很关键，但面临安全问题，漏洞可能导致资金损失、削弱信任。代码混淆常被用来对抗逆向、加强合约保护。现有方法有三个主要问题：现有字节码混淆多针对传统语言，不能直接用在 Solidity 上；对先进反编译工具的抵抗有限；往往带来很高的 gas 消耗。本文提出 BOSC，从结构和语义两方面组合四种混淆策略。结构扰动采用并改进不完整指令混淆和虚假分支混淆；语义扰动改进并采用指令重排混淆和花指令混淆。实验显示，BOSC 把反编译失败率从 6.06% 提到 96.4%，圈复杂度提高 81.83%，对自动化攻击的保护更强。额外 gas 约为 1792 gwei，约合 0.33869 美元，在混淆效果和开销之间做了折中。",
+      "abstractEn": "Smart contracts are critical to blockchain but face significant security challenges, where potential vulnerabilities can lead to financial losses and undermine system trustworthiness. Code obfuscation has emerged as a crucial technique for countering reverse engineering and enhancing contract security. However, existing methods suffer from three major limitations: (1) current bytecode obfuscation methods are primarily designed for traditional programming languages and cannot be directly applied to Solidity; (2) these methods exhibit limited resistance against advanced decompilation tools; and (3) they often result in high gas consumption. To this end, we propose BOSC , a novel bytecode obfuscation method that integrates four obfuscation strategies from both structural and semantic perspectives to enhance obfuscation effectiveness. Specifically, in structural perturbation, we adopt and refine incomplete instruction obfuscation and false branch obfuscation, while in semantic perturbation, we improve and employ instruction reordering obfuscation and flower instruction obfuscation. Experimental results demonstrate that BOSC significantly increases the decompilation failure rate from 6.06% to 96.4%, and raises cyclomatic complexity by 81.83%, providing robust protection against automated attacks. This improvement incurs only a modest additional gas cost of 1,792 gwei , which translates to an approximate expense of 0.33869 USD , thereby achieving a balance between obfuscation effectiveness and economic efficiency.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "字节码混淆",
+        "智能合约",
+        "Solidity",
+        "反编译"
+      ],
+      "url": "https://doi.org/10.1145/3809489",
+      "pdf": "https://doi.org/10.1145/3809489"
+    },
+    {
+      "id": "2612.30962",
+      "title": "Which Function First? Evaluating Code LLMs for Pre-Confirmation Security Review Prioritisation",
+      "authors": [
+        "Radowanul Haque",
+        "Aftab Ali",
+        "Sally McClean",
+        "Naveed Khan"
+      ],
+      "year": 2026,
+      "venue": "ICSE 2027",
+      "abstractOneWord": "用代码大模型给未确认漏洞函数排安全审查优先级，对象是 C 语言函数。",
+      "abstract": "代码大模型能标出源代码里可能的漏洞，但回答不了审查里的实际问题：尚未确认的函数该先看哪一个。审查紧急程度还取决于攻击者能否触达、访问约束和潜在后果，不只是能不能认出漏洞。本文考察：在漏洞确认之前，仅凭代码和运行上下文，互不依赖的代码大模型判断能否排出对紧急程度敏感的审查队列。作者构造了 120 对经过技术核验的 C 语言漏洞/补丁函数，并给出临时的、有 AI 辅助的紧急程度等级；在只看代码和代码加上下文两种条件下评估四个代码大模型，并与随机和 Flawfinder 对照。在 10% 预算下，Claude 把漏洞变体放进全部 24 个只看代码的初始审查位置。但在对这 120 个已知漏洞函数的事后排序里，其考虑并列后的紧急程度 NDCG@10% 为 0.320，随机期望是 0.388。校正多重比较后，条件紧急程度置换检验没有统计显著的正向对齐。上下文效应随模型而变，统计上也不确定，并列分数还会影响靠前的排序。这些初步结果说明，需要面向排序的大模型方法，并独立核验审查紧急程度判断。",
+      "abstractEn": "Code LLMs can identify potential source-code vulnerabilities, but this does not answer a practical security-review question: which unconfirmed function should be inspected first? Unlike vulnerability recognition, review urgency also depends on attacker reachability, access constraints, and potential consequences. We investigate whether independent code-LLM judgements can induce urgency-sensitive review queues from code and operational context available before vulnerability confirmation. We construct 120 technically validated vulnerable-patched C pairs with provisional, AI-assisted urgency grades, and evaluate four code LLMs under Code-only and Code+Context conditions alongside random and Flawfinder baselines. Claude places vulnerable variants in all 24 initial Code-only review positions at a 10% budget. Yet, in a separate retrospective ranking of the 120 known-vulnerable functions, its tie-averaged urgency NDCG@10% is 0.320, against a random expectation of 0.388. Conditional urgency-permutation tests find no statistically significant positive urgency alignment after correction for multiple comparisons. Context effects are model-dependent and statistically uncertain, while tied scores further affect early ordering. These preliminary findings motivate ranking-native LLM methods and independent validation of review-urgency judgements.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "安全审查",
+        "代码大模型",
+        "漏洞优先级",
+        "C语言"
+      ],
+      "url": "https://arxiv.org/abs/2612.30962",
+      "pdf": "https://arxiv.org/pdf/2612.30962"
+    },
+    {
+      "id": "2612.29935",
+      "title": "Does the LLM Earn Its Place? Benchmark Validity and a Deployable Cascade for LLM-Based CVE Triage",
+      "authors": [
+        "Kazi Samin Mubasshir",
+        "Stanislava Soro",
+        "Yi Fan"
+      ],
+      "year": 2026,
+      "venue": "WAITI 2026 (ACSAC)",
+      "abstractOneWord": "用正则加 LLM 级联给新披露 CVE 做 RCE/SSRF/XXE 分诊，对象是 CVE 描述。",
+      "abstract": "威胁情报团队给新披露的 CVE 分诊时，需要把远程代码执行（RCE）、服务端请求伪造（SSRF）和 XML 外部实体（XXE）这三类常被串起来偷云凭证的披露挑出来。越来越多工作提议用大模型做这一步分类。但现有评估漏了部署流水线真正需要的两件事：词汇基线，以及告诉运维何时升级人工的信号。模型自评置信度未校准、随模型而变，提示里的空白都能改变准确率。本文提出：（1）级联：描述里正则已经点名类别时不用大模型，否则再调用，在 1446 条 CVE 上准确率 0.963，只有 7.3% 条目送进模型，比纯关键词和全部走大模型更好，推理成本很低；（2）可审计的码本标注，用约束规则代替自由分类；（3）对比三种选择性预测信号，发现多次运行的标签一致性是校准最好的升级信号。",
+      "abstractEn": "Cyber-threat-intelligence teams triaging newly disclosed CVEs need to separate remote code execution (RCE), server-side request forgery (SSRF) and XML external entity (XXE) disclosures, the three classes most commonly chained into cloud credential theft. Large language models are increasingly proposed as the classifier for this step. But LLM evaluations skip two things a deployed pipeline actually needs. The first is a lexical baseline and the second is a signal that tells an operator when to escalate. Self-reported model confidence is uncalibrated and model-dependent, and prompt whitespace alone can move accuracy. To solve these problems we propose (i) a cascade that invokes the LLM only when the regex does not name the class in the description, reaching 0.963 accuracy on a 1,446-CVE pool while sending only 7.3% of entries to the model, which beats keyword-only and LLM-on-everything at a very low inference cost; (ii) an auditable codebook-based annotation method that replaces free-form classification with constrained rule application; and (iii) a head-to-head comparison of three selective-prediction signals, finding that label agreement across runs is the best-calibrated escalation signal.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "CVE分诊",
+        "LLM",
+        "级联分类",
+        "威胁情报"
+      ],
+      "url": "https://arxiv.org/abs/2612.29935",
+      "pdf": "https://arxiv.org/pdf/2612.29935"
+    },
+    {
+      "id": "2612.30737",
+      "title": "Towards Achieving Incentive Guarantees for Proof-of-Stake BFT Consensus",
+      "authors": [
+        "Feifan Wang",
+        "Jingfan Yu",
+        "Zhixuan Fang"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "不用大模型，给权益证明 BFT 共识加激励保证，对象是无许可区块链共识副本。",
+      "abstract": "权益证明（PoS）拜占庭容错（BFT）共识已成为无许可区块链的常见范式：权益持有者按权益进入委员会式 BFT。BFT 协议通常假设诚实副本足够多。但在无许可系统里，参与者往往是理性的，会最大化自身效用。参与共识有成本，没有合适激励时，理性副本可能偏离协议。问题是：如何在同时存在理性和拜占庭副本时，为 PoS-BFT 给出形式化激励保证，同时保住安全性和活性。本文建立包含理性和拜占庭副本的博弈模型，效用计入参与奖励、成本和惩罚；并引入信念模型，刻画 BFT 中奈特不确定性下理性副本的期望效用。随后形式化四条激励性质：个体理性、激励相容、激励安全和激励准确。为实现这些性质，作者提出带激励的 PoS-BFT 协议 IC-BFT。分析表明，在合适的激励参数下，IC-BFT 满足这四条性质，并保持安全性和活性。",
+      "abstractEn": "Proof-of-Stake (PoS) Byzantine fault-tolerant (BFT) consensus has become a common paradigm for permissionless blockchains, where stakeholders participate in committee-based BFT consensus according to their stake. BFT protocols typically assume a sufficient fraction of honest replicas. In permissionless systems, however, participants are often rational and seek to maximize their own utilities. Since consensus participation incurs costs, rational replicas may deviate from the protocol without appropriate incentives. This raises the question of how to establish formal incentive guarantees for PoS-BFT consensus while preserving safety and liveness in the presence of both rational and Byzantine replicas. We establish a game-theoretic model for PoS-BFT consensus with rational and Byzantine replicas, where utilities account for participation rewards, costs, and penalties. We introduce a belief model to characterize rational replicas' expected utilities under Knightian uncertainty arising in BFT consensus. We then formalize four desired incentive properties: Individual Rationality, Incentive Compatibility, Incentive Security, and Incentive Accuracy. To achieve these properties, we present IC-BFT, a PoS-BFT consensus protocol with integrated incentive mechanisms. Our analysis shows that, under suitable incentive parameters, IC-BFT satisfies all four incentive properties while preserving safety and liveness.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "PoS",
+        "BFT共识",
+        "激励相容",
+        "理性副本"
+      ],
+      "url": "https://arxiv.org/abs/2612.30737",
+      "pdf": "https://arxiv.org/pdf/2612.30737"
+    },
+    {
+      "id": "2026-3401",
+      "title": "How Much Bitcoin Could a Quantum Computer Steal Without Being Noticed?",
+      "authors": [
+        "Seyyed Mohammad Hassan Halataei"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "不用大模型，估算量子计算机能从早期暴露公钥的比特币里偷走多少而不被发现，对象是早期区块奖励。",
+      "abstract": "大约 170 万枚比特币来自网络前四年的挖矿且从未移动，公钥人人可见；足够大的量子计算机可以算出私钥并拿走。会有人发现吗？这些币的合法持有人偶尔也会醒来，谨慎的窃贼可以混在他们中间。作者把区块链当成检测器，问在最好的统计检验报警之前能拿走多少。证明了一条简单规律：拿走的数量除以合法重新激活率、观察时间和突发因子之积的平方根，就是最好检测器的信噪比；窃贼最好的伪装是模仿真实持有人的大额整数倍转移。随后在截至 2026 年 11 月的前 210000 个区块奖励完整记录上测量这些量。2018 年以来，持有人大约每年移动 104 个这类奖励，呈突发，并与密钥隐藏的对照组同步。因此隐藏窃贼一年大约只能拿走 5700 枚比特币，约占暴露币的千分之三；长期大约每年 2200 枚，要在不被发现的情况下拿走十分之一，需要大半个世纪。记录里目前没有超额，而归于比特币创造者的那些币几乎构成无背景报警。能偷走显著数量的量子计算机，等于自己宣布了存在。",
+      "abstractEn": "About 1.7 million bitcoins, mined in the network's first four years and never moved, are held under public keys that everyone can see; a large quantum computer could compute the private keys and take them. Would anyone notice? The rightful owners of such coins also wake up now and then, and a careful thief could hide among them. We treat the blockchain as a detector and ask how much can be taken before the best statistical test raises an alarm. We prove a simple law: the haul, divided by the square root of the product of the legitimate reactivation rate, the observation time and a burstiness factor, is the signal-to-noise ratio of the best detector, and the thief's best disguise is to imitate the large round-lot movements of real owners. We then measure these quantities on the complete record of the first 210,000 block rewards up to November 2026. Since 2018 owners have moved about 104 such rewards per year, in bursts, and in step with a control group of coins whose keys are hidden. A hidden thief is therefore limited to about 5,700 bitcoins in a year, one third of a percent of the exposed coins, and in the long run to about 2,200 a year, so that removing a tenth of them unnoticed would take most of a century. The record shows no excess so far, and the coins attributed to Bitcoin's creator form an almost background-free alarm. A quantum computer that steals a significant amount announces its own existence.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "比特币",
+        "量子攻击",
+        "暴露公钥",
+        "检测"
+      ],
+      "url": "https://eprint.iacr.org/2026/3401",
+      "pdf": "https://eprint.iacr.org/2026/3401.pdf"
+    },
+    {
+      "id": "2026-3395",
+      "title": "Rollback Protection for Recovery Quorums: Correlated Restores and Single-Key Signature Reductions",
+      "authors": [
+        "Laudza Kusuma"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "不用大模型，分析恢复仲裁在回滚后能否签发冲突证书，对象是门限签名与钱包恢复。",
+      "abstract": "备份可以恢复签名密钥，同时抹掉持有人此前的批准。本文研究：同一决策随后是否能签发两份冲突的恢复证书。对独立签名的门限证书，作者分析一种把挑战密钥嵌进隐藏签名者的归约。其保证取决于该签名者同时属于两个仲裁、保持诚实并记住自己决定的概率。当任意有界签名者集合都可能遗忘时，在全部签名者或受保护签名者中均匀选择，能使这一最坏情况概率最大。相关恢复会改变最优。对不相交分区和受保护记录的固定放置，给出多项式规模线性规划。当除一个分区外都可能被恢复、且没有受保护记录时，加权选择可以比任意子集上最好的均匀选择高出与分区数成线性的倍数。作者还最小化加性保护成本，并表明两种最小成本放置会带来不同的归约损失。",
+      "abstractEn": "A backup can restore a signing key while erasing its owner's previous approval. We study whether two conflicting recovery certificates can then be issued for the same decision. For independently signed threshold certificates, we analyze a reduction that embeds one challenge key at a hidden signer. Its guarantee depends on the probability that this signer belongs to both quorums, stays honest and retains its decision. When any bounded set of signers can forget, a uniform choice among all signers or among protected signers maximizes this worst-case probability. Correlated restores change the optimum. For disjoint zones and a fixed placement of protected records, we give a polynomial-size linear program. When all but one zone may be restored and no records are protected, a weighted choice can outperform the best uniform choice on any subset by a factor linear in the number of zones. We also minimize additive protection cost and show that two minimum-cost placements can give different reduction losses.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "门限签名",
+        "钱包恢复",
+        "回滚",
+        "仲裁"
+      ],
+      "url": "https://eprint.iacr.org/2026/3395",
+      "pdf": "https://eprint.iacr.org/2026/3395.pdf"
+    },
+    {
+      "id": "2612.21773",
+      "title": "Stochastic Threshold Clocks: Quorum Quantiles and Critical Retry Timeouts",
+      "authors": [
+        "Sebastian Müller",
+        "Alexandre Reiffers-Masson"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "不用大模型，用随机阈值时钟刻画 BFT 仲裁形成时间和重试超时，对象是 BFT 共识验证者。",
+      "abstract": "拜占庭容错（BFT）共识用确定性仲裁规则，但仲裁何时形成取决于随机网络延迟和触发重试的超时。本文提出随机阈值时钟（STC）：验证者的时钟在收集到足够多互异的轮次回复时才走一格。STC 由请求日程和每对等回复分布确定。在进入轮次时一次性广播的情况下，仲裁形成是顺序统计量：在 BFT 规模下，全部对等都合格且回复概率 p>2/3 时，走格时间集中在每对等回复分布的分位数上；沉默的拜占庭对等可以迫使验证者等到剩下的每一份回复。随后研究初始超时 θ 和退避因子 b 的重试，b 会放大后续等待区间。重试增加流量，可能让回复更少或更慢。作者在均衡处建模这种反馈，并把有效负载限制在给定请求速率预算内。在连续、有限均值和最小延迟假设下，临界超时定理给出边界 θ_c(b)。低于该超时边界，每个均衡上产生的请求流量都会达到或超过预算；高于它，至少有一个均衡的请求率低于预算。当负载上限超过 m/d_0（m 为对等数，d_0 为最小往返时延）时，给出足以把均衡负载压在上限以下的显式超时界；对周期重试还证明了临界超时的显式下界。作者把预测的仲裁等待时间、请求次数和均衡请求率与基于智能体的仿真对比，并用单向时延测量说明如何按预测的凑齐仲裁时间来选重试超时。",
+      "abstractEn": "Byzantine fault-tolerant (BFT) consensus protocols use deterministic quorum rules, but the time at which a quorum forms is governed by stochastic network delays and by the timeouts that trigger retries. We introduce Stochastic Threshold Clocks (STCs), a timing abstraction in which a validator's clock ticks when it has collected a threshold of distinct round replies. An STC is specified by a request schedule and a per-peer reply distribution. Under one-shot broadcast at round entry, quorum formation is an order statistic: in the BFT scaling, with all peers eligible and reply probability $p>2/3$, the tick time concentrates at a quantile of the per-peer reply distribution, while silent Byzantine peers can force a validator to wait for every remaining reply. We then study retries with initial timeout $θ$ and backoff factor $b$, which multiplies successive waiting intervals. Retries add traffic, which can make replies less likely or slower. We model this feedback at equilibrium and cap the effective load at a prescribed request-rate budget. Under continuity, finite-mean, and minimum-delay assumptions, the Critical Timeout Theorem gives a boundary $θ_c(b)$. Below this timeout boundary, generated request traffic meets or exceeds the budget at every equilibrium. Above it, at least one equilibrium has a request rate below the budget. When the load cap exceeds $m/d_0$, where $m$ is the number of peers and $d_0$ is the minimum round-trip time, we give an explicit timeout bound sufficient to keep the equilibrium load below the cap; for periodic retries, we also prove an explicit lower bound on the critical timeout. We compare predicted quorum waiting times, request counts, and equilibrium request rates with agent-based simulations. Analysis of one-way delay measurements illustrates how to choose retry timeouts from the predicted time to collect a quorum.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "BFT",
+        "仲裁",
+        "超时",
+        "共识"
+      ],
+      "url": "https://arxiv.org/abs/2612.21773",
+      "pdf": "https://arxiv.org/pdf/2612.21773"
+    }
+  ]
+}
