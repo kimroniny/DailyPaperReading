@@ -1,0 +1,327 @@
+{
+  "date": "2026-12-22",
+  "papers": [
+    {
+      "id": "10.1109-tse.2026.3766646",
+      "title": "AgenticRepair: Multi-Faceted Program Context Engineering for Agentic Vulnerability Repair",
+      "authors": [
+        "Michael Fu",
+        "Qiyue Mei",
+        "Patanamon Thongtanunam",
+        "Kla Tantithamthavorn"
+      ],
+      "year": 2026,
+      "venue": "TSE",
+      "abstractOneWord": "用多个 LLM 子代理拼程序上下文来修漏洞，对象是 SEC-Bench 里的真实软件漏洞。",
+      "abstract": "自动修漏洞是为了缩短从分诊报告到补丁的时间。本文考察三类程序上下文如何帮助诊断和生成补丁：代码结构上下文，用来抓住跨文件数据流和内存操作模式；运行时执行上下文，用来看清崩溃语义和内存来源；提交历史上下文，用来追踪受影响代码是怎么演过来的。作者提出 AgenticRepair，用多方面程序上下文工程把这三类信息合在一起。系统调度三个专门的大模型子代理去整理上下文，再交给一个修复子代理生成补丁。在 300 个 SEC-Bench 实例上，AgenticRepair 的严格 oracle 通过率是 88.7%，同模型的 Smolagents 基线是 48.7%。消融显示拿掉任何一类上下文都会降低通过率；换脚手架或换成更弱的模型，下降更明显。不过，同时通过 oracle 和已有回归测试的只有 219 个实例（73.0%）；从中抽 30 个补丁，经大模型辅助、人工复核后，判定 20 个（66.7%）是对的。这说明消掉报告里的 sanitizer 失败，并不等于修掉了真正的漏洞，也不等于保住了原有行为。作者认为多方面上下文工程有希望生成看起来合理的补丁，但除了基准 oracle 之外，还需要安全和行为上的验证。",
+      "abstractEn": "Automated vulnerability repair aims to reduce the time and effort required to patch security flaws from a vulnerability triage report. We investigate how three forms of program context support vulnerability diagnosis and patch generation: code-structure context capturing cross-file data flows and memory operation patterns, runtime-execution context revealing crash semantics and memory origins, and commit-history context tracing how the affected code evolved. We present AgenticRepair, an agentic vulnerability repair framework that integrates these contexts through multi-faceted program context engineering. AgenticRepair orchestrates three specialized LLM subagents to engineer the contexts, which are then provided to a dedicated repair subagent to guide patch synthesis. On 300 SEC-Bench instances, AgenticRepair achieves an 88.7% strict oracle pass rate, compared with 48.7% for the same-model Smolagents baseline. Our ablations show that removing any context facet reduces the strict oracle pass rate, with larger decreases from replacing the scaffold or using a less capable model. However, 219 instances (73.0%) pass both the oracle and available regression tests; among 30 patches sampled from this subset, an LLM-assisted audit with human review judged 20 (66.7%) correct. These results highlight that eliminating the reported sanitizer failure does not necessarily fix the underlying vulnerability or preserve intended program behavior. Nevertheless, these findings support multi-faceted program context engineering as a promising direction for generating plausible patches, while emphasizing the need for security and behavioral validation beyond the benchmark oracle.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "漏洞修复",
+        "LLM agent",
+        "程序上下文",
+        "SEC-Bench"
+      ],
+      "url": "https://doi.org/10.1109/tse.2026.3766646",
+      "pdf": "https://doi.org/10.1109/tse.2026.3766646"
+    },
+    {
+      "id": "10.1145-3808700",
+      "title": "iDetector : Unraveling and Automating the Detection of Modern Java Web Injection Vulnerabilities",
+      "authors": [
+        "Xingchen Chen",
+        "Yeting Li",
+        "Ze Jin",
+        "Yaokang Tan",
+        "Xianglong Li",
+        "Baizhu Wang",
+        "Mengjun Zhang",
+        "Qixu Liu"
+      ],
+      "year": 2026,
+      "venue": "TOSEM",
+      "abstractOneWord": "用 LLM 辅助识别开发者自定义 sanitizer，检测 Java Web 框架注入漏洞，对象是 Spring 等 Java 应用。",
+      "abstract": "Spring 这类 Java 框架能简化开发，但也带来新的安全风险，尤其是实体参数传递和配置这类灵活写法，更容易出现注入。现有漏洞检测工具多做代码切片或污点传播，面对框架复杂度往往不够：解析不了配置文件里的数据流，也处理不好实体参数传递路径，于是漏报多；对开发者自己写的 sanitizer 也识别不准，误报高。本文提出 iDetector，专门检测 Java 框架里的注入漏洞。它先用代码属性图（CPG）建完整代码图，从而能处理 XML 配置注入、动态方法调用解析这类需要改结构的场景。接着用大模型辅助做 sanitizer 分析，显著减少开发者自定义 sanitizer 带来的误报。在真实 Java 项目上和现有工具对比，精确率和召回率都更好。工具发现了 172 个此前未知的漏洞，其中 51 个已分配 CVE。",
+      "abstractEn": "Java frameworks such as Spring simplify the development process and enhance productivity, but they also introduce new security risks, particularly in handling flexible development paradigms like entity parameter passing and configuration, which increase the potential for injection attacks. However, existing vulnerability detection tools often focus on code slicing or taint propagation analysis, and struggle with framework complexity, such as their inability to parse data flows in configuration files or correctly handle entity parameter passing paths, leading to many potential vulnerabilities going undetected, while also struggling to address developer-defined sanitizers, resulting in a higher false positive rate. To address these challenges, we developed iDetector, a static analysis tool specifically designed to detect injection vulnerabilities in Java frameworks. First, iDetector constructs a comprehensive code graph using a code property graph (CPG), enabling it to flexibly handle scenarios that require dynamic structural modifications, such as XML configuration injection and dynamic method call resolution. Next, iDetector employs LLM-assisted sanitizer analysis techniques to reduce false positives caused by developer-defined sanitizers substantially. In a comprehensive evaluation of real-world Java projects and existing state-of-the-art tools, iDetector demonstrates superior precision and recall. It has uncovered 172 previously unknown vulnerabilities, of which 51 have been assigned CVE identifiers.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "注入漏洞",
+        "Java",
+        "LLM",
+        "静态分析"
+      ],
+      "url": "https://doi.org/10.1145/3808700",
+      "pdf": "https://doi.org/10.1145/3808700"
+    },
+    {
+      "id": "10.1109-tdsc.2026.3765979",
+      "title": "MIU: MEV-Incentivized Undercutting Attack in Proof-of-Work Cryptocurrency Systems",
+      "authors": [
+        "Hao Wang",
+        "Haocheng Ye",
+        "Chunpeng Ge",
+        "Lu Zhou",
+        "Zhe Liu",
+        "Han Jiang",
+        "Willy Susilo"
+      ],
+      "year": 2026,
+      "venue": "TDSC",
+      "abstractOneWord": "不用大模型，提出由 MEV 激励的 undercutting 攻击并在多条 PoW 链上量化，对象是 Bitcoin、Ethereum Classic 和 Kaspa。",
+      "abstract": "加密货币市场已经和最大可提取价值（MEV）缠在一起：会操作的矿工可以在区块里改交易顺序来赚钱。已有研究指出，MEV 可能诱使贪心的以太坊矿工分叉，从而削弱共识稳定。但现有基于 MEV 的分叉攻击往往要求不切实际的高 MEV 门槛，也缺少覆盖多种工作量证明链的统一分析框架。本文提出一种针对 PoW 链的新攻击：MEV 激励的 undercutting 攻击（MIU）。它在竞争区块里故意不拿完可用的 MEV，以此吸引理性矿工去延长竞争分支、替换已经被接受的区块。MIU 还会利用链上特有的补偿机制，例如 Ethereum Classic 的叔块奖励，来减轻攻击失败的损失，从而降低盈利所需的 MEV 门槛。作者给出了 PoW 链上 MIU 的形式化定义，并用马尔可夫决策过程下的最优对抗挖矿策略，定量说明 MEV 机会如何削弱 Bitcoin、Ethereum Classic 和 Kaspa 的安全。例如在 Ethereum Classic 上，若理性矿工掌握 9% 算力、攻击者掌握 10%，当 MEV 机会达到区块奖励的 1.83 倍时，MIU 的期望收益为正，而这个量级在实践中可以达到。",
+      "abstractEn": "Cryptocurrency markets have become entangled with Maximal Extractable Value (MEV) activities, where savvy blockchain miners can manipulate transaction orders within blocks to reap profits. Prior research has pointed out that MEV could be used to induce greedy Ethereum miners to fork the blockchain, thus undermining the stability of the network consensus. However, existing MEV-based forking attacks require unrealistically high MEV thresholds, while a unified analytical framework spanning various Proof-of-Work (PoW) blockchains remains lacking. Hence, in this paper, we propose a novel attack called MEV-incentivized undercutting attack (MIU) on PoW-based blockchains, which leaves part of the available MEV unclaimed in a competing block to incentivize rational miners to extend the competing branch and replace previously accepted blocks. MIU further exploits blockchain-specific compensation mechanisms, such as uncle block rewards in Ethereum Classic, to mitigate losses from unsuccessful attacks and lower the MEV threshold required for profitability. We give a formalized definition of MIU on PoW blockchains. We apply the optimal adversarial mining strategy using the Markov decision process to quantitatively demonstrate how MEV opportunities can undermine blockchain security across Bitcoin, Ethereum Classic, and Kaspa. For instance, assuming assuming a system in which rational miners control 9% of the total hashpower and attackers with 10% in Ethereum Classic, MIU has positive expected payoff when the MEV opportunity reaches 1.83 times the block reward, which is a reachable value in practice.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "MEV",
+        "undercutting",
+        "PoW",
+        "共识安全"
+      ],
+      "url": "https://doi.org/10.1109/tdsc.2026.3765979",
+      "pdf": "https://doi.org/10.1109/tdsc.2026.3765979"
+    },
+    {
+      "id": "2612.33607",
+      "title": "Separating Recall from Precision in Static Application Security Testing: Recall-First Rules and the Limits of LLM-Based Verification",
+      "authors": [
+        "Sarah Ali",
+        "Jana El Feky",
+        "Mohamed Amgad",
+        "Ahmed Saafan",
+        "Amr El Mougy"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "先用高召回 SAST 规则找漏洞，再用 LLM 过滤误报，对象是 15 种语言的生产代码。",
+      "abstract": "静态应用安全测试（SAST）规则集通常往精确率上调，因为误报一多开发者就会弃用。代价是召回率变低，而且这个代价很难看见：规则漏掉的漏洞根本不会出现在报告里。本文评估另一种分工：规则集先追求召回，再用大模型在第二阶段去掉误报。高召回规则集包含 2070 条宽松许可规则，覆盖 15 种语言，按语言整理污点源、汇和 sanitizer。评估用了生产代码、开发阶段用过的公开漏洞记录，以及规则冻结后预先登记的 252 个漏洞样本。在该留出样本上，它检出的漏洞大约是社区基线的 1.8 倍（75 对 42），位点级精确率相近；在维护者修好之后检测必须静默的设定下也领先（31 对 17）。去掉一层故意放宽的汇点标记规则后，大约一半优势还在。和一般基于模式的工具一样，两套规则仍然漏掉大多数漏洞；在生产代码上，高召回规则集每个确认问题会打出更多告警。验证器能抬高精确率，但所测模型都没有提高公开漏洞记录上的 F1。因此，由源和汇清单建成的规则在新数据上仍保有检测优势；而本文评估的低成本 LLM 验证，是在用召回换精确率，没有净收益。",
+      "abstractEn": "Static Application Security Testing (SAST) rulesets are usually tuned for precision, because developers abandon tools whose output is noisy. The cost is lower recall, and that cost is hard to see, because a vulnerability the rules miss never appears in the report. This study evaluates a different division of labour, in which the ruleset aims for recall and a large language model (LLM) removes false positives in a second stage. The recall-first ruleset comprises 2,070 permissively licensed rules across 15 languages, built from per-language inventories of taint sources, sinks and sanitizers. It is evaluated on production code, on publicly recorded vulnerabilities used during development, and on a pre-registered sample of 252 vulnerabilities drawn after the ruleset was frozen. On that held-out sample, it detects about 1.8 times as many vulnerabilities as the community baseline (75 against 42) at similar site-level precision, and it also leads when a detection must fall silent after the maintainers fix (31 against 17). About half of the lead remains when a deliberately broad tier of sink-flagging rules is removed. Both rulesets, like pattern-based tools generally, still miss most vulnerabilities, and on production code the recall-first ruleset raises more alerts per confirmed issue. The verifier raises precision, but none of the models tested improves F1 on the publicly recorded vulnerabilities. First rules built from source and sink inventories therefore keep their detection advantage on new data, while low-cost LLM verification, as evaluated here, trades recall for precision without a net gain.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "SAST",
+        "误报过滤",
+        "LLM",
+        "污点分析"
+      ],
+      "url": "https://arxiv.org/abs/2612.33607",
+      "pdf": "https://arxiv.org/pdf/2612.33607"
+    },
+    {
+      "id": "2612.31867",
+      "title": "Loud Alarms, Missed Bugs: How Expert Personas and Prompt Framing Skew LLM Vulnerability Detection",
+      "authors": [
+        "Yang Lu",
+        "Wujie Xiong",
+        "Rabimba Karanjai",
+        "David Yu",
+        "Ivan Homoliak",
+        "Lei Xu",
+        "Yunpeng Zhang",
+        "Shou-Hsuan Huang"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "评估提示词和专家人设如何影响 LLM 漏洞检测，对象是 C/C++ 函数。",
+      "abstract": "用大模型做代码审查时，提示词会规定怎么审、什么时候报警，但评估很少公开这些提示。只按判决对错打分，还会把“爱报警”和“真找到缺陷”混在一起。作者用一套经盲测人工核对的方法来量缺陷识别。他们在 540 个 C/C++ 函数上，用 9 条自写提示（变化人设、审查流程和倾向）评估大模型审查员；又在 200 个函数的子集上，用 11 条来自已部署工具和论文的提示再测。主要发现有三点。第一，按判决打分会奖励那些报了警但没点到标注缺陷的结果。例如静态分析器 cppcheck 会标出 69.9% 的脆弱函数，但对标注缺陷一个也没对上。第二，提示主要影响报警倾向。9 条自写提示下，三个 7–8B 审查模型对脆弱函数的报警率在 31.7%–76.1%；在已报警的里面，CWE 族识别对的只有 19.3%–22.8%（精确 CWE 合计 7.4%）。加上专家人设，统计上看不出改进。对一个 7B 模型，收集来的提示能把报警函数占比挪 43.5 个百分点（3.07 倍）。第三，提示选择影响工作量和成本：同一模型只改提示，每千行代码报警率可以从 3.3 变到 10.2。成本最低的提示取决于漏报和误报谁更贵。更大的开源权重模型和两个商业模型上也有提示效应，幅度和机制因模型而异。因此评估应当公开并变化提示，把缺陷识别单独打分，并写明成本假设。",
+      "abstractEn": "Large language model (LLM) code reviewers rely on prompts that specify how to review code and when to raise concerns. Yet evaluations rarely disclose these prompts. Verdict-level scoring also conflates how often a reviewer raises an alert (alert propensity) with whether it identifies the actual defect (defect identification). We measure defect identification using a method validated against blinded human raters. We evaluate LLM reviewers on 540 C/C++ functions using nine authored prompts that vary persona, review procedure, and disposition, and on a 200-function subset using eleven prompts collected from deployed tools and publications. We report three main findings. First, verdict-level scoring can reward alerts that miss the labeled defect. For example, the static analyzer cppcheck flags 69.9% of vulnerable functions but identifies the labeled defect in none. Second, prompts primarily affect alert propensity. Across the nine authored prompts, three 7-8B LLM reviewers flag 31.7-76.1% of vulnerable functions. Among those flagged, they identify the correct CWE family in only 19.3-22.8% of cases (exact CWE, pooled: 7.4%). Adding an expert persona yields no statistically detectable improvement. For one 7B model, the collected prompts shift the share of functions flagged by 43.5 percentage points (3.07x). Third, prompt choice affects review workload and cost. For the same model, changing the prompt alone shifts the alert rate from 3.3 to 10.2 per thousand lines of code. The lowest-cost prompt depends on the relative costs of missed defects and false alarms. Prompt effects persist in larger open-weight models and two commercial models, although their magnitude and mechanisms vary by model. Evaluations should therefore disclose and vary prompts, score defect identification separately, and state their cost assumptions.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "漏洞检测",
+        "提示词",
+        "C/C++",
+        "LLM"
+      ],
+      "url": "https://arxiv.org/abs/2612.31867",
+      "pdf": "https://arxiv.org/pdf/2612.31867"
+    },
+    {
+      "id": "2612.34677",
+      "title": "Hybrid Semantic Structural Retrieval for In-Context Learning in LLM-Based Software Vulnerability Detection",
+      "authors": [
+        "Junaid Akram",
+        "Orangzaib Khan",
+        "Rabail Asghar",
+        "Zaheer Ahmad Gondal"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用语义和图结构检索示例，做 LLM 上下文学习漏洞检测，对象是 Devign、FFmpeg、QEMU 等代码。",
+      "abstract": "软件漏洞是重要安全风险，大模型在检测上已有表现。上下文学习（ICL）让模型不用再训练，靠相关示例就能做漏洞检测。但基于序列的 ICL 主要看代码文本，可能忽略识别复杂漏洞所需的结构和语义关系。本文提出图增强上下文学习（GA-ICL），把源代码的结构和语义表示合在一起，服务大模型漏洞检测。方法从轻量源代码图里抽出控制流和数据流性质，再和 Sentence Transformer 的语义嵌入结合；用同时考虑语义相似和图结构相似的混合检索来选示例，再放进提示，不再微调模型。在五个数据集上，GA-ICL 相对基线提高了精确率、召回率和 F1。绝对提升约为：Devign 18.97%，BigVul 22.83%，REVEAL 49.41%，FFmpeg 4.16%，QEMU 1.80%。结论是：把语义检索和图结构检索合起来选示例，有助于提高大模型漏洞检测，且不必额外训练。",
+      "abstractEn": "Software vulnerabilities pose a significant security risk, and large language models (LLMs) have shown promise for detecting them. In-context learning (ICL) enables LLMs to perform vulnerability detection using relevant examples without additional model training. However, sequence-based ICL methods rely primarily on textual code representations and may overlook the structural and semantic relationships needed to identify complex vulnerabilities. Objective: This study introduces Graph-Augmented In-Context Learning (GA-ICL), an approach that combines source-code structure and semantic representations to support LLM-based software vulnerability detection. Method: GA-ICL extracts control-flow and data-flow properties from lightweight source-code graphs and combines them with semantic embeddings generated by Sentence Transformer models. A hybrid retrieval strategy selects demonstration examples using both semantic similarity and graph-aware structural similarity. The retrieved examples are incorporated into prompts for the LLM, without further model fine-tuning. Results: Experiments across five datasets show that GA-ICL consistently improves vulnerability detection performance over the baseline models, particularly in precision, recall, and F1-score. In terms of absolute improvement, the proposed framework achieves gains of 18.97% on Devign, 22.83% on BigVul, 49.41% on REVEAL, 4.16% on FFmpeg, and 1.80% on QEMU. Conclusion: Combining semantic and graph-aware structural retrieval provides a promising way to select relevant in-context examples and improve LLM-based software vulnerability detection without additional model training.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "漏洞检测",
+        "上下文学习",
+        "代码图",
+        "LLM"
+      ],
+      "url": "https://arxiv.org/abs/2612.34677",
+      "pdf": "https://arxiv.org/pdf/2612.34677"
+    },
+    {
+      "id": "2026-3486",
+      "title": "CryptoCTBench: Can LLMs Write Correct, Constant-Time Cryptography? Evidence from ML-KEM and Ascon",
+      "authors": [
+        "Vijay Dahiphale"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "评测 LLM 生成的密码实现是否正确且恒定时间，对象是 ML-KEM 和 Ascon 的 C 代码。",
+      "abstract": "大模型已经会写密码代码。NIST 把后量子 ML-KEM 定为 FIPS 203，把轻量 Ascon 定为 SP 800-232，替换了第三轮的 Kyber 和 Ascon v1.2。作者用 CryptoCTBench 评测大模型生成的这两套标准实现：会不会写成被替换的旧版、正确代码在目标处理器上是否恒定时间、提示能不能帮忙、通过自测会不会掩盖坏掉的密码。简短结论是：旗舰模型多半能写出正确代码，但正确不等于恒定时间。他们从 13 个模型条目、3 种提示条件，收集了 780 份 Ascon-AEAD128 和 ML-KEM-768 的 C 代码，用钉死的两种版本测试向量和静默损坏检查来测，并对正确样本做按目标的密钥数据除法检查、Valgrind 污染分析和模拟 Cortex-M0 周期计数。预先选定的旗舰模型在 20 个零样本里有 17 到 20 个通过全部官方向量；556 个能编译运行的样本里，没有稳定写成旧版的。在模拟 Cortex-M0 上，48.8% 的正确 ML-KEM 样本（-Os）周期数随输入变；密钥数据除法规则发现 Cortex-M0 即使 -O2 仍保留该除法的占 46.3%，gcc 在 x86-64 上只留 1.7%，-Os 时 x86-64 留 52.9%。很少写出正确代码的模型里，自测通过几乎没有意义：gpt-oss-120b 和 GPT-4o 所有通过自测的样本都过不了官方向量，其中 gpt-oss-120b 18 个里有 14 个、GPT-4o 13 个全部带损坏标记。事后比较里，安全感知提示带来的正确样本更少：在零样本至少有一份正确代码的模型上合计 180 份里 149 份正确，零样本是 171 份，主要是编译失败，不少是输出被截断。这些模型在安全感知提示下，正确的 ML-KEM 样本在模拟 Cortex-M0 上都没有输入相关周期，而零样本 85 份里有 61 份有。作者发布了测试框架、提示和数据，生成代码一律标成不安全。",
+      "abstractEn": "Large language models now generate cryptographic code, and NIST has standardized the post-quantum ML-KEM as FIPS 203 and the lightweight Ascon as SP 800-232, replacing the round-three Kyber and Ascon v1.2 submissions. With CryptoCTBench, a benchmark for LLM-generated implementations of both standards, we ask whether models implement the superseded versions, whether their correct code is constant-time on the processors it targets, whether prompting helps, and whether a passing self-test can hide a broken cipher. In short, the flagship models mostly write correct code, but correct is not the same as constant-time. We collected 780 generations of C code for Ascon-AEAD128 and ML-KEM-768 from 13 model entries under 3 prompt conditions, tested them against pinned vectors of both versions and for silent breakage, and checked the correct ones for divides on secret data per target, Valgrind taint and emulated Cortex-M0 cycle counts. The flagship models, chosen before the run, passed every official vector in 17 to 20 of 20 zero-shot samples, and none of the 556 samples that built and ran consistently implemented a superseded version. On an emulated Cortex-M0, 48.8% of the correct ML-KEM samples (-Os builds) had an input-dependent cycle count, and a rule for division on secret data found a divide that the Cortex-M0 keeps even at -O2 in 46.3% of them, where gcc on x86-64 keeps 1.7%; at -Os x86-64 keeps one in 52.9%. In the models that rarely wrote correct code, a passing self-test meant little: every sample of gpt-oss-120b and GPT-4o that passed its own test fails the official vectors, and 14 of gpt-oss-120b's 18 and 13 of GPT-4o's 13 such samples carry a breakage flag. In an unplanned comparison, the security-aware prompt came with fewer correct samples: pooled over the models with a correct zero-shot sample, it gave 149 correct samples of 180 against 171 zero-shot, mostly through build failures, many of them answers cut off at the output cap, and for none of these models did its correct ML-KEM samples show an input-dependent cycle count on the emulated Cortex-M0, against 61 of 85 zero-shot. We release the harness, prompts and data as CryptoCTBench, with the generated code marked as insecure.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "恒定时间",
+        "密码实现",
+        "ML-KEM",
+        "LLM"
+      ],
+      "url": "https://eprint.iacr.org/2026/3486",
+      "pdf": "https://eprint.iacr.org/2026/3486.pdf"
+    },
+    {
+      "id": "2026-3467",
+      "title": "LLMs are Zero-Shot Cryptographic Protocol Verifiers",
+      "authors": [
+        "François Hublet",
+        "Ahmed Bouhoula",
+        "Xenia Hofmeier",
+        "Felix Linker",
+        "David Basin"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "用 LLM 在 Lean 4 里零样本验证密码协议，对象包括 TLS 1.3。",
+      "abstract": "本文表明，大模型可以在无人干预的情况下，用 Lean 4 验证密码协议的性质。实验工具 Taminator 吃的是写成 Tamarin 理论的协议和性质描述。在一组来自真实项目的大型 Tamarin 理论上实验，包括未发表理论和 Tamarin 处理不了其等式理论的理论，Taminator 能在数分钟到数小时内验证复杂协议，费用最多 201 美元，而且不需要针对具体协议的人工指导，例如 Tamarin 里常用的 oracle 或中间引理。其中一份约 3.18 万行的 Lean 证明覆盖了 TLS 1.3 的主要安全性质，大约 12 小时完成，也没有把原理论里的辅助引理提供给代理。总体来看，结果说明：在复杂理论上，大模型驱动的验证器可以成为传统约束求解器的有力替代，而且不需要复杂抽象。",
+      "abstractEn": "We show that Large Language Models (LLMs) can be used to verify properties of cryptographic protocols in Lean 4 without human intervention. Our experimental tool, Taminator, operates on protocol and property descriptions formalized as Tamarin theories. In experiments on a set of large Tamarin theories from real-world projects, including unpublished theories and theories whose equational theory was beyond Tamarin's reach, Taminator successfully verifies complex protocols in minutes to hours at a cost of at most $201 without any protocol-specific human guidance such as oracles or intermediary lemmata which are often needed in Tamarin. This includes a 31.8k-line Lean proof of the main security properties of TLS 1.3 obtained in about 12 hours without providing the agent with any of the auxiliary lemmata present in the original theories. Overall, our results provide strong evidence that LLM-powered verifiers can be powerful alternatives to traditional constraint-based solvers on complex theories without requiring any complex abstractions.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "协议验证",
+        "Lean",
+        "TLS 1.3",
+        "LLM"
+      ],
+      "url": "https://eprint.iacr.org/2026/3467",
+      "pdf": "https://eprint.iacr.org/2026/3467.pdf"
+    },
+    {
+      "id": "2612.32360",
+      "title": "NEAT: A Decentralized High-Performance Cross-Chain Bridge",
+      "authors": [
+        "Liangrong Chen",
+        "Ru Cheng",
+        "Maofan Yin",
+        "Lizan Zhou",
+        "Chenyuan Wu"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "不用大模型，拆解现有跨链桥并给出可定制验证规则的新桥，对象是跨链消息。",
+      "abstract": "跨链桥在业界用得很广，但延迟仍然高，设计原则也很少被仔细拆开看。本文先解剖四座生产桥，指出几项根本限制：现有桥用全局、死板的认证模型，应用没法随安全和延迟需求去定制或更新验证规则；普通消息和治理消息路径耦合，要么性能差，要么同步保证弱。针对这些问题，作者提出 NEAT，一座把自治验证和高效消息处理合在一起的去中心化跨链桥。NEAT 把验证拆成按应用的实例，规则可定制，配置更新由应用控制；同时把链下消息认证和链上治理协调分开。它还允许每个 epoch 内乱序执行，并在 epoch 边界回收重放保护状态，从而并发处理消息，同时限制链上存储。在六条主网、30 对源目标链上的实验显示，NEAT 比 CCIP v1 快 4.9 到 33.6 倍，比 Axelar 快 3.2 到 24.2 倍，也比 LayerZero v2 和 CCIP v2 快 1.2 到 14.3 倍。",
+      "abstractEn": "Cross-chain bridges are used extensively in the blockchain industry, yet they still suffer from high latency and their design principles are rarely scrutinized. In this paper, we first dissect the design of four production bridges and uncover several fundamental limitations. Existing bridges enforce a global, rigid certification model, limiting applications' ability to customize and update verification rules as their security and latency requirements evolve. Further, their coupled ordinary and governance message paths lead to either degraded performance or weak synchronization guarantees. To address these challenges, we present NEAT, a decentralized cross-chain bridge combining self-governed verification with efficient message processing. NEAT isolates verification into per-application instances with customizable rules and application-controlled configuration updates, while separating off-chain message certification from on-chain governance coordination. NEAT further permits out-of-order execution within each epoch and reclaims replay-protection state at epoch boundaries, enabling concurrent message processing with bounded on-chain storage. Extensive experiments across 30 source-target chain pairs among six mainnets show that NEAT outperforms CCIP v1 by 4.9x-33.6x and Axelar by 3.2x-24.2x, while outpacing LayerZero v2 and CCIP v2 by 1.2x-14.3x.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "跨链桥",
+        "消息认证",
+        "重放保护",
+        "互操作"
+      ],
+      "url": "https://arxiv.org/abs/2612.32360",
+      "pdf": "https://arxiv.org/pdf/2612.32360"
+    },
+    {
+      "id": "2026-3411",
+      "title": "Systematizing Zero-Knowledge Blockchain Interoperability Protocols",
+      "authors": [
+        "Dušan Morháč",
+        "Jonathan Heiß",
+        "Stefan Schulte",
+        "Ivan Homoliak",
+        "Kristián Košťál"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "不用大模型，系统整理依赖零知识证明的跨链互操作协议，对象是 zk 桥和跨链状态验证。",
+      "abstract": "零知识证明已经是区块链互操作的核心手段：它可以简洁地在链上验证跨链状态，降低验证成本，也减少对中介桥的依赖。现有互操作综述对零知识证明往往只一笔带过，没有看它在具体跨链机制里扮演什么角色。本文系统整理那些根本上依赖零知识证明的互操作协议。作者提出带零知识扩展的区块链互操作框架 BIF-ZK，在已有分类上加上零知识刻画，评估功能角色、密码学目标、证明系统画像和工程成熟度。框架用在 64 个经系统文献综述找出的未部署学术方案，以及 27 个写在白皮书、技术文档和代码仓库里的已部署系统。对比这两类样本，可以看出学术研究和实际部署之间的缺口，并为后续零知识互操作研究指出开放问题。",
+      "abstractEn": "Zero-Knowledge Proofs (ZKPs) have become central to blockchain interoperability by enabling succinct on-chain verification of cross-chain state, reducing verification costs and reliance on intermediary-based bridges. Existing interoperability surveys address ZKPs only briefly, without examining their roles in concrete cross-chain mechanisms. This paper systematizes interoperability protocols that fundamentally rely on ZKPs. We introduce the Blockchain Interoperability Framework with Zero-Knowledge extension (BIF-ZK), extending an established interoperability taxonomy with a zero-knowledge characterization that assesses functional roles, cryptographic objectives, proof system profiles, and engineering maturity. We apply the framework to 64 non-deployed academic proposals identified through a systematic literature review and 27 deployed systems documented in white papers, technical documentation, and code repositories. Comparing these populations reveals gaps between academic research and practical deployment, providing insights and identifying open problems for future research on zero-knowledge interoperability.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "零知识证明",
+        "跨链",
+        "互操作",
+        "zk 桥"
+      ],
+      "url": "https://eprint.iacr.org/2026/3411",
+      "pdf": "https://eprint.iacr.org/2026/3411.pdf"
+    },
+    {
+      "id": "2026-3410",
+      "title": "Lattice-Based Data Availability Sampling, Verified on a Smartwatch",
+      "authors": [
+        "Michael Klooß",
+        "Antonio Merino-Gallardo",
+        "Michał Osadnik",
+        "Benedikt Wagner"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "不用大模型，给出首个格基数据可用性采样方案，对象是区块链 DAS。",
+      "abstract": "数据可用性采样（DAS）是给区块链扩容的重要密码原语：客户端不用整份下载，也能验证数据可用。协议转向后量子密码后，DAS 也需要后量子方案。目前已知、看起来后量子的 DAS 都只基于哈希。本文在后量子 DAS 的设计空间里另开一点，构造首个格基数据可用性采样方案。方案分别使用 RoKoko（Klooß 等，Asiacrypt '26）和 LaBRADOR（Beullens 与 Seiler，Crypto '23）证明系统。和最近的纯哈希方案 LeanDA 比，吞吐最高可提高约 5 倍。因此格基方案可以成为纯哈希路线之外的选择，也扩大了区块链数据可用性可用的后量子候选。",
+      "abstractEn": "Data availability sampling (DAS) is an important cryptographic primitive for scaling blockchains. DAS allows clients to verify that data is available without downloading it in full. As blockchain protocols transition to post-quantum cryptography, they also require post-quantum DAS schemes. To date, all known plausibly post-quantum DAS schemes are based exclusively on hash functions. In this work, we explore a new point in the design space of post-quantum DAS by constructing the first lattice-based data availability sampling schemes. Our schemes use the RoKoko (Klooß et al., Asiacrypt '26) and LaBRADOR (Beullens and Seiler, Crypto '23) proof systems, respectively. Compared to the most recent purely hash-based proposal, LeanDA, our schemes improve the throughput of DAS by up to $5\\times$. Thus, lattice-based schemes offer a viable alternative to purely hash-based approaches, and our work broadens the set of post-quantum candidates available for blockchain data availability.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "数据可用性",
+        "DAS",
+        "格密码",
+        "后量子"
+      ],
+      "url": "https://eprint.iacr.org/2026/3410",
+      "pdf": "https://eprint.iacr.org/2026/3410.pdf"
+    },
+    {
+      "id": "2026-3465",
+      "title": "Infinitely Running Blockchain Protocols",
+      "authors": [
+        "Odysseas Sofikitis",
+        "Dionysis Zindros"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "不用大模型，在无穷时间线上分析工作量证明链的安全性，对象是 Bitcoin Backbone 模型。",
+      "abstract": "本文研究工作量证明区块链如果一直跑下去（每一轮 r 都属于自然数）会怎样演化。作者用一个按预定概率出块的理想功能替换有界输出哈希，从而不必再假设多项式有界的参与方。关注点是“无穷远处”的诚实链：那些在某时刻稳定下来、之后永远不动的区块。在经过相应修改的 Bitcoin Backbone 模型里，参与方数量固定、诚实多数成立时，作者证明这些链具有 Common Prefix、Chain Quality 和 Chain Growth 的变体，并由此改写 log Safety 和 Liveness。证明的技术细节比多项式版本更简单，更能突出协议的组合性质。这提示一种两步分析法：先在“无穷”设定下研究协议，再按需翻译到多项式设定。Chernoff 界和指数衰减概率仍然需要，但可以后移，先换成大数定律和概率为 0 这类更简单的工具，从而更早、更省力地看见某些攻击。这也对应密码学者常有的直觉：先谈期望行为，再证完整安全。",
+      "abstractEn": "We study how proof-of-work blockchains evolve when left to run forever (i.e., operate for every round $r \\in \\mathbb{N}$). We bypass the need for polynomially bound parties by replacing bounded-output hash functions with an idealized functionality that allows mining with a predetermined probability. We focus on honest chains \"at infinity\", comprising blocks that stabilize at one point and remain in place for ever. Working in the (appropriately modified) Bitcoin Backbone model, with a fixed number of parties and honest majority, we prove these chains exhibit variants of Common Prefix, Chain Quality, and Chain Growth, giving rise to reformulated notions of log Safety and Liveness. The technical details of our proofs are simpler than their polynomial analogues, highlighting the combinatorial aspects of protocols. This suggests a two-step methodology for protocol analysis: Study the protocol \"at infinity\" first, and translate the results to the polynomial setting with appropriate adjustments later. This defers (but does not obviate) the need for tools such as Chernoff bounds and exponentially falling probabilities, replacing them with simpler counterparts such as the law of large numbers and probability $0$ respectively, revealing (some) attacks early with less effort. This mirrors cryptographers' intuition to discuss protocol behavior \"in expectation\" before proving full security.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "PoW",
+        "Bitcoin Backbone",
+        "共识",
+        "活性"
+      ],
+      "url": "https://eprint.iacr.org/2026/3465",
+      "pdf": "https://eprint.iacr.org/2026/3465.pdf"
+    }
+  ]
+}
