@@ -1,0 +1,321 @@
+{
+  "date": "2026-12-23",
+  "papers": [
+    {
+      "id": "2612.36500",
+      "title": "VERA: Verified Evidence Retrieval and Alignment for RAG-based Vulnerability Detection",
+      "authors": [
+        "Jingdong Zhang",
+        "Zengguan Tian",
+        "Ruyun Wang",
+        "Yu Yu",
+        "Hongyu Zhang",
+        "Chen Lyu"
+      ],
+      "year": 2026,
+      "venue": "ICSE 2027",
+      "abstractOneWord": "用路径验证的证据切片做 RAG 漏洞检测，对象是 PrimeVul / SVEN 等传统软件漏洞数据。",
+      "abstract": "大语言模型在自动漏洞检测上有潜力，但面向部署的 RAG 检测器仍然不可靠。瓶颈往往不是上下文不够，而是证据不对：现有流程按词面重叠或泛化代码相似度，检索整段函数或粗粒度切片，把真正决定漏洞的语句和无关逻辑混在一起。这样的上下文看起来像查询，却帮不上判断。本文提出 VERA（Verified Evidence Retrieval and Alignment），一种证据对齐的 RAG 漏洞检测框架。VERA：（1）从漏洞代码、修复补丁和程序结构出发，构建经过路径验证的漏洞证据切片知识库；（2）用分类器条件化的软有用性标签训练检索器，按对判定的帮助程度，而不是泛化代码相似度，来优化检索；（3）用互不重叠的数据角色，把检索器学习和分类器适配分开，并重建新的分类器，以减轻确认偏误和共同适应。在 PrimeVul 和外部 SVEN 数据集上，VERA 在主对比中 F1 最好，分别达到 0.8048 和 0.6946，比最强非 VERA 基线高 5.24 和 4.68 个 F1 点。在 DiverseVul 留出集上，VERA 配合 Qwen-7B 的 F1 为 0.7059，比无检索的适配高 8.34 个 F1 点。在零样本 RAG 中，VERA-Retriever 把 PrimeVul 精确率提高 25.75 个百分点，并把 F1 从 Vul-RAG 的 0.4226 提升到 0.6590。消融表明，验证过的证据构建、按有用性对齐的检索，以及重建分类器，各自都有贡献。作者认为，面向漏洞的 RAG 应优先检索可验证、对判定有用的历史证据，而不是堆更多、更散的上下文。",
+      "abstractEn": "Large language models (LLMs) show promise for automated vulnerability detection, but Retrieval-Augmented Generation (RAG) detectors remain unreliable in deployment-oriented settings. The bottleneck is often an evidence mismatch rather than context quantity: existing pipelines retrieve entire functions or coarse code chunks by lexical overlap or generic code similarity, mixing vulnerability-determining statements with irrelevant logic. Such contexts may resemble queries without aiding decisions. We propose VERA (Verified Evidence Retrieval and Alignment), an evidence-aligned RAG framework for vulnerability detection. VERA (1) constructs a knowledge base of path-validated vulnerability evidence slices from vulnerable code, fixing patches, and program structure, (2) trains a retriever with classifier-conditioned soft usefulness labels to optimize retrieval for decision utility rather than generic code similarity, and (3) separates retriever learning from classifier adaptation through disjoint data roles and fresh classifier reconstruction to reduce confirmation bias and co-adaptation. On PrimeVul and the external SVEN dataset, VERA achieves the best F1 in the main comparison, reaching 0.8048 and 0.6946, respectively, and outperforming the strongest non-VERA baseline by 5.24 and 4.68 F1 points. On the DiverseVul held-out set, VERA reaches an F1 of 0.7059 with Qwen-7B, improving over adaptation without retrieval by 8.34 F1 points. In zero-shot RAG, VERA-Retriever improves PrimeVul precision by 25.75 percentage points and raises F1 from 0.4226 to 0.6590 over Vul-RAG. Ablation studies show that verified evidence construction, usefulness-aligned retrieval, and fresh classifier reconstruction provide complementary gains. Our results suggest vulnerability-oriented RAG should prioritize verifiable, decision-relevant historical evidence over larger, less targeted context.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "漏洞检测",
+        "RAG",
+        "LLM",
+        "证据检索"
+      ],
+      "url": "https://arxiv.org/abs/2612.36500",
+      "pdf": "https://arxiv.org/pdf/2612.36500"
+    },
+    {
+      "id": "2612.34920",
+      "title": "Broken Promises: Agent Abuse in the ERC-8004 Ecosystem",
+      "authors": [
+        "Chong Chen",
+        "Shuohan Wu",
+        "Yuhan Jin",
+        "Yi Sun",
+        "Xiaohu Yang",
+        "Jiachi Chen"
+      ],
+      "year": 2026,
+      "venue": "ICSE 2027",
+      "abstractOneWord": "审计链上 ERC-8004 代理注册与真实服务是否一致，对象是 Ethereum / BSC / Base 上的 LLM agent。",
+      "abstract": "大语言模型让 autonomous agent 能使用工具、完成任务，并在较少人工监督下与其他 agent 交互。这个生态需要可靠的发现和委托机制。拟议的 ERC-8004 协议允许 agent 在链上发布身份和声誉记录。但当注册信息与真实行为不一致时，也会带来新的安全风险：已注册 agent 可能不可用、具有误导性，或与宣传能力不符，从而破坏可信的发现和委托。为理解这些风险，作者刻画了 ERC-8004 agent 的生命周期，覆盖身份、描述符、声明、端点和演化，并据此识别五类滥用，考察真实交互中的行为。他们实现了自动审计工具 AgentVet：分析注册信息、元数据、端点和历史变更，并与已部署 agent 交互以检测服务失败，整体精确率 97.95%。将 AgentVet 应用到 Ethereum、BNB Smart Chain 和 Base 上的 143,013 个 ERC-8004 agent 后发现，135,580 个（94.80%）不能提供任何有意义的服务，说明大多数注册 agent 实际不可用；其余许多还存在元数据投毒或影子端点等滥用。总体有 141,247 个 agent（98.77%）至少表现出一种滥用。作者还评估了宣称提供 A2A 或 MCP 服务的 agent：在 1,616 条交互轨迹中，判定全部四层都通过的只有 5.51%。这些结果说明，ERC-8004 生态里注册与真实服务可用性之间存在很大差距。",
+      "abstractEn": "Large language models have enabled autonomous agents that can use tools, complete tasks, and interact with other agents with limited human supervision. This growing agent ecosystem requires reliable mechanisms for agent discovery and delegation. To address this need, the proposed ERC-8004 protocol allows agents to publish on-chain identities and reputation records. However, ERC-8004 also introduces new security risks when registry information does not match actual agent behavior. Registered agents may be unavailable, misleading, or inconsistent with their advertised capabilities, thereby undermining trustworthy agent discovery and delegation. To better understand these risks, we characterize the lifecycle of ERC-8004 agents, spanning identity, descriptor, declaration, endpoint, and evolution. Using this model, we identify five classes of abuse and examine how ERC-8004 agents behave in real-world interactions. We implement AgentVet, an automated auditing tool that identifies abuse by analyzing agent registrations, metadata, endpoints, and historical changes. It also interacts with deployed agents to detect service failures. AgentVet achieves an overall precision of 97.95%. We apply AgentVet to 143,013 ERC-8004 agents on Ethereum, BNB Smart Chain, and Base. We find that 135,580 agents (94.80%) cannot provide any meaningful service, indicating that most registered agents are not usable in practice. Many of the remaining agents further exhibit forms of abuse such as metadata poisoning or shadow endpoints. Overall, 141,247 agents (98.77%) exhibit at least one form of abuse. We further evaluate agents that advertise A2A or MCP services. The judge marked only 5.51% of the 1,616 interaction traces as passing all four layers. These findings reveal a large gap between agent registration and real-world service availability in the ERC-8004 ecosystem.",
+      "topics": [
+        "C-chain"
+      ],
+      "aliases": [
+        "ERC-8004",
+        "agent 审计",
+        "链上身份",
+        "智能合约"
+      ],
+      "url": "https://arxiv.org/abs/2612.34920",
+      "pdf": "https://arxiv.org/pdf/2612.34920"
+    },
+    {
+      "id": "2612.37651",
+      "title": "PurpAgent: Integrating Security Reasoning into Coding Agents",
+      "authors": [
+        "Yifeng Ding",
+        "Zhe Wang",
+        "Haoyu Zhai",
+        "Xinzhuo Li",
+        "Xiaona Zhou",
+        "Ismini Lourentzou",
+        "Lingming Zhang",
+        "Gang Wang"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "把安全推理嵌进编码 agent，在实现过程中验证并修复漏洞，对象是 SusVibes 上的传统软件仓库。",
+      "abstract": "大语言模型 agent 越来越多地自动写软件，但功能正确的实现仍可能引入安全漏洞。要把安全审查接进这些 agent，反馈必须能在有限执行预算内支持成功修复。本文提出 PurpAgent Harness，据作者称是第一个把安全推理无缝接到编码 agent 里的脚手架。核心想法是把仓库证据转成明确的安全义务，在原来的编码轨迹里指导验证和修复。作者进一步用合成的编码轨迹和安全审查轨迹做相互监督微调，得到 PurpAgent 27B，让同一个模型原生承担两种角色。在 SusVibes 上，PurpAgent Harness 相对 mini-SWE-agent，在七个 LLM 后端上把功能与安全联合通过率（SecPass）提高 2.15 到 14.52 个百分点，同时功能通过率（FuncPass）总体保持或更好。在同一脚手架内，PurpAgent 27B 达到 36.56% FuncPass 和 17.74% SecPass，相对基座模型分别提高 11.29 和 6.99 个百分点，并在相近规模的开源模型中两项都领先。第三方红队测试还显示，配合 PurpAgent 27B，Harness 把 Secure Apps 比例从 35.0% 提高到 55.0%，对自适应利用更稳。",
+      "abstractEn": "Large language model (LLM) agents increasingly automate software development, yet functionally correct implementations can still introduce security vulnerabilities. Integrating security review into these agents requires feedback that supports successful repair within a limited execution budget. In this paper, we introduce PurpAgent Harness, the first scaffold that seamlessly integrates security reasoning into coding agents. Its key idea is to translate repository evidence into explicit security obligations that guide verification and repair in the original coding trajectory. We further develop PurpAgent 27B by applying mutual supervised fine-tuning on synthesized coding and security-review trajectories, equipping a single model to perform both agent roles natively. On SusVibes, PurpAgent Harness improves the joint functional and security pass rate (SecPass) by 2.15-14.52 percentage points over mini-SWE-agent across seven LLM backends, while maintaining or improving the functional pass rate (FuncPass) in general. Within the same harness, PurpAgent 27B achieves 36.56% FuncPass and 17.74% SecPass, improving over its base model by 11.29 and 6.99 percentage points, respectively, and leading open-source models of comparable size on both metrics. Third-party red-teaming further shows that PurpAgent Harness increases the proportion of Secure Apps from 35.0% to 55.0% with PurpAgent 27B, demonstrating improved robustness against adaptive exploitation attempts.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "编码 agent",
+        "漏洞修复",
+        "安全审查",
+        "LLM"
+      ],
+      "url": "https://arxiv.org/abs/2612.37651",
+      "pdf": "https://arxiv.org/pdf/2612.37651"
+    },
+    {
+      "id": "2612.35982",
+      "title": "Prompting Strategies and Confidence Filtering in Agentic LLM Vulnerability Detection: An Empirical Study",
+      "authors": [
+        "Michele Lizzit",
+        "Marino Miculan",
+        "Vincenzo Riccio"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "比较 agent 漏洞扫描里的提示策略和置信度过滤，对象是含 RCE CVE 的 Python 仓库。",
+      "abstract": "大语言模型 agent 越来越多用于漏洞检测，并常配合置信度过滤和非中性提示，例如让模型扮演专家、直接告知存在漏洞，或把任务说成在干扰项里找出“那一个真 bug”。这些策略对检测效果和成本的影响，此前缺少系统的实证评估。作者用固定的 agent 漏洞扫描器做对照实验，改变调查用 LLM 的提示方式，以及如何用置信度过滤发现。他们评估三种非中性提示（专家人设、假定注入、针尖式框定）的单独与组合效果，以及两种置信度过滤机制。实验在两个开源权重模型上进行，覆盖 EyeballVul 中 11 个含已确认远程代码执行 CVE 的真实 Python 仓库，并在 VulnGym 上复现主要对比。非中性提示带来的 F1 提升不大，且随模型而变，同时成本上升；其中假定注入相对最有希望。用具体利用证据清单过滤报告，在所有设定下都优于按模型自评置信度过滤（ROC-AUC 约 0.68–0.70，对 0.47–0.54）。作者建议把激进的漏洞检测提示当成要测试的配置，而不是直接照搬的模板，并把置信度建立在明确的利用证据上，而不是模型自评。",
+      "abstractEn": "Large Language Model (LLM) agents are increasingly used for vulnerability detection. They often leverage confidence filters and non-neutral prompts, e.g., instructing the model to act like an expert, telling it that a vulnerability is present, or framing the task as identifying \"the one real bug\" among false leads. However, the effects of these strategies on detection performance and cost have not been systematically evaluated empirically. We conduct a controlled study using a fixed agentic vulnerability scanner, varying how the investigating LLM is prompted and how confidence is used to filter its findings. We evaluate three non-neutral prompting strategies, individually and in combination (i.e., expert persona, assumption injection, and needle framing), alongside two confidence-filtering mechanisms. We assess prompting strategies and confidence filters on two open-weight LLMs across 11 real-world Python repositories containing confirmed Remote Code Execution CVEs from EyeballVul and replicate the main comparisons on VulnGym. Non-neutral prompting yields modest, model-dependent F1 improvements while increasing costs, with the assumption injection prompting strategy emerging as the most promising component. Filtering reports with a checklist of concrete exploit evidence consistently outperforms filtering by the model's self-reported confidence in all considered settings (ROC-AUC 0.68 to 0.70 against 0.47 to 0.54). Our findings suggest treating aggressive vulnerability-detection prompts as configurations to test, not templates to copy blindly, and grounding confidence in explicit exploit evidence rather than model self-report.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "漏洞检测",
+        "提示策略",
+        "LLM agent",
+        "Python"
+      ],
+      "url": "https://arxiv.org/abs/2612.35982",
+      "pdf": "https://arxiv.org/pdf/2612.35982"
+    },
+    {
+      "id": "2612.33715",
+      "title": "H-SCORE: Automated Scoring and Prioritization of Hardware and Firmware Vulnerabilities",
+      "authors": [
+        "Melika Akbarsharifi",
+        "Parsa Mirfasihi",
+        "Roxana Akbarsharifi",
+        "Arthur Kim",
+        "Afjal H. Sarower",
+        "Soheil Salehi",
+        "Rozhin Yasaei"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用 LLM agent 按硬件维度给固件和硬件漏洞打分排序，对象是带物理攻击面的固件/硬件 CVE。",
+      "abstract": "硬件和固件漏洞有一些 CVSS 覆盖不好的特点，例如无法打补丁的硅缺陷、共享硬件设计、需要物理接触，以及已部署设备的长期暴露。现有自动打分方法大多在复现 CVSS，因而也继承了这些局限。本文提出面向硬件的评分框架 H-SCORE，用五个维度补充 CVSS：物理接触深度（PAD）、证据强度（ES）、硬件层次（HL）、攻击扩散（AS）和缓解状态（MS）。一套大语言模型 agent 流水线根据固定的证据快照给出各级别，并附上支持引文，再做确定性一致性检查；随新证据到来，更新随时间变化的维度。在留出 CVE 上对照专家标注，该流水线的精确标签一致率为 83.2%，本地部署的开源权重模型为 78.2%。在 942 个带物理攻击向量的硬件和固件 CVE 上，H-SCORE 能按硬件特性和修复状态区分 CVSS 分数相近的漏洞。该框架提供可审计、可随时间更新的评估，用于补救优先级，作为常规严重性评分的补充。",
+      "abstractEn": "Hardware and firmware vulnerabilities present challenges that the Common Vulnerability Scoring System (CVSS) does not adequately capture, including unpatchable silicon defects, shared hardware designs, physical access requirements, and persistent exposure of deployed devices. Existing automated scoring approaches largely reproduce CVSS, inheriting its limitations. This paper presents H-SCORE, a hardware-specific scoring framework that complements CVSS through five dimensions: Physical Access Depth (PAD), Evidence Strength (ES), Hardware Layer (HL), Attack Spread (AS), and Mitigation Status (MS). An automated pipeline of large language model (LLM) agents assigns each level from a fixed evidence snapshot, provides supporting quotations, applies deterministic consistency checks, and updates time-dependent dimensions as new evidence becomes available. Against an expert reference on held-out CVEs, the pipeline achieves 83.2% exact label agreement, while a locally deployed open-weight model achieves 78.2%. Evaluated on a corpus of 942 hardware and firmware CVEs with a physical attack vector, H-SCORE differentiates vulnerabilities assigned similar CVSS scores by accounting for hardware-specific properties and remediation status. The framework provides an auditable and dynamically updated assessment of vulnerability properties relevant to remediation prioritization, complementing conventional severity scoring.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "固件漏洞",
+        "漏洞分级",
+        "LLM agent",
+        "CVSS"
+      ],
+      "url": "https://arxiv.org/abs/2612.33715",
+      "pdf": "https://arxiv.org/pdf/2612.33715"
+    },
+    {
+      "id": "2612.37242",
+      "title": "When Does a Filtered Finding Count as a Miss? A Case Study of AI-Assisted Smart Contract Auditing",
+      "authors": [
+        "Mingrui Li"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "案例研究 AI 辅助智能合约审计里，过滤后的发现何时算漏报，对象是 Solidity 合约审计。",
+      "abstract": "一条问题没出现在最终审计队列里，可能是系统从未描述其机制，也可能是审查没留住对应观察。作者把四个历史参考问题，对照一次智能合约审计中的 236 条观察和 17 个最终候选。三名模型审查员在发现阶段把同一问题的两条观察都标成完全匹配，但最终队列里一条都没有；第三名审查员报告曾接触过汇总分数。一名看不到模型标签的人类读者，在打乱并重新编号的 24 条观察样本上手动作答：第一条判为完全匹配，第二条为部分匹配；另一张标签全部与一次 AI 试答一致的表上，两条都被判为完全匹配。同一读者还把另外两条观察判成对另一问题的完全匹配，而没有任何模型判过完全匹配；这两条在初审时已被排除。一条匹配观察被以“假定控制了价格提供方”为由划出范围，但竞赛报告允许来自该提供方的有效更新；读者在未看到任何模型评估的情况下，也认为该前提与报告冲突。另一条是某批次的第十项，而模型只评了前九项。同一竞赛更早的阳性对照显示，单次模型调用内部也有类似模式：推理里描述了参考机制，随后又否定它。先前披露也独立支持排除该问题的后续再提交。对每个参考问题，作者建议分别记录：工具是否识别到它、其记录的动作标签是否与独立给定的参考动作一致（不论引用了什么依据），以及当时给出的理由是否足以支持该动作。最后一项既检查前提的证据，也检查从前提推出的推断。",
+      "abstractEn": "An issue can be absent from a final audit queue because the system never described its mechanism or because review failed to retain a matching observation. We trace four historical reference issues through 236 observations and 17 final candidates in one smart contract audit. Three model reviewers credited the same two observations as complete matches to one issue at discovery and found none in the final queue. The third reviewer reported prior exposure to an aggregate score. A human reader who could not see the model labels answered by hand on a shuffled, renumbered sample of 24 observations, judging the first of the two a complete match and the second a partial match; a second sheet, whose labels all matched an AI trial answer, judged both complete. The same reader judged two further observations complete matches to another issue, which no model had judged complete; both had been excluded at initial review. One matching observation received a scope exclusion that assumed control of a price provider, although the contest report allowed valid updates from that provider; without seeing any model's assessment, the reader also judged that premise to conflict with the report. The other was the tenth item in a batch whose response judged only the first nine. An earlier positive control on the same contest showed a related pattern inside single model calls: a reference mechanism described in the model's reasoning and then dismissed. Prior disclosure independently supports excluding a later resubmission of the issue. For each reference issue, we propose recording whether the tool recognized it, whether its recorded action label matched the independently assigned reference action regardless of the ground it cited, and whether the reason it gave at the time justified that action. The last judgment checks both the evidence for the premises and the inference drawn from them.",
+      "topics": [
+        "C-chain"
+      ],
+      "aliases": [
+        "智能合约",
+        "审计漏报",
+        "LLM",
+        "Solidity"
+      ],
+      "url": "https://arxiv.org/abs/2612.37242",
+      "pdf": "https://arxiv.org/pdf/2612.37242"
+    },
+    {
+      "id": "2612.33652",
+      "title": "VIPER: Scalable Volume Tracking for Economic Safety and Accountability",
+      "authors": [
+        "Zeta Avarikioti",
+        "Clemens Blum",
+        "Daniel Mader",
+        "Ray Neiheiser",
+        "Christos Stefo"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "不用大模型，按最大双花价值限制最终确认窗口，保护 PoS 链经济安全，对象是 Ethereum 等 PoS 链。",
+      "abstract": "权益证明区块链保护着数千亿美元。为阻止分叉，它们会罚没签署冲突区块的验证者，但每个串通验证者只押上自己的质押。分叉双花的收益可以远大于此，所以近期协议会限制攻击窗口内可安全最终确认的价值，并用所有转账的总额来度量。总额会高估风险：等值兑换并不暴露额外价值，一串支付也只需要按一次计。结果是最终确认被不必要地推迟。本文提出 VIPER：在双花无利可图的前提下，最终确认尽可能多的交易量。作者定义账本的最大双花价值（MDV），并证明它等于客户正净头寸之和。当诚实客户为收到的转账释放等值商品或服务时，MDV 在价格波动有界的前提下，限制任意联盟的收益。VIPER 运行在共识之上，仅当攻击窗口中每个可回滚部分的 MDV 都落在上限内时，才最终确认该块。作者证明 VIPER 最终确认的块保持最终，且没有任何具备该保证的规则能确认更多。在六个月的 Ethereum 数据上，对 1 到 1024 个块的窗口，MDV 比总额小 7 到 20 倍，因而在同样质押下可以确认更多交易量。VIPER 适用于任何带签名最终确认阶段的协议，并可替换现有容量受限协议中的总额度量。",
+      "abstractEn": "Proof-of-Stake blockchains secure hundreds of billions of dollars. To protect these funds, they deter forks by slashing validators that sign conflicting blocks, yet each colluding validator risks only its own stake. Since a fork can double-spend far more, recent protocols cap the value that can be safely finalized within an attack window, measured as the gross sum of all transfers. However, the gross sum overestimates the value at risk: a swap of equal value exposes nothing, and a chain of payments is at risk only once. As a result, these caps delay finality unnecessarily. In this work, we present VIPER, a protocol that finalizes the maximum volume that keeps double-spending unprofitable. To this end, we define the maximum double-spend value (MDV) of a ledger and show that it equals the sum of the positive net positions of its clients. When honest clients release goods or services of equal value for the transfers they receive, the MDV bounds the gain of any coalition, up to bounded price fluctuations. VIPER runs on top of consensus and finalizes a block only if every revertible part of the attack window has an MDV within the cap. We prove that a block finalized by VIPER stays final and that no rule with this guarantee finalizes more. On six months of Ethereum data, the MDV is 7x to 20x smaller than the gross sum for windows of 1 to 1,024 blocks. A protocol can thus finalize correspondingly more volume with the same stake. VIPER applies to any protocol with a signed finality phase and can replace the gross sum in existing volume-bounded protocols.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "PoS",
+        "双花",
+        "最终确认",
+        "Ethereum"
+      ],
+      "url": "https://arxiv.org/abs/2612.33652",
+      "pdf": "https://arxiv.org/pdf/2612.33652"
+    },
+    {
+      "id": "2612.35465",
+      "title": "Winter Solstice: A Compact Constant-Sum Winternitz One-Time Signature for Quantum-Secure Blockchains",
+      "authors": [
+        "Markus Jakobsson",
+        "Chanathip Namprempre",
+        "Keir Finlow-Bates"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "不用大模型，提出面向链上转账的紧凑 Winternitz 一次性签名，对象是量子安全区块链转账。",
+      "abstract": "本文描述 Winter Solstice，一种 Winternitz 一次性签名（WOTS）族的量子安全签名方案。按区块链代币转账的安全需求做优化后，其长度和验证成本接近 ECDSA。方案由一组足以满足该场景的技术构造组成。例如，哈希签名必须建立在 SHA-256 这类被充分分析的哈希原语上，但这些原语提供的安全余量远高于“认证并授权一次代币转账”所需。作者把哈希输出截断到与安全参数对应的长度，并只在转账时披露公钥，使签名在保守超过“提交到内存池直到最慢网络记入”的时间窗口内足以抵抗伪造。此外，若每个密钥对只用于一笔交易（比特币白皮书也主张这一做法），一次性签名结构更简单，复杂度和相关安全风险也更低。一种 198 字节配置在大约 1 ZettaHashes/秒的算力下需要超过 1.42 年才能破解，该估计高于当前全网算力；227 字节版本在同样算力下约需 335 年。",
+      "abstractEn": "We describe Winter Solstice, a quantum-secure signature scheme in the Winternitz One-Time Signature (WOTS) family, whose length and verification costs, when optimized based on the security needs associated with blockchain token transfers, approach those of ECDSA. Winter Solstice is based on a collection of technical constructions that provide enough security. For example, while it is imperative to base hash-based signature schemes on well-analyzed hash primitives (such as SHA-256), the security offered by such primitives vastly exceeds the security needs for the application considered: to authenticate and authorize a token transfer. Using a structure in which hash outputs are truncated to a length corresponding to a security parameter, and where public keys are only disclosed at the time of a transfer, we obtain a signature that meets the security needs to protect against forgery for a duration that conservatively exceeds the time between a signature being submitted to the mempool of a blockchain until the slowest plausible network having logged it. Furthermore, if each key pair is only used for one transaction, a practice advocated in the original Bitcoin white paper, additional benefits are obtained: One-time signature schemes result in a simplified structure, which in turn translates to reduced complexity and associated enhanced security. We provide a configuration with 198-byte signatures that would take more than 1.42 years to break by an adversary with a computational power around 1 ZettaHashes per second, an estimate exceeding the current collective hash rate; and a 227-byte version that would take 335 years for an adversary with the same computational power. The name of our scheme pays tribute to Winternitz, on whose initial structures the scheme is based, while also indicating the hope the authors have that it may signal the end of dark days for Bitcoin.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "一次性签名",
+        "抗量子",
+        "钱包",
+        "Bitcoin"
+      ],
+      "url": "https://arxiv.org/abs/2612.35465",
+      "pdf": "https://arxiv.org/pdf/2612.35465"
+    },
+    {
+      "id": "2026-3469",
+      "title": "Compact Adaptively-Secure Two-Round Lattice-based Threshold Signatures",
+      "authors": [
+        "Rutchathon Chairattana-Apirom",
+        "Ting-Chien Huang",
+        "Stefano Tessaro"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "不用大模型，给出两轮、自适应安全的格基门限签名，对象是门限钱包和签名协议。",
+      "abstract": "随着向抗量子原语过渡，以及门限签名的广泛应用，格基门限签名成为活跃研究方向。实践中很重要、也被 NIST 门限方案征集所偏好的性质是自适应安全：即使对手在协议执行中自适应腐蚀签名者，签名仍应不可伪造。目前只有少数格基门限签名具备自适应安全，而且轮数多，或签名大小和通信达到 160 KB 以上。本文提出 L-HBTS，一种基于标准 MLWE 和 MSIS 假设、具体高效的两轮自适应安全门限签名，可视为群上 HBTS-mask（Chen, CiC 2025）的格类比。方案支持大量签名者（N = 1024），签名大小 19.0 KB，每方通信 25.4 KB，大约比此前两轮自适应安全方案 Tweed（Jiang 等，EUROCRYPT 2026）和 Oriole（Jiang 等，EPRINT 2026）短 9 倍、通信小 8 倍。作者还给出 C 实现，签名协议基准显示运行时间与现有静态安全方案相当。",
+      "abstractEn": "Lattice-based threshold signatures have recently become an active area of research due to the transition to post-quantum secure primitives and the vast applications of threshold signatures. An important property in practice, and one preferred by NIST's call for threshold schemes, is adaptive security: the signatures should remain unforgeable even against adversaries that may adaptively corrupt signers during protocol executions. However, only a handful of lattice-based threshold signatures are adaptively secure, and they require many rounds or have signature sizes and communication costs of 160 KB or more. In this work, we present L-HBTS, a concretely efficient two-round adaptively secure threshold signature scheme based on standard MLWE and MSIS assumptions. Our construction can be seen as a lattice analogue of the group-based HBTS-mask (Chen, CiC '25). Our scheme supports a large number of signers (N = 1024) and achieves a signature size of 19.0 KB and a communication cost of 25.4 KB per party. This is roughly 9x shorter signature sizes and 8x smaller communication costs compared to prior two-round adaptively secure schemes, Tweed (Jiang et al., EUROCRYPT '26) and Oriole (Jiang et al., EPRINT '26). We also give a C implementation, and our signing protocol benchmark shows comparable running time to existing statically secure schemes.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "门限签名",
+        "格密码",
+        "自适应安全",
+        "钱包"
+      ],
+      "url": "https://eprint.iacr.org/2026/3469",
+      "pdf": "https://eprint.iacr.org/2026/3469.pdf"
+    },
+    {
+      "id": "2026-3449",
+      "title": "Tiercel: Three-Party Threshold Falcon with Distributed Key Generation and Key Derivation",
+      "authors": [
+        "Baokun Li",
+        "Junyi Sun",
+        "Guangfu Zeng",
+        "Junqing Xiao"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "不用大模型，实现三方门限 Falcon 签名与分布式密钥生成，对象是门限钱包节点。",
+      "abstract": "Peregrine（Garg、Kondi 与 Wang，2026）的签名可用未修改的 Falcon 验证器验证，密钥生成和签名只用整数和定点，因而适合安全多方计算。原作者在任意参与方、不诚实多数设定下做了评估，代价是每次签名数百 MB 预处理、每次密钥生成数 GB。本文提出 Tiercel，把 Peregrine 实例化到三节点运营场景：三方中一方可任意偏离，安全目标为带中止的安全。在复制秘密分享上，每次乘法在打开任何值之前都做检查，且无预处理：一次 Falcon-512 签名约 395 轮、每方 4.2 MB；分布式密钥生成约 33,000 轮、每方 28 到 52 MB。作者还加入确定性密钥生成变体，并由此得到门限 NTRU 陷门的加固分层密钥派生。全部实现并接入门限签名框架：单机经 TLS，签名约 0.43 秒，密钥生成约 4.8 秒。分布式计算与单方参考逐步一致，独立 Falcon 实现接受这些密钥和签名。此版本描述协议并报告单机测量，不含安全证明和网络测量；密钥生成很深：超过 90% 的轮次花在 3,584 比特整数的一次扩展欧几里得上。",
+      "abstractEn": "Peregrine (Garg, Kondi and Wang, 2026) is a signature scheme whose signatures are verified by the unmodified Falcon verifier and whose key generation and signing use integers and fixed-point numbers only, which makes both fit for a multiparty computation. Its authors evaluate it for any number of parties with a dishonest majority, at the price of hundreds of megabytes of preprocessing for a signature and gigabytes for a key. We present Tiercel, an instantiation of Peregrine in the setting that an operator of three signing nodes needs: three parties, of which one may deviate arbitrarily, with security with abort. On replicated secret sharing, with every multiplication checked before any value is opened and with no preprocessing, a Falcon-512 signature takes 395 rounds and 4.2 MB per party, and a distributed key generation takes about 33,000 rounds and 28 to 52 MB per party. We add a deterministic variant of the key generation, from which we obtain hardened hierarchical key derivation for a threshold NTRU trapdoor. Everything is implemented and integrated in a threshold-signing framework: on one machine, over TLS, a signature takes 0.43 s and a key generation 4.8 s. The distributed computations agree with a single-party reference step by step, and an independent Falcon implementation accepts the keys and the signatures. This version describes the protocols and reports measurements on one machine; it contains no security proofs and no measurements over a network, and the key generation is deep: more than 90% of its rounds are one extended gcd on integers of 3,584 bits.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "门限签名",
+        "Falcon",
+        "MPC",
+        "密钥生成"
+      ],
+      "url": "https://eprint.iacr.org/2026/3449",
+      "pdf": "https://eprint.iacr.org/2026/3449.pdf"
+    },
+    {
+      "id": "2026-3420",
+      "title": "When Can Bitcoin Be Broken? Hardware Requirements for Shor's Algorithm on secp256k1",
+      "authors": [
+        "Gyeongju Song",
+        "Siwoo Eum",
+        "Seungwon Lee",
+        "Hwajeong Seo"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "不用大模型，估算用 Shor 算法攻破 Bitcoin secp256k1 所需量子硬件，对象是 Bitcoin 钱包密钥。",
+      "abstract": "Bitcoin 在椭圆曲线 secp256k1 上签名，Shor 算法可在多项式时间内破解。已有针对 256 比特曲线的估计在门分解、Shor 层结构和物理模型上不一致，难以直接比较。作者把已发表的 secp256k1 点加电路统一到同一约定，组装进带窗口结构的 Shor 算法，并在表面码模型、QLDPC 模型，以及他们复现的 Babbush 等人反应受限模型下估计物理成本。随后给出硬件需求：能从暴露公钥导出私钥（静态攻击），或在平均 10 分钟出块时间内从待处理交易导出私钥（花费时攻击）的最小机器。在表面码模型、错误率 10⁻³、码周期 1 µs 下，静态攻击大约需要一百万物理量子比特；空间优化的 Schrottenloher 电路约 9.6 小时/密钥，Luo 等人设计约 9.9 天/密钥。该模型下只有 Kim 等人的两个低深度设计能做花费时攻击。较小机器用原地设计，需要 8,622,804 个物理量子比特，逻辑无错概率约 0.30。作者复现的反应受限模型所需物理量子比特多于 Babbush 等人报告的数量。该模型下，空间优化电路可从预计算（primed）状态对 811,552 个物理量子比特做花费时攻击，其中 90.8% 的逻辑量子比特在冷存储，并在下一区块前完成的概率为 41.7%。静态攻击针对约 6,900,000 枚暴露密钥背后的 BTC。IonQ 对 2030 年 2,000,000 物理量子比特的目标超过表面码静态攻击需求，但其时钟较慢，只支持静态攻击，且每密钥需数周到数月。",
+      "abstractEn": "Bitcoin signs payments on the elliptic curve secp256k1, which Shor's algorithm breaks in polynomial time. Published estimates for 256-bit curves differ in gate decompositions, Shor-level structures, and physical models and cannot be compared directly. We recount published point addition circuits for secp256k1 under one convention, assemble them into Shor's algorithm with one windowed structure, and estimate physical costs under a surface-code model, a QLDPC model, and our reimplementation of the reaction-limited model of Babbush et al. We then determine the hardware requirement, the smallest machine on which an evaluated design derives a private key from an exposed public key (at-rest attack) or from a pending transaction within the 10-minute average block time (on-spend attack). Under the surface-code model at an error rate of 10^-3 and a code cycle of 1 us, at-rest attacks need about one million physical qubits, with 9.6 hours per key for the space-optimized circuit of Schrottenloher or 9.9 days for the design of Luo et al. Only the two low-depth designs of Kim et al. allow on-spend attacks under this model. The smaller machine runs the in-place design on 8,622,804 physical qubits, and its run is free of logical errors with probability about 0.30. Our reimplementation of the reaction-limited model gives more physical qubits than Babbush et al. report. In this model, the space-optimized circuit allows on-spend attacks from a precomputed (primed) state on 811,552 physical qubits, with 90.8% of the logical qubits in cold storage, and finishes before the next block with probability 41.7%. At-rest attacks target about 6,900,000 BTC behind exposed keys. IonQ's target of 2,000,000 physical qubits for 2030 exceeds the surface-code at-rest requirement, but its slow clock allows only at-rest attacks, at weeks to months per key.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "Bitcoin",
+        "Shor 算法",
+        "量子攻击",
+        "secp256k1"
+      ],
+      "url": "https://eprint.iacr.org/2026/3420",
+      "pdf": "https://eprint.iacr.org/2026/3420.pdf"
+    },
+    {
+      "id": "2612.36291",
+      "title": "Quantum Bitcoin: Quantum Work with Classical Verification",
+      "authors": [
+        "Mohammed Barhoush",
+        "Ramis Movassagh"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "不用大模型，构造可经典公开验证的量子工作量证明，对象是 Bitcoin 类 PoW 共识。",
+      "abstract": "工作量证明（PoW）是 Bitcoin 等加密货币安全的核心：它让新交易区块被验证并加入链。PoW 谜题求解可能很重，但验证很快。量子工作量证明（PoQW）要求生成证明需要量子计算。以往 PoQW 方案缺两个要点：验证应使用公开经典算法，任何人都能验证；要体现“量子工作”，还需要对生成证明所需量子计算量给出下界。本文在量子随机预言模型（QROM）下给出两个带确定性公开经典验证的 PoQW 构造，都建立在 Yamakawa–Zhandry 关系（FOCS 2022）上：该谜题有高效量子算法，但对经典算法困难。第一种构造采矿需要量子计算机，但大部分“工作”仍可通过经典搜索完成。第二种保证采矿中的工作是量子的。作者证明，即使经典查询是多项式次，任何成功矿工的量子预言查询次数也必须随谜题难度增长。验证仍经典高效，但代价随难度增长。利用 Fiat–Shamir 采样和 Merkle 树，他们在保持量子工作下界的同时缩短证明并降低验证成本。",
+      "abstractEn": "Proof of work (PoW) is central to the security of many cryptocurrencies such as Bitcoin. In such systems, PoW enables new blocks of transactions to be validated and added to the blockchain. A PoW puzzle may require significant computational work to solve, but its solution can be verified quickly. A proof of quantum work (PoQW) is a puzzle designed so that generating a proof requires quantum computation. However, previous PoQW proposals lacked two important features. First, verification should use a public classical algorithm, allowing anyone to verify a proof. Second, capturing the notion of \"quantum work\" requires a lower bound on the amount of quantum computation needed to produce a proof. We give two PoQW constructions with deterministic public classical verification in the quantum random-oracle model (QROM). Both are built on the Yamakawa-Zhandry relation (FOCS 2022), which is a puzzle that admits an efficient quantum algorithm but is hard for classical algorithms. In the first construction, mining requires a quantum computer, but most of the \"work\" can nevertheless be done through a classical search. The second PoQW ensures that the work done in mining is quantum. We prove that any successful miner must make a number of quantum oracle queries that grows with the difficulty of the puzzle, even with polynomially many classical queries. Verification remains classically efficient, but its cost grows with the difficulty. Using Fiat-Shamir sampling and Merkle trees, we improve efficiency by reducing both proof length and verification cost while preserving the quantum-work lower bound.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "PoW",
+        "量子计算",
+        "共识",
+        "Bitcoin"
+      ],
+      "url": "https://arxiv.org/abs/2612.36291",
+      "pdf": "https://arxiv.org/pdf/2612.36291"
+    }
+  ]
+}
