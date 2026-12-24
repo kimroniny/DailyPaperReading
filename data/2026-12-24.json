@@ -1,0 +1,221 @@
+{
+  "date": "2026-12-24",
+  "papers": [
+    {
+      "id": "10.1109-tse.2026.3767151",
+      "title": "Seeing the Forest and the Trees: Multi-Granularity Vulnerability Cause-Guided Vulnerability Repair with Trace-level Context",
+      "authors": [
+        "Zhenlei Ye",
+        "Xiaobing Sun",
+        "Sicong Cao",
+        "Ting Zhang",
+        "Lili Bo",
+        "Xiaoxue Wu",
+        "Bin Li"
+      ],
+      "year": 2026,
+      "venue": "TSE",
+      "abstractOneWord": "用 LLM 做跨过程、多粒度原因引导的漏洞修复，对象是 VulnLoc 上的传统软件漏洞。",
+      "abstract": "自动漏洞修复（AVR）能减轻人工补漏洞的负担，近来基于大语言模型的 AVR 在真实漏洞上也有进展。现有方法往往忽略动态的跨过程漏洞上下文，而且定位工具给出的动态可疑点和补丁生成器做的静态原因分析对不上，两者不一致时修复效果会下降。本文提出 MultiRepair：先动态收集与漏洞相关的函数，并建立实参与形参的对应，构造跨过程漏洞上下文；再做多粒度原因分析，把每条可疑语句拆到语句、表达式和 token 三级，每一级都当作可能原因，引导大模型生成针对性补丁候选。在常用的 VulnLoc 数据集上，MultiRepair 生成 33 个看似合理的补丁，并成功修复 20 个漏洞，比 11 个现有基线多 6 到 28 个合理补丁、多 7 到 17 个正确补丁。对大模型未见过的漏洞，57 个里修对了 28 个。",
+      "abstractEn": "Automated Vulnerability Repair (AVR) has garnered significant attention for its potential to reduce the manual effort required in vulnerability mitigation. Recent advances in Large Language Model (LLM)-based AVR approaches have shown promise in repairing real-world vulnerabilities. However, they ignore the dynamic inter-procedural vulnerability context. Moreover, there is a gap between the dynamic suspiciousness reported by the localization tool and the static vulnerability cause analysis of the patch generator, impacting the AVR performance when they are not aligned. To address these two challenges, we propose MultiRepair, an LLM-based approach that provides inter-procedural vulnerability context and explores all potential vulnerability causes. First, MultiRepair dynamically collects vulnerability-relevant functions and then constructs mappings between actual and formal parameters to construct inter-procedural vulnerability context. Second, it then performs multi-granularity vulnerability cause analysis, decomposing each suspicious line into statement-, expression-, and token-level components. Each granularity is treated as a potential cause to guide the LLM in generating targeted patch candidates. Evaluations on the widely used VulnLoc dataset show that MultiRepair generates 33 plausible patches and successfully repairs 20 vulnerabilities, representing 6~28 more plausible patches and 7~17 more correct patches than eleven state-of-the-art baselines. For unseen vulnerabilities of LLMs, MultiRepair successfully repairs 28 out of 57 vulnerabilities, demonstrating its effectiveness on emerging vulnerabilities.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "漏洞修复",
+        "LLM",
+        "跨过程上下文",
+        "VulnLoc"
+      ],
+      "url": "https://doi.org/10.1109/tse.2026.3767151",
+      "pdf": "https://doi.org/10.1109/tse.2026.3767151"
+    },
+    {
+      "id": "2612.37424",
+      "title": "Digital Nudges for Secure Development: A Controlled Experiment on LLM-Assisted Coding",
+      "authors": [
+        "Nicolás E. Díaz Ferreyra",
+        "Fatemeh Fard",
+        "Mohamed Gamal",
+        "Joy Umejiego",
+        "Riccardo Scandariato"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用风险框架的数字助推，促使开发者对 LLM 生成代码跑静态分析，对象是传统软件开发。",
+      "abstract": "大语言模型正在改变软件开发方式，但生成的代码仍可能带安全弱点，而开发者常常缺少检查它们的能力、动力或意识。本文用数字助推引导开发者在使用 LLM 编程助手时采取更安全的行为。作者做了一项 97 名从业者的组间对照实验，比较两种助推（带风险说明 vs 不带）对使用静态分析工具检查 LLM 生成代码的影响。实验界面记录了三个安全相关编程任务中的交互，并配合前后问卷测量动机、风险承受、自我效能、信任和行为意向。结果显示，看到风险框架助推的人，经扫描器改代码的次数显著更多；他们对 LLM 编程工具的信任也显著上升，不带风险说明的助推则没有这一变化。路径分析未发现扫描器改动与风险承受、自我效能或信任变化相关；但自我效能的提高与行为意向的提高正相关。作者认为风险框架干预能促进 LLM 辅助编程中的安全行为，而提高自我效能可能让效果更持久。",
+      "abstractEn": "CONTEXT: Large Language Models (LLMs) are rapidly changing the way software systems are developed thanks to their code generation and semantic reasoning capabilities. Yet, LLM-generated code may contain security weaknesses that require close scrutiny by software developers who often lack the expertise, motivation, or awareness to address them. OBJECTIVES: This work explores the use of digital nudges to guide developers' security behavior when interacting with LLM coding assistants. METHODS: We conducted a controlled between-subjects experiment with 97 software practitioners to compare two nudge variants (risk-framed vs. non-risk-framed) encouraging the use of a Static Analysis Tool (SAT) to identify security weaknesses in LLM-generated code. Using a custom web-based experimental interface, we recorded participants' interactions (e.g., SAT-mediated code changes) across three security-relevant coding tasks. These behavioral data were complemented by pre- and post-experiment questionnaires assessing psychological factors relevant to secure coding behavior, including motivation, risk tolerance, self-efficacy, trust, and behavioral intentions. RESULTS: Participants exposed to the risk-framed variant (Nudge 2) made significantly more scanner-mediated code changes than those exposed to the standard variant without explicit security-risk information (Nudge 1). Trust in LLM-based coding tools increased significantly after exposure to Nudge 2 but remained unchanged after Nudge 1. Path analysis found no association between scanner-mediated changes and changes in risk tolerance, self-efficacy, or trust. Increases in self-efficacy were nevertheless positively associated with increases in behavioral intention. CONCLUSION: Although risk-framed interventions can promote security-aware behavior in LLM-assisted coding, strengthening self-efficacy may help yield more enduring effects.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "安全编码",
+        "LLM 编程助手",
+        "静态分析",
+        "数字助推"
+      ],
+      "url": "https://arxiv.org/abs/2612.37424",
+      "pdf": "https://arxiv.org/pdf/2612.37424"
+    },
+    {
+      "id": "2612.30548",
+      "title": "SynForge: Agentic AI-assisted Secured High-Level Synthesis for Integrated Circuits",
+      "authors": [
+        "Tishya Sarma Sarkar",
+        "Upasana Mandal",
+        "Sarani Bhattacharya",
+        "Debdeep Mukhopadhyay"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用 RAG 与多智能体做带掩码的安全高层次综合，对象是密码芯片门级网表。",
+      "abstract": "大语言模型加快了硬件描述语言生成，但芯片设计还要求可靠、可综合、安全。密码电路里很小的实现差异就可能造成侧信道泄漏。本文给出一个面向综合阶段的 AI EDA 框架：据作者所知，它是首个同时生成通用门级网表和面向开源 PDK 的工艺映射网表的方法。框架用检索增强（RAG）知识库和多智能体流水线生成支持掩码的网表，分别负责安全原语选择、综合规划和工艺映射；知识库提供安全模板和实现约束。生成–检查–修正循环会检查结构正确性、掩码合规和工艺兼容，以减少幻觉并得到可综合的安全硬件。",
+      "abstractEn": "AI-driven chip design is reshaping electronic design automation (EDA). As Moores Law slows and 3D stacking and chiplet architectures gain traction, AI-enabled toolchains are expected to automate more of the design flow, leaving manual input to specialized tasks. Recent advances in large language models (LLMs) have accelerated hardware-design automation, especially hardware description language (HDL) generation. Yet the key challenge extends beyond code generation: designs must also be reliable, synthesizable, and secure. In cryptographic circuits, even small implementation differences can introduce unintended information leakage through side channels, including in designs intended to be protected. We present an AI-powered EDA framework that generates synthesized gate-level netlists for complex hardware designs. While most existing AI-driven tools focus on behavioral HDL generation, our framework addresses the synthesis stage. To our knowledge, it is the first to generate both generic gate-level and technology-mapped netlists targeting contemporary open-source process design kits (PDKs). Few existing tools address security-aware design, and generated HDL may still contain vulnerabilities. Our framework generates masking-enabled netlists using a retrieval-augmented generation (RAG) knowledge base and a multi-agent pipeline. Specialized agents handle security-primitive selection, synthesis planning, and technology mapping, while the knowledge base supplies security templates and implementation constraints. An iterative generate-check-refine workflow validates candidate netlists for structural correctness, masking compliance, and technology compatibility before finalization. This approach helps reduce hallucinations and enables the generation of synthesis-ready secure hardware.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "硬件安全",
+        "高层次综合",
+        "多智能体",
+        "掩码"
+      ],
+      "url": "https://arxiv.org/abs/2612.30548",
+      "pdf": "https://arxiv.org/pdf/2612.30548"
+    },
+    {
+      "id": "2612.37414",
+      "title": "From Detection to Fixing: A Root-Cause-Driven Agentic Repair Framework for RTL Power Side-Channel Leakage",
+      "authors": [
+        "Yingjie Xia",
+        "Hao Tong",
+        "Li Kuang",
+        "Jiaji He",
+        "Qian Peng"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用定位图和安全规则库驱动的 LLM agent 修复 RTL 功耗侧信道泄漏，对象是芯片 RTL。",
+      "abstract": "RTL 功耗侧信道评估能发现泄漏，但自动修复仍受限制：观测到泄漏不等于找到根因，大模型也缺少修复这类泄漏的知识，而且一次修复还可能引入新泄漏。本文提出根因驱动的 agent 修复框架。先用泄漏传播图沿与秘密相关的路径回溯，把观测汇总成修复根因，以控制面积开销；再从已有研究和案例建安全规则库，经局部 RTL 验证后约束规划、修复和审查三个 agent；每次修复后做功能回归、综合和泄漏复测，直到没有残余泄漏或用尽迭代预算。四个评测核心上，修复后的设计通过整核 TVLA，映射面积比各核最小的 TVLA 通过基线低 4.4% 到 38.9%。FPGA 上对修复后的 AES，10 万条功耗迹仍无法用一阶 CPA 恢复第一个密钥字节。",
+      "abstractEn": "RTL power side-channel (PSC) leakage assessment can detect leakage weaknesses in chip design, but automated repair from these observations remains limited: leakage observations do not reveal the leakage root cause; large language models (LLMs) still lack the knowledge required for PSC leakage repair; a repair may itself introduce new leakage. To address these limitations, this paper presents a root-cause-driven agentic repair framework for RTL PSC leakage. First, the framework adopts a root-cause localization method based on leakage propagation graph analysis, which traces secret-related paths backward and aggregates leakage observations into repair root causes to reduce area overhead. Second, we build a security rule library for PSC leakage repair from prior studies and repair cases, refine its applicability conditions and constraints through local RTL validation, and use it to guide the planning, repair, and review agents. Finally, we adopt a verification-feedback mechanism that re-checks every repaired design with functional regression, synthesis, and leakage reassessment, iterating until no residual leakage is detected or the iteration budget is exhausted. Across all four evaluated cores, the repaired designs pass whole-core TVLA and occupy 4.4%-38.9% less mapped area than the smallest compared TVLA-passing baseline for each core. Through FPGA testing of the repaired AES, the first key byte cannot be recovered by the first-order correlation power analysis (CPA) with 100,000 power traces, showing significant improvement in leakage protection. Our code and data will be made available.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "侧信道修复",
+        "RTL",
+        "LLM agent",
+        "硬件安全"
+      ],
+      "url": "https://arxiv.org/abs/2612.37414",
+      "pdf": "https://arxiv.org/pdf/2612.37414"
+    },
+    {
+      "id": "10.1109-tdsc.2026.3765966",
+      "title": "Byzantine Fault Tolerant Decentralized Identity for Autonomous AI Agents",
+      "authors": [
+        "Mulenga Mukupa Rossini",
+        "Qi Xia",
+        "Jianbin Gao",
+        "Hu Xia",
+        "Radwa El Bourari",
+        "Kombou Victor",
+        "Befoum Stephane Richard",
+        "Zhang YuXuan"
+      ],
+      "year": 2026,
+      "venue": "TDSC",
+      "abstractOneWord": "用 Ethereum 合约和 BFT 观察者做去中心化身份恢复与对账，对象是链上 DID / 自治 agent。",
+      "abstract": "跨去中心化服务运行的自治 agent 需要在控制密钥或部分参与者被攻破时，身份操作仍然可靠。本文提出 BFT-SH-Recovery：由观察者签发证明的 DID 恢复机制；以及 BFT-MV-Reconciliation：借助账本调和分歧 DID 视图。BFT-SH 把基于策略的恢复资格与证书验证分开。在恰好 3f+1 个准入观察者、至多 f 个拜占庭观察者、且需要 2f+1 份不同有效背书的纪元模型下，它提供证书冲突安全；活性还要求有足够合格背书者接受同一提案、消息及时到达以及账本接受/最终确认。BFT-MV 只保证实际对照同一安全已最终确认账本视图解析同一 DID 的诚实 agent 的规范状态相等，不保证触发完备或最终一定对账。作者用 Ethereum 智能合约和 IPFS 实现，并通过 Sepolia 历史执行、本地合约与对抗测试以及受控 E4 仿真评估。E4 中 2800 个模型内随机情形全部对账，140 个虚高 D4 情形仍未解决，说明基于触发的进展有边界。这些结果对应所评配置，不是对主网最终性的普遍保证。",
+      "abstractEn": "Autonomous AI agents operating across decentralized services require identity operations that remain dependable when controller keys or participating agents are compromised. We present BFT-SH-Recovery, a watcher-certified mechanism for decentralized identifier (DID) recovery, and BFT-MV-Reconciliation, a ledger-assisted mechanism for reconciling divergent DID views. BFT-SH separates policy-based recovery eligibility from certificate verification. Under an epoch-bounded model with exactly 3f+1 admitted watchers, at most f Byzantine watchers, and 2f+1 distinct valid endorsements, it provides certificate-conflict safety; progress additionally requires sufficient responsive eligible endorsers to accept the same eligible proposal, timely message delivery, and ledger acceptance/finality. BFT-MV ensures canonical-state equality only for honest agents that actually resolve the same DID against the same safe finalized ledger view; it does not guarantee trigger completeness or eventual reconciliation. We implement the mechanisms using Ethereum smart contracts and IPFS and evaluate them through historical Sepolia execution, local contract and adversarial tests, and controlled E4 simulations. In E4, all 2,800 within-model stochastic cases reconciled under the tested simulator conditions, while the 140 false-high D4 cases remained unresolved, illustrating the limits of trigger-based progress. These results characterize the evaluated configurations, not universal convergence or mainnet finality.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "去中心化身份",
+        "BFT",
+        "智能合约",
+        "Ethereum"
+      ],
+      "url": "https://doi.org/10.1109/tdsc.2026.3765966",
+      "pdf": "https://doi.org/10.1109/tdsc.2026.3765966"
+    },
+    {
+      "id": "10.1109-tdsc.2026.3767534",
+      "title": "Combating NFT Copymints in Blockchain Networks: An Image Hashing Approach",
+      "authors": [
+        "Arad Kotzer",
+        "Pedro Reviriego",
+        "Javier Conde Diaz",
+        "Ori Rottenstreich"
+      ],
+      "year": 2026,
+      "venue": "TDSC",
+      "abstractOneWord": "用图像哈希和 BK 树在链上大规模查近重复 NFT，对象是区块链 NFT 集合。",
+      "abstract": "NFT 常以独特性定价，复制铸造会直接威胁这一前提。链上交易结构和可对已有 NFT 做修改再铸造，使得查重必须对照链上全部已存 NFT，成本很高。本文提出基于图像哈希的可扩展查重：组合多种图像哈希提高准确率，并用 BK 树在大规模集合上做近重复查找。实验显示准确率接近现有最强图像复制检测器，每张图大约只需 54 字节。作者还给出可接到区块链系统上的模型，并用 BK 树加速，同时提供开源实现。",
+      "abstractEn": "Non-fungible tokens (NFTs) are digital assets representing ownership or proof of authenticity of unique items. Duplicate NFTs are a major threat to the NFT ecosystem as often the value of NFTs is based on uniqueness. Detecting duplicates is inherently challenging due to the NFT transaction structure on the blockchain and flexibility in producing them as a modification of another NFT. Moreover, this is particularly difficult as the detection has to examine potential similarity to all NFTs already stored in the blockchain. In this paper, we present an efficient and scalable duplication detection approach based on image-hash functions. The proposed approach combines several image-hash functions to improve detection accuracy, while BK-trees are used to support scalable near-duplicate lookup over large NFT collections. The approach was evaluated by experiments and compared to a state-of-the-art image duplication detector, achieving accuracy close to it while requiring only about 54 bytes per image. Additionally, we propose a model that can be applied to blockchain systems for NFT duplication detection, using BK-trees to accelerate the process. Finally, we provide an open-source implementation for the proposed model.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "NFT",
+        "复制铸造",
+        "图像哈希",
+        "区块链"
+      ],
+      "url": "https://doi.org/10.1109/tdsc.2026.3767534",
+      "pdf": "https://doi.org/10.1109/tdsc.2026.3767534"
+    },
+    {
+      "id": "2612.38273",
+      "title": "Testing Security Conditions for Bitcoin's Post-Quantum Migration: Spending Paths, Adoption and Residual Access",
+      "authors": [
+        "Nazmus Salehin Sammo"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用 Tamarin 和 Bitcoin Core 实验检查比特币后量子迁移的花费路径与残留访问，对象是 Bitcoin 钱包/共识规则。",
+      "abstract": "比特币转向后量子签名时，共存阶段可能暴露币，旧花费路径退役时又可能把持有者锁在外面。作者定义六种共识状态，把授权和持续访问条件分开。Tamarin 模型显示，混合花费可能泄露仍能打开现存纯曲线叶子的曲线密钥，包括 Waystone 方案中钱包在两条路径共用一把 P-521 密钥的情形。在枚举的叶子语言里，没有固定策略既能抵抗曲线被同时攻破，又能在唯一后量子凭证丢失后仍留下可用签名集合。作者用 3393 天历史手续费回放高度 900,000 处 1.6986 亿个输出：假设 18% 休眠、每个迁移输入 109 vB、手续费预算 10% 时，45.20% 的原始输出会移动，其中恰好 546 聪的输出占 29%。25% 预算在第 3244 天达到 80% 价值、60% 输出的示例目标，但手续费序列反转或快照后 550 天内达不到。到达该交叉时，只有 38.252% 的原始输出能单独承担之后 0.5 sat/vB 下 2136 vB 的后量子花费。作者还在打过补丁的 Bitcoin Core regtest 上测实验规则：只检查见证版本的截止条件会接受迁入已无法再花的输出；被攻破的旧密钥持有者登记对抗恢复声明后取走了币；在放宽中继策略下被接受的交易在激活时破坏了区块模板构造。后续测试规则修好了目的地和模板故障，但所有权冲突仍在。结论只适用于所述符号模型、采用与手续费假设以及隔离的 regtest 链。",
+      "abstractEn": "Bitcoin's transition to post-quantum (PQ) signatures can expose coins during coexistence and strand owners when older spending paths retire. We define six consensus states with separate authorisation and continued-access conditions. In Tamarin models, a hybrid spend can disclose a curve key that still unlocks a live curve-only leaf, including in outputs built on the Waystone proposal if a wallet shares one P-521 key across both paths. In the enumerated leaf language, no fixed policy both resists a joint break of the curves and leaves a usable signing set after loss of its sole PQ credential. We replay 3,393 days of historical fees on 169.86 million outputs at height 900,000. With assumed 18 per cent dormancy, 109 virtual bytes (vB) per migrated input and a 10 per cent fee budget, 45.20 per cent of original outputs move. Outputs of exactly 546 satoshis make up 29 per cent of that population. A 25 per cent budget reaches an illustrative target of 80 per cent of value and 60 per cent of outputs on day 3,244. It misses that target when the fee record is reversed and within the 550 days of fees after the snapshot. At that crossing, only 38.252 per cent of originals can individually fund a later 2,136-vB PQ spend at 0.5 sat/vB. We also test our own experimental rules in patched Bitcoin Core on regtest. A cutoff that checked only the witness version accepted a migration into an output that could no longer be spent. A holder of the compromised legacy key registered a rival recovery claim and recovered the coins. A transaction admitted under our relaxed relay policy broke block-template construction at activation. Later test rules fixed the destination and template faults, but the ownership conflict remained. The findings apply to the stated symbolic models, adoption and fee assumptions and isolated regtest chains.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "Bitcoin",
+        "后量子迁移",
+        "Tamarin",
+        "钱包安全"
+      ],
+      "url": "https://arxiv.org/abs/2612.38273",
+      "pdf": "https://arxiv.org/pdf/2612.38273"
+    },
+    {
+      "id": "2612.38960",
+      "title": "Deanonymizing Blockchain RPC Users via Transaction Behavior Patterns",
+      "authors": [
+        "Huilin Li",
+        "Shan Wang",
+        "Minghui Xu",
+        "Yihao Guo",
+        "Yong Yu",
+        "Xiuzhen Cheng"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用交易时序和密文包长刻画 RPC 用户行为并对照账本去匿名，对象是 Ethereum 钱包 RPC。",
+      "abstract": "钱包常用 RPC 访问区块链，而不直接加入点对点网络。已有工作用流量时序把被监测 IP 零成本关联到链上假名，但只看单笔交易，并靠交易速率过滤排除持续候选，对活跃用户效果有限。本文观察同一 RPC 用户一段时间的交易会形成序列，跨交易属性共同暴露行为模式；加密 RPC 流量还会通过提交包长暴露交易大小，有助于区分时序相近的交易。攻击把这一行为模式映射到公开账本活动，不再依赖交易速率过滤。作者给出成功概率的数学模型，在 Ethereum 主网做大规模测量，并用真实 MetaMask 流量验证。数值评估在检测和配对理想时，30 轮内对普通、活跃和混合目标群体成功率约 94%；Sepolia 端到端评估识别出 10 个目标中的 9 个（90%），配对准确率 93.20%。",
+      "abstractEn": "Wallet applications commonly rely on RPC services to access blockchains without directly participating in the peer-to-peer network. This access model introduces privacy risks: existing work exploits traffic timing to link a monitored IP address to a blockchain pseudonym at zero transaction cost. However, it reasons from individual transaction observations and relies on transaction-rate filtering to eliminate persistent candidates, limiting its effectiveness against active users. We observe that transactions generated by the same RPC user over time form a transaction sequence. The properties observed across these transactions collectively reveal the target user's transaction pattern. Beyond temporal information, encrypted RPC traffic also exposes transaction size through submission packet lengths. This additional property helps separate transactions with similar timing and enhances the distinction between the target user's transaction pattern and non-target users. Our attack maps the resulting transaction pattern to public ledger activity without relying on transaction-rate filtering. We mathematically model the attack success probability, conduct large-scale measurements on Ethereum mainnet, and validate the attack using real-world MetaMask traffic. In the numerical evaluation, assuming perfect detection and pairing, our attack achieves a success rate of approximately 94% across normal, active, and mixed target populations in 30 rounds. In the end-to-end evaluation on Sepolia, it identifies 9 of 10 targets (90%) with a pairing accuracy of 93.20%.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "RPC",
+        "去匿名",
+        "钱包",
+        "Ethereum"
+      ],
+      "url": "https://arxiv.org/abs/2612.38960",
+      "pdf": "https://arxiv.org/pdf/2612.38960"
+    }
+  ]
+}
