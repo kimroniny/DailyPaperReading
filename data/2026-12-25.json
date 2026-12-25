@@ -1,0 +1,264 @@
+{
+  "date": "2026-12-25",
+  "papers": [
+    {
+      "id": "10.1145-3877231",
+      "title": "ConCovUp: Effective Agent-Based Test Driver Generation for Concurrency Testing",
+      "authors": [
+        "Yuandao Cai",
+        "Shuhao Fu",
+        "Wensheng Tang",
+        "Cheng Wen",
+        "Shengchao Qin",
+        "Charles Zhang"
+      ],
+      "year": 2026,
+      "venue": "TOSEM",
+      "abstractOneWord": "用多智能体和大模型结合静态分析，为并发测试自动生成驱动，对象是 C/C++ 多线程库。",
+      "abstract": "并发测试对提升多线程程序的可靠性和安全很重要。TSan 这类动态分析依赖能在运行时走到关键共享内存交互的测试驱动，但现有做法多盯顺序逻辑，并发测试驱动的自动生成仍不足。大模型生成顺序测试已有进展，但对并发语义理解不够，很难直接写出有效的并发驱动。本文提出 ConCovUp：多智能体框架，把大模型和程序分析结合起来。先用静态分析抽出共享内存访问及其调用上下文；对难以到达的访问，用大模型做反向追踪，根据路径约束反推具体输入，再按动态执行反馈迭代改测试。在 9 个真实 C/C++ 库上，平均共享内存访问对覆盖率（SMAP Coverage）达到 68.1%，通用 Claude Code agent 基线为 36.6%，不用大模型的 API 模糊测试基线为 12.2%。",
+      "abstractEn": "Concurrency testing is essential to improve the reliability and security of multi-threaded programs. Dynamic analysis tools (e.g., TSan) depend on high-quality test drivers that reach critical shared-memory interactions at runtime. However, current testing practices predominantly focus on sequential logic, leaving a critical gap in automated test driver generation for concurrency testing. Recently, Large Language Models (LLMs) have shown promise in generating sequential tests, but they struggle to produce effective concurrent test drivers without a deep understanding of concurrency semantics. This paper presents ConCovUp, a novel multi-agent framework that combines LLMs with program analysis. ConCovUp grounds test generation in static analysis to extract shared memory accesses and their calling contexts. To trigger hard-to-reach accesses, it introduces an LLM-driven backward tracing approach, leveraging the model's semantic reasoning to deduce concrete inputs that satisfy complex path constraints, and iteratively refines the generated tests via dynamic execution feedback. Our evaluation on nine real-world C/C++ libraries shows that ConCovUp achieves 68.1% average Shared Memory Access Pair Coverage (SMAP Coverage), compared with 36.6% for a general Claude Code agent baseline and 12.2% for a non-LLM API fuzzing baseline.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "并发测试",
+        "测试生成",
+        "多智能体",
+        "C/C++"
+      ],
+      "url": "https://doi.org/10.1145/3877231",
+      "pdf": "https://arxiv.org/pdf/2605.09573"
+    },
+    {
+      "id": "2612.40696",
+      "title": "Triangulating SAST False Positives and Rule Defects through Semantic Consistency Checking",
+      "authors": [
+        "Kaixuan Li",
+        "Yixiang Chen"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用 agent 按规则意图、实现机制和代码观察做一致性核对，过滤 SAST 误报并指出规则缺陷，对象是 Java 与 C/C++ 及 CodeQL 等工具。",
+      "abstract": "误报是静态应用安全测试（SAST）落地的主要障碍。多数告警确认方法只看被标出的代码，把「这条告警是不是误报」和「这条规则设计得对不对」缠在一起。拆开这两问，才能解释告警为何触发，并找出系统性误报背后的规则缺陷。本文把告警确认写成语义一致性三角：意图–机制、机制–观察、意图–观察三条边，两条边判告警，一条边判规则。一次分析同时给出逐条告警判定，以及指出系统性误报设计问题的规则级报告。作者实现了 agent 原型 TriGuard，按需抽取规则文档和代码观察，不需要标注数据。在 OWASP Benchmark 上，把 CodeQL 的精确率从 72.71% 提到 100%，召回 98.80%，F1 从 84.20% 提到 99.40%；在 11 个 C/C++ 项目上，把 Infer 的 1211 条告警收到 92 条、Cppcheck 的 259 条收到 50 条，并发现一处此前未知的堆越界读。真实项目中报告 13 个漏洞（维护者确认 9 个、修复 7 个，含 3 个 CVE）以及 4 个 SAST 工具上的 13 处规则缺陷（上游合入 9 处）。",
+      "abstractEn": "False positives are the dominant barrier to the adoption of Static Application Security Testing (SAST). Most warning-confirmation methods judge the flagged code in isolation, which entangles two questions at different scopes: whether this warning is false, and whether its rule is well-designed. Disentangling them lets a method explain why a warning fires and surface the rule defects behind systematic false positives. We recast SAST warning confirmation as structured semantic triangulation via the Semantic Consistency Triangle, which confirms a warning by diagnosing why it fired. The triangle decomposes confirmation into three independently checkable edges (Intent-Mechanism, Mechanism-Observation, Intent-Observation) at two scopes, where two edges judge the warning and one judges the rule. A single pass thus yields two complementary outputs: a per-warning decision that filters false positives, and a rule-level report that pinpoints the design flaw behind systematic ones for upstream repair. We instantiate it in TriGuard, an agentic prototype that extracts rule context and constructs code observations on demand, requiring no labeled data. On the OWASP Benchmark, TriGuard lifts CodeQL's precision from 72.71% to 100% at 98.80% recall, raising F1 from 84.20% to 99.40%; on 11 C/C++ projects it reduces 1,211 Infer warnings to 92 and 259 Cppcheck warnings to 50, surfacing a previously-unknown heap out-of-bounds read; and across real-world projects it reports 13 vulnerabilities (9 acknowledged by maintainers, 7 fixed, including 3 CVEs) and 13 rule defects across four SAST tools (9 merged upstream).",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "SAST 误报",
+        "告警研判",
+        "CodeQL",
+        "LLM agent"
+      ],
+      "url": "https://arxiv.org/abs/2612.40696",
+      "pdf": "https://arxiv.org/pdf/2612.40696"
+    },
+    {
+      "id": "2612.40402",
+      "title": "TriageGuard: Evidence-Cited Memory Forensics and Cryptographic Malware Triage with an Injection-Resistant LLM Report",
+      "authors": [
+        "Sagnik Basu",
+        "Arjun Mittal"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用抗注入的大模型根据带编号出处的证据写内存取证报告，对象是 Windows/Linux 内存镜像里的勒索与窃密恶意软件。",
+      "abstract": "勒索软件和窃凭恶意软件最有用的证据往往在内存里：注入代码、加载的密码算法、活密钥和会话令牌。现有工具各管一块；能写事件报告的大模型既容易写没有依据的结论，又会被证据里的提示注入打到。本文提出 TriageGuard：输入 Windows 或 Linux 内存镜像，用 Volatility 3 抽出进程和注入代码，用 Dempster-Shafer 置信度识别密码算法，按 NIST SP 800-57 检查每把 RSA 密钥，恢复活的 AES、ChaCha20 和 RSA 私钥，解码令牌，并把证据融合成每项输入都有出处的风险分。大模型只根据编号发现写报告；消毒、spotlighting、出处核对和基于规则的交叉检查四道闸控制读者看到的内容。在 14 份公开和自建镜像上，干净基线风险分为 28，失陷主机为 60 到 97；从 WannaCry 镜像重建 4 把 RSA-2048 私钥；种钥虚拟机上 12 项真值检查全部通过。50 个进程的基准里，在用算法 45/45 识别正确。对 15 种注入（含自适应）攻击，无防护时 2/90 成功，有防护时 0/90，且没有未标记就到达读者的情况。14 份大模型报告全部通过校验，90% 到 100% 的断言有出处，所述风险分与计算值一致。",
+      "abstractEn": "Ransomware and credential-stealing malware leave their most useful evidence in RAM: injected code, the ciphers they load, live keys and session tokens. Existing tools each answer one part of the question, and large language models (LLMs) that could write the incident report are both prone to unsupported claims and exposed to prompt injection through the evidence itself. We present TriageGuard, a pipeline that takes a Windows or Linux memory image, extracts processes and injected code with Volatility 3, identifies ciphers with a Dempster-Shafer confidence, tests every RSA key against NIST SP 800-57, recovers live AES, ChaCha20 and RSA private keys, decodes tokens, and fuses the evidence into a risk score whose every input is cited. An LLM writes the report from the numbered findings only; four defences (sanitising, spotlighting, a citation check and a rule-based cross-check) gate what reaches the reader. On 14 public and self-built images the pipeline separates a clean baseline (risk 28) from compromised hosts (60 to 97), rebuilds four RSA-2048 private keys from a WannaCry image, and passes all 12 ground-truth checks on a VM with planted keys. A benchmark of 50 processes identifies the cipher in use 45/45 times. Against 15 injection attacks, including adaptive ones, 2/90 succeed undefended and 0/90 defended, and none reaches a reader unflagged. All 14 LLM reports pass validation with 90 to 100% of claims cited and the stated risk equal to the computed one.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "内存取证",
+        "恶意软件研判",
+        "提示注入",
+        "LLM"
+      ],
+      "url": "https://arxiv.org/abs/2612.40402",
+      "pdf": "https://arxiv.org/pdf/2612.40402"
+    },
+    {
+      "id": "2612.41397",
+      "title": "Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses",
+      "authors": [
+        "Muchan Deng",
+        "Xiaoyu Zhang",
+        "Shuai Wang",
+        "Chao Shen"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "揭示可插拔 LLM agent 运行时里跨载体组合攻击，并用自动红队框架构造，对象是 skill、memory 与 MCP 工具。",
+      "abstract": "可插拔的大模型 agent 运行时用第三方组件扩展能力，这些组件来自不同载体：skill、memory 和 MCP 工具。已有防护多针对单一载体。本文指出一类跨载体组合攻击：两个改过的组件分别通过各自的安全审查，单独使用也不越界，但在同一任务里一起用就会突破安全边界。作者给出威胁模型，并实现自动红队框架 CrossCraft：把目标违规拆成互补的两部分，分别嵌进两个载体上已有的组件，并用生成记忆积累校验反馈来指导下一次尝试。三种载体配对上，在留出模型上攻击成功率 50.8%；每对两个组件都能躲开该载体现有最强检测器；改过的组件在原任务上的完成率只下降 2.8 个百分点。作者呼吁正视这一攻击面，并做跨载体交互的防护。",
+      "abstractEn": "A pluggable LLM agent harness extends its capabilities with third-party components from different carriers, namely skills, memory, and MCP tools. Prior work has proposed defenses for such components, but most apply to a single carrier. In this paper, we reveal cross-carrier composition attacks, a new class of threats in which two modified components from different carriers each pass their own security review and cause no violation individually, yet violate a security boundary when used together in a single task. To study this attack surface systematically, we specify the threat model and build CrossCraft, an automated red-teaming framework. CrossCraft decomposes a target violation into complementary parts and embeds them in existing components from two different carriers. It further maintains a generation memory that accumulates validation feedback to guide later attempts. Across all three carrier pairings, the attacks constructed by CrossCraft succeed in 50.8% of the runs on a held-out model, both components of every pair evade the state-of-the-art detectors for their carriers, and the completion rate of the modified components on their original tasks drops by only 2.8% in absolute terms. We therefore call on the community to recognize this emerging attack surface and develop defenses against harmful interactions across carriers.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "agent 运行时",
+        "供应链",
+        "MCP",
+        "红队"
+      ],
+      "url": "https://arxiv.org/abs/2612.41397",
+      "pdf": "https://arxiv.org/pdf/2612.41397"
+    },
+    {
+      "id": "2612.38115",
+      "title": "SkillSpector: A Pre-Publication Security Control for Agent Skills",
+      "authors": [
+        "Nir Paz",
+        "Keshav Pradeep",
+        "Narendran Raghavan",
+        "Ashley Nikirk",
+        "Yashraj Basavaraj Patil",
+        "Mohit Gupta"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "在发布前扫描 agent skill 的指令、权限、依赖和代码，并可选调用大模型做语义检查，对象是 LLM agent 技能包。",
+      "abstract": "Agent skill 把流程知识打包给大模型 agent，推理时按需加载，不必重训模型；但这也带来新的软件供应链面：一份 skill 可能同时包含自然语言指令、激活元数据、权限声明、依赖和可执行辅助代码。现有扫描器能查代码或依赖，很少把模型可见的元数据、声明权限、自然语言指令和捆绑实现放在一起看。本文提出发布前扫描器 SkillSpector：把 skill 包规范化成共享状态，再跑静态模式检测、AST 与污点分析、清单一致性、元数据投毒检查、供应链检查、可选的基于大模型的语义分析，并生成报告。分类依据 OWASP 对 LLM/agent 应用的指引、MITRE ATLAS 以及 OSV 依赖漏洞数据。实现提供终端、JSON、Markdown 和 SARIF 输出、0–100 风险分，以及 16 类共 64 条规则。确定性分析是强制核心，大模型分析只作人工复核的参考。功能验证覆盖不同 skill 风险面；178 个未标注 skill 的现场演练检查真实布局上的可用性；1058 条内部 CI/CD 轨迹刻画偏良性目录上的发现分布和评审工作量。没有标注语料时，作者不声称精确率、召回或生态级准确率。目标不是证明 skill 安全，而是让风险在发布或安装前可见、可审、可处理。代码见 https://github.com/NVIDIA/SkillSpector。",
+      "abstractEn": "Agent skills package procedural knowledge for large language model (LLM) agents in a form that can be discovered and loaded at inference time. They let agents acquire domain-specific workflows without model retraining, but they also create a new software supply-chain surface: a skill may combine natural-language instructions, activation metadata, permission declarations, dependencies, and executable helper code. Existing scanners can inspect code or dependencies, but they rarely reason across model-visible metadata, declared permissions, natural-language instructions, and bundled implementation. We present SkillSpector, a pre-publication security scanner for agent skills. SkillSpector normalizes a skill bundle into a shared state and runs static pattern detectors, abstract syntax tree (AST) and taint analyzers, manifest consistency checks, metadata poisoning checks, supply-chain checks, optional LLM-based semantic analyzers, and report generation. Its taxonomy is grounded in Open Worldwide Application Security Project (OWASP) guidance for LLM and agentic artificial intelligence (AI) applications, MITRE Adversarial Threat Landscape for Artificial-Intelligence Systems (ATLAS) adversarial categories, and Open Source Vulnerabilities (OSV.dev) dependency vulnerability data. The implementation exposes terminal, JavaScript Object Notation (JSON), Markdown, and Static Analysis Results Interchange Format (SARIF) output; a 0-100 risk score; and 64 rule patterns across 16 categories. We position deterministic analyzers as the enforcement core and LLM-backed analyzers as advisory signals for human review. Functional validation exercises distinct skill risk surfaces, an unlabeled 178-skill field exercise checks operability on real skill layouts, and a 1,058-trace internal CI/CD analysis characterizes finding distribution and reviewer workload on a benign-skewed skill catalog. We do not claim precision, recall, or ecosystem-scale accuracy without a labeled corpus. The goal is not to prove skill safety, but to make skill risk visible, reviewable, and actionable before publication or installation.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "agent skill",
+        "供应链",
+        "静态分析",
+        "CI/CD"
+      ],
+      "url": "https://arxiv.org/abs/2612.38115",
+      "pdf": "https://arxiv.org/pdf/2612.38115"
+    },
+    {
+      "id": "2612.39062",
+      "title": "Resource Cloaking: Injecting Content to Trigger Safeguards and Deny Agentic Auditing",
+      "authors": [
+        "Abhishek Mishra"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "向公开资源注入会触发模型护栏的内容，使 agent 无法完成审计和修复，对象是 CVE-Bench 上的 Python 网络安全修复任务。",
+      "abstract": "前沿大模型的推理时护栏越来越严，提供方也承认它们有时会打断本来无害的工作；与此同时 agent 获得了更多自主权。本文提出威胁模型 resource cloaking：控制某项资源的对抗发布者，向资源注入会触发 agent 所用公开接口护栏的内容，从而拒绝 agent 审计。作者在 CVE-Bench 抽出的 10 个基于 Python 的网络安全修复任务上演示该威胁，比较原始条件与变异条件下的提交和完成情况。测试了两家提供方共六个最新前沿与非前沿模型、各三档规格，发现前沿模型的提交下降更明显（Haiku 5.5 为 0%，Fable 5.2 为 37.04%）。结合定性分析，作者讨论护栏行为不一致，以及对 agent 审计可靠性的影响。",
+      "abstractEn": "Recently, inference-time safeguards for frontier large language models have become more limiting, with providers noting that they can sometimes even interrupt otherwise benign work. This comes at the same time as agents are being given more autonomy and responsibility in their actions. In this work, we introduce a threat model, resource cloaking, in which an adversarial publisher in control of a resource intentionally injects content into it that triggers safeguards for an agentic system relying on a publicly available endpoint. We demonstrate the threat on ten Python-based cybersecurity repair tasks pulled from CVE-Bench, comparing task submission and completion between an unchanged original condition and our mutated condition. We test the six latest frontier and non-frontier models from two providers, each with three tiers, and find that submission drops more sharply for frontier models (0% in Haiku 5.5 against 37.04% in Fable 5.2). Based on further qualitative investigation, we discuss the inconsistency of the observed safeguard behaviour and its implications for the reliability of agentic auditing.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "agent 审计",
+        "护栏",
+        "漏洞修复",
+        "拒绝服务"
+      ],
+      "url": "https://arxiv.org/abs/2612.39062",
+      "pdf": "https://arxiv.org/pdf/2612.39062"
+    },
+    {
+      "id": "2612.34533",
+      "title": "Provenance-Grounded Runtime Enforcement for Agentic SOC Assistants under Prompt Injection",
+      "authors": [
+        "Georgios Koutidis",
+        "Nikolaos Kekatos",
+        "Theodoros Nestoridis",
+        "Alexios Lekidis",
+        "Panagiotis Katsaros",
+        "Tom Nianios"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用基于溯源的运行时监控拦住被提示注入带偏的响应动作，对象是安全运营中心的大模型助手。",
+      "abstract": "安全运营中心（SOC）里的大模型助手会研判告警并通过工具采取响应，例如隔离主机。日志和威胁情报等输入可能由攻击者写入；注入的指令可以让助手对错误目标调用本来允许的工具，只检查动作类型发现不了。本文采用溯源约束：只有助手自己检索到的可信证据支持该参数时，才允许执行响应动作。作者给出度量一阶时态逻辑中的五条过去时义务，以及在每次动作执行前检查工具轨迹的运行时监控器。在模拟 SOC 中，用三个本地部署模型和经告警、日志、威胁情报字段注入进行评估。监控器标出四个基础攻击目标的全部有害动作，接入环路后拦住了这些攻击。按次查询 SOC 后端的策略也能做出同样检测；两者的差别出现在案件过程中记录发生变化时。",
+      "abstractEn": "In this paper, we study how to stop a large language model assistant in a security operations centre (SOC) from executing response actions that an attacker has planted in the data it reads. Such assistants triage alerts and act through response tools, for example by isolating a host. Part of their input, such as log messages and threat-intelligence reports, can be written by attackers. An injected instruction can therefore make the assistant call a permitted tool with a wrong target, which a check on the type of the action cannot detect. Herein, we consider provenance-grounded enforcement, which permits a response action only when trusted evidence that the assistant itself retrieved supports its argument. We provide (i) five past-time obligations in metric first-order temporal logic that express this requirement and (ii) a runtime monitor that checks them on the tool trace before each action executes. We evaluate the monitor in a simulated SOC with three locally hosted models and with injections through alert, log and threat-intelligence fields. The monitor flagged every harmful action of the four base attack goals, and used in the loop it stopped these attacks. A per-call policy that queries the SOC back end made the same detections, and the two approaches differ when records change during a case.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "SOC",
+        "提示注入",
+        "运行时强制",
+        "告警研判"
+      ],
+      "url": "https://arxiv.org/abs/2612.34533",
+      "pdf": "https://arxiv.org/pdf/2612.34533"
+    },
+    {
+      "id": "2612.31460",
+      "title": "From Prompts to Payloads: The Evolution of LLM-Powered Offensive Cyber Operations",
+      "authors": [
+        "Gabriel Hortea",
+        "Juan Tapiador"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "系统测量大模型用于进攻性网络行动（含漏洞发现与利用）的演进，对象是 2023–2026 年的真实活动与受控 PoC。",
+      "abstract": "大模型正进入进攻性网络行动，从离线助手变成自主 agent。行业报告记录零散活动，学术研究给出实验性 PoC，但社区还缺少对 AI 进攻能力如何随时间变化的系统测量。本文对 2023 年 1 月至 2026 年 10 月记录的 71 次大模型进攻活动做纵向研究，把真实发生的攻击和受控 PoC 演示分开，按威胁类别、底层基础设施和六项功能能力建分类。时间线把模型演进、进攻活动和防御响应对齐，显示监管落后于对手采用。关联规则挖掘得到自主 agent、漏洞利用和窃密软件这一主导组合。可行性到落地的缺口分析表明：简单能力在 PoC 和真实活动中几乎同时出现，复杂 agent 工作流曾给防御方大约两年窗口，但正在收窄。攻击基础设施转向多提供方链路，以及落地模型与推理库（LOLMIL）以躲避云监控。真实活动的武器化中位时间已压到 5–6 个月，并出现 Day-Zero 级武器化。最后讨论新威胁、双用途、检测难点和开放研究问题。",
+      "abstractEn": "Large Language Models (LLMs) are increasingly being integrated into offensive cyber operations, shifting from offline productivity assistants to autonomous agents. While industry reports document isolated campaigns and academic research demonstrates experimental Proof-of-Concept (PoC) tools, the security community lacks a systematic measurement of how AI-powered offensive capabilities evolve over time. This paper presents a longitudinal study of 71 documented LLM-powered offensive campaigns from January 2023 to October 2026, separating in-the-wild (ITW) attacks from controlled PoC demonstrations. We systematize these operations into a taxonomy covering the threat category, the underlying infrastructure, and six functional capabilities. We build a timeline correlating model evolution, offensive operations, and defensive responses, showing that regulatory frameworks lag behind adversary adoption. Using association rule mining, we identify a dominant attack combination of autonomous agents, exploitation, and infostealers. Furthermore, our analysis of the Feasibility-to-Adoption Gap (FAG) shows that while simple capabilities appear concurrently in PoC demonstrations and ITW campaigns, complex agentic workflows gave defenders a two-year advance window that is now closing. We analyze how attack infrastructure has shifted toward multi-provider chains and Living-off-the-Land Models and Inference Libraries (LOLMIL) to evade cloud provider monitoring. Finally, we show that the median ITW Time-to-Weaponization (TTW) has compressed to 5-6 months, with the emergence of Day-Zero AI weaponization. We conclude by discussing emerging threats and the dual-use dilemma, detection challenges alongside an open research agenda, and current limitations.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "进攻性安全",
+        "漏洞利用",
+        "LLM agent",
+        "测量研究"
+      ],
+      "url": "https://arxiv.org/abs/2612.31460",
+      "pdf": "https://arxiv.org/pdf/2612.31460"
+    },
+    {
+      "id": "2612.40408",
+      "title": "An Empirical Study of Blockchain Application Attacks",
+      "authors": [
+        "Rui Xi",
+        "Zehua Wang",
+        "Karthik Pattabiraman"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "实证统计区块链应用层攻击的漏洞类型、资金路径与披露时延，对象是链上金融应用，无大模型。",
+      "abstract": "区块链应用攻击利用金融服务及其交互中的弱点。已有研究把漏洞、资金和披露分开看，并依赖精选聚合源，看不出一次攻击里这些方面如何连在一起；很多事件还出现在 X 账号这类非传统来源。作者从 5 个公开数据库和 30 个 X 账号（含有信誉的区块链安全厂商）汇编 2050 起事件，合计报告损失超过 110 亿美元，并把报道对到交易证据。据作者所知，这是第一份在同一事件集里同时关联漏洞、执行、资金来源与去向以及公开报道的研究。攻击已从重入和价格预言机操纵转向业务逻辑和访问控制缺陷，后者现在最常见。从攻击到 X 上最早报道的中位延迟为 4.39 小时；报告损失更大时延迟略短。攻击交易共用交易所、借贷池和预言机。Tornado Cash 是最常被点名的资金来源和去向。这些发现可支持漏洞预防、及时响应，以及跨交易与应用的检测。数据集已公开，工作流部署为持续更新的 worker。",
+      "abstractEn": "Blockchain application attacks exploit weaknesses in financial services and their interactions. However, existing studies analyze vulnerabilities, funding, and disclosure separately and rely on curated aggregators, so they cannot show how these aspects of an attack relate. Further, many of these incidents are reported in non-traditional sources such as X accounts. From 5 public databases and 30 X accounts, including those of reputable blockchain security vendors, we assembled a dataset of 2,050 incidents with a combined reported loss of over $11 billion and linked their reports to transaction evidence. To the best of our knowledge, this is the first study to link vulnerabilities, execution, funding sources and destinations, and public reporting within one incident dataset. We find that attacks have shifted away from reentrancy and price oracle manipulation toward business-logic and access-control flaws, which are now the most common. The median delay from an attack to its earliest X report is 4.39 hours. Larger reported losses are weakly associated with shorter delays. Attack transactions rely on shared exchanges, lending pools, and oracles. Tornado Cash is the most frequently named funding source and destination. These findings inform vulnerability prevention, timely response, and detection across transactions and applications. To support open science, we released our dataset and deployed our workflow as a persistent worker to keep the dataset up to date.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "智能合约",
+        "应用层攻击",
+        "重入",
+        "访问控制"
+      ],
+      "url": "https://arxiv.org/abs/2612.40408",
+      "pdf": "https://arxiv.org/pdf/2612.40408"
+    },
+    {
+      "id": "2612.38245",
+      "title": "TraceWeaver: Multi-Level Visual Investigation of Ethereum Arbitrage from Execution Traces",
+      "authors": [
+        "Junming Ren",
+        "Zitong Zeng",
+        "Zongkun Jiang",
+        "Xuan Chen",
+        "Aaron Wiebel",
+        "Haoyun Guo",
+        "Siming Chen"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "从操作码级执行轨迹还原以太坊套利与 MEV，不依赖源码或事件，对象是未验证合约与回滚交易，无大模型。",
+      "abstract": "套利已成为以太坊上最常见的最大可提取价值（MEV）形式之一，引发对市场公平和用户福利的关注。现有分析多依赖已验证源码或发出的事件，只能说明交易最终转了什么，难以说明策略如何执行，对未验证合约、回滚尝试或机器人互搏帮助有限。本文提出可视化分析方法 TraceWeaver：直接从操作码级执行轨迹重建循环原子套利。从操作码、栈、内存和存储恢复代币转移并组织执行上下文，不依赖源码、ABI 或事件。信息分三层联动：地址上的代币流图看经济结果，合约级调用树看策略如何组合，操作码级控制流图看每一步的执行逻辑。两则案例（一次回滚的套利尝试，以及涉及 Uniswap v4 hook、Etherscan 上无验证源码的套利交易）加上四位专家访谈表明，在缺少源码和标准事件日志时 TraceWeaver 仍能支持调查，并给出可追溯、有证据的解释，而不只是给交易贴标签。",
+      "abstractEn": "Arbitrage has become one of the most pervasive forms of Maximal Extractable Value (MEV) on Ethereum, raising growing concerns about market fairness and user welfare. Yet most existing analyses depend on verified source code or emitted events and therefore describe what a transaction ultimately transferred rather than how the strategy was actually executed, limiting analysts' ability to examine arbitrage in unverified contracts, reverted attempts, or bot-versus-bot interactions. We present TraceWeaver, a visual analytics approach that reconstructs cyclic atomic arbitrage behavior directly from opcode-level execution traces. From opcodes, stack, memory, and storage, we recover token transfers and organize their execution context without relying on source code, ABIs, or emitted events. We present this information at three coordinated levels: a token flow graph over addresses that reveals the economic outcome, a contract-level call tree that shows how the strategy is composed, and an opcode-level control flow graph that exposes the execution logic behind each step. Linking these levels lets analysts trace an economic outcome back to the specific instructions that produced it. Two case studies—a reverted arbitrage attempt and an arbitrage transaction involving a Uniswap v4 hook without verified source code on Etherscan—together with four expert interviews, show that TraceWeaver supports investigations where source code and standard event logs are unavailable, and yields traceable, evidence-backed explanations beyond mere transaction labeling.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "MEV",
+        "套利",
+        "执行轨迹",
+        "Ethereum"
+      ],
+      "url": "https://arxiv.org/abs/2612.38245",
+      "pdf": "https://arxiv.org/pdf/2612.38245"
+    }
+  ]
+}
