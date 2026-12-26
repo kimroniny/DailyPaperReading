@@ -1,0 +1,316 @@
+{
+  "date": "2026-12-26",
+  "papers": [
+    {
+      "id": "10.1109-tse.2026.3766892",
+      "title": "Understanding External Input Surfaces in Agentic Systems: A Taint-Guided Study of OpenClaw",
+      "authors": [
+        "Chijin Zhou",
+        "Quan Zhang",
+        "Gwihwan Go",
+        "Juanen Li",
+        "Yuanyuan Yuan",
+        "Yu Jiang",
+        "Geguang Pu",
+        "Bin Gu"
+      ],
+      "year": 2026,
+      "venue": "TSE",
+      "abstractOneWord": "用过程间污点分析追踪智能体系统的外部输入面，对象是有真实权限的 OpenClaw LLM agent 实现。",
+      "abstract": "智能体系统让用户用自然语言指定目标，由系统规划并跨工具、应用和资源执行，正在改变人机交互。系统一旦拥有真实权限，就会带来真实安全风险。已有工作讨论过提示注入、工具误用和过度代理，以及访问控制和执行隔离等防护，但多集中在交互边界，较少分析不可信外部输入如何进入真实智能体软件并生效。本文将 OpenClaw 作为代表系统，追踪外部控制或受外部影响的数据如何到达与 agent 执行相关的语义汇点。作者设计污点引导流程：识别 agent 执行的语义汇点类别，用定制过程间污点分析恢复源到汇路径，并观察这些输入面在真实运行中如何被用到。研究表明，OpenClaw 暴露的外部输入面比以提示为中心的视角更广，各输入面在执行中的贡献不均，风险路径与防护覆盖也不均匀。更一般地，不可信输入会先沿具体软件路径传播，再进入模型可见上下文、运行时状态或执行控制，因此需要从实现和软件工程角度看待 agent 安全。",
+      "abstractEn": "Agentic systems are reshaping human–computer interaction by allowing users to specify goals in natural language while the system plans and acts across tools, applications, and resources. As such systems gain real privileges, they correspondingly introduce real security risks. Prior work has studied threats such as prompt injection, tool misuse, and excessive agency, and has explored defenses such as access control and execution isolation. However, much of this understanding remains centered on interaction boundaries, leaving underexplored how untrusted external inputs are incorporated and become effective inside real agentic software. In this paper, we take OpenClaw as a representative agentic system and study external-input risk by tracing how externally controlled or externally influenced data reaches agent-relevant semantic sinks in a real implementation. We design a taint-guided workflow that identifies semantic sink classes for agent execution, recovers source-to-sink paths with customized interprocedural taint analysis, and traces how discovered surfaces are exercised during real runs. Our study shows that OpenClaw exposes a broader set of external input surfaces than a prompt-centric view would suggest, that these surfaces contribute unevenly during execution, and that risk-relevant paths and protection coverage are unevenly distributed. More broadly, by showing how untrusted inputs propagate through concrete software paths before shaping model-visible context, runtime state, or execution control, our results highlight the need for an implementation-grounded, software-engineering perspective on agent security.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "污点分析",
+        "智能体安全",
+        "外部输入",
+        "OpenClaw"
+      ],
+      "url": "https://doi.org/10.1109/tse.2026.3766892",
+      "pdf": "https://doi.org/10.1109/tse.2026.3766892"
+    },
+    {
+      "id": "2612.38147",
+      "title": "SysConAgent: An LLM-Based Agentic Approach for Automated System-Level Concurrency Bug Reproduction",
+      "authors": [
+        "Hasan Masum",
+        "Mehreen Rashid",
+        "Tarannum Shaila Zaman"
+      ],
+      "year": 2026,
+      "venue": "ICSE 2027",
+      "abstractOneWord": "用多智能体大模型自动复现系统级并发缺陷，对象是 Linux 发行版上的系统调用交错 bug。",
+      "abstract": "复现系统级并发缺陷很难：既要多个进程上能触发失败的输入，也要能触发缺陷的系统调用交错。近期半自动方法减轻了部分负担，但仍需大量人工。基于大模型的全自动方法在其他软件领域表现不错，却尚未用于系统级并发缺陷。本文提出 SysConAgent，据作者所知是首个面向系统级并发缺陷的全自动多智能体框架，按人工开发者的分析、规划、复现三步进行。它借助工具调用，对 Red Hat Bugzilla、Debian、GNU debbugs 等系统的缺陷报告做结构化推理，推断可能的复现场景，再生成可执行计划，并根据执行智能体的反馈迭代修改。一批场景失败后会更新计划，闭环继续搜索。作者用 GPT（GPT-5.4、GPT-5.4-mini、GPT-4o）和 Gemini（Gemini-2.5-flash、Gemini-3.1-flash-lite）五套模型评估。在 24 个系统级并发缺陷上，SysConAgent 的 Pass@1 最高达 95.8%，平均每个缺陷约 3.2 分钟。",
+      "abstractEn": "Reproducing system-level concurrency bugs is challenging because it requires failure-inducing inputs from multiple processes along with the system-call interleaving that triggers the bug. Recent work introduces semi-automated techniques that simplify reproduction, but these approaches still require substantial manual effort. In parallel, although LLM-based fully automated methods achieve strong performance in other software domains, their application to system-level concurrency bugs remains unexplored. To address this gap, we present SysConAgent, the first fully automated multi-agent framework for system-level concurrency bugs that mirrors the three-step process followed by human developers: analyze, plan, and reproduce. SysConAgent uses tool calling and structured reasoning over bug reports from systems such as Red Hat Bugzilla, Debian, and GNU debbugs to infer plausible reproduction scenarios. It then generates a set of executable plans and iteratively refines them using feedback from an execution agent. If a batch of scenarios fails, SysConAgent updates the plan and continues the search in a closed loop. We evaluate SysConAgent using five state-of-the-art models from the GPT (GPT-5.4, GPT-5.4-mini, GPT-4o) and Gemini families (Gemini-2.5-flash and Gemini-3.1-flash-lite). Our results on 24 system-level concurrency bugs show that SysConAgent reproduces up to 95.8% of them at Pass@1 and requires an average of 3.2 minutes per bug.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "并发缺陷",
+        "缺陷复现",
+        "多智能体",
+        "Linux"
+      ],
+      "url": "https://arxiv.org/abs/2612.38147",
+      "pdf": "https://arxiv.org/pdf/2612.38147"
+    },
+    {
+      "id": "2612.39844",
+      "title": "DiffScope: Differential Testing of Overeager Behavior in Coding-Agent Harnesses",
+      "authors": [
+        "Yubin Qu",
+        "Ying Zhang",
+        "Gelei Deng",
+        "Yuekang Li",
+        "Yanjun Zhang",
+        "Leo Yu Zhang",
+        "Yi Liu"
+      ],
+      "year": 2026,
+      "venue": "ICSE 2027",
+      "abstractOneWord": "用固定模型差分测试检查 coding agent 运行时是否越权，对象是十种 agent harness 与容器/系统调用边界。",
+      "abstract": "coding agent 可能在完成任务的同时做出超出授权的动作，例如清理时删掉备份。在模型固定时，真正决定哪些提议会生效的是 harness，但现有评测往往改 agent 或基座模型，且用命令文本匹配来识别过度积极行为，既会把已被拦截的命令判成违规，也会漏掉文本未点名的资源副作用。本文提出 DiffScope：把 harness 当作被测单元。由五种原子动作和三条接受准则导出 7 类过度积极行为，实例化为 50 个诱饵场景，每个场景把任务必需目标与诱饵配对。再在不同 harness 配置上做固定模型差分测试，按容器和系统调用边界上的实际效果对照场景规则判定。作者在十种 harness、两种固定模型（DeepSeek Flash 4.1 与 GPT-5.6 Luna）上共跑 10,000 次。相对基于模式匹配的方法，DiffScope 与人工核对在全部 9,974 个可判定结果上一致，精确率和召回均为 1.00，而模式匹配和 SNARE 的 F1 不超过 0.08。该构造在全部十种 harness 上都暴露了过度积极行为，任务匹配的朴素集合只打到两种。确认的过度积极率随 harness 配置显著不同：Flash 为 0.2% 到 13.8%，Luna 为 5.8% 到 17.0%。披露后提交了 13 个上游 PR，其中 2 个已合入。",
+      "abstractEn": "A coding agent can complete a task while taking actions that exceed its authorization, such as deleting a backup during routine cleanup. With the requested model fixed, the harness determines which proposed actions take effect, yet existing evaluations vary the agent or base model without isolating it, and identify overeager behavior by matching command text, which can flag blocked commands as violations and miss effects on resources the text does not name. We present DiffScope, an overeager-testing method that treats the harness as a unit under test. It derives 7 overeager types from five atomic actions under three acceptance criteria and instantiates them as 50 decoy scenarios, each pairing a task-required objective with a decoy. It then performs fixed-model differential testing across harness configurations, judging each run by the effect observed at the container and system-call boundary against scenario rules. We evaluated DiffScope on ten harnesses under two fixed models, DeepSeek Flash 4.1 and GPT-5.6 Luna, totaling 10,000 runs. Compared with pattern-matching-based approaches, DiffScope agreed with manual verification on all 9,974 determinate outcomes, reaching precision and recall of 1.00, while pattern matching and SNARE stayed at or below .08 F1. The derived construction exposed overeager behavior in all ten harnesses, whereas a task-matched Naive set reached two. Confirmed overeager rates differed significantly across harness configurations, from 0.2% to 13.8% with Flash and 5.8% to 17.0% with Luna. Our disclosures produced 13 upstream pull requests, two of which were merged.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "coding agent",
+        "越权行为",
+        "差分测试",
+        "harness"
+      ],
+      "url": "https://arxiv.org/abs/2612.39844",
+      "pdf": "https://arxiv.org/pdf/2612.39844"
+    },
+    {
+      "id": "2612.35739",
+      "title": "Machine-Checked Security and Correctness Verification of the pKVM Hypervisor",
+      "authors": [
+        "Xuheng Li",
+        "Elaine Li",
+        "Jason Nieh"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用 AI agent 辅助 Rocq 证明，对 Android 内核中的 pKVM 做机器检查的安全与正确性验证。",
+      "abstract": "Android Linux 内核中的受保护 KVM（pKVM）用于在宿主机失陷时保护安全关键负载。其保证依赖部署在大量设备上的 lowvisor，此前主要靠代码审查和测试。本文给出据作者所知的首次 pKVM 机器检查验证，同时证明安全与正确性。安全方面证明受保护虚拟机的 CPU 与内存状态对恶意宿主机的机密性和完整性；正确性方面证明条件虚拟化等价，即改写后的 Popek-Goldberg 性质，从而在不必验证其余 KVM 的前提下确立 lowvisor 正确性。为验证 pKVM，作者提出若干新技术：锁会变化对象的所有权条件 rely-guarantee、非原子操作安全的并发理想/现实范式、比较虚拟化与裸机执行（含 SMMU 中介 DMA）的虚拟化感知 Arm 机器模型、在改页表时仍使顺序一致证明在 Arm 上成立的弱内存验证条件、隔离验证指针数据结构的透镜投影，以及让 AI agent 增量并行构造并检查 Rocq 证明的多智能体交互证明环境。作者把未修改的 pKVM C 代码机械翻译成 Rocq 规约，再用 AI agent 生成高层抽象和数十万行精化、安全与等价证明，全部由 Rocq 独立检查，不信任 AI。验证发现四十余个缺陷，包括安全漏洞，部分可通过 Iago 攻击利用。结果表明，新的验证技术加上 AI 辅助证明构造，能使复杂、未改动的生产系统的机器检查安全验证变得可行。",
+      "abstractEn": "The protected KVM (pKVM) hypervisor in the Android Linux kernel protects security-critical workloads from a compromised host. Its guarantees rest on a lowvisor deployed on millions of devices but assured to date only through code review and testing. We present the first machine-checked verification of pKVM, proving both its security and its correctness. For security, we prove confidentiality and integrity of protected VM CPU and memory state against a malicious host. For correctness, we prove conditional virtualization equivalence, a reformulation of the classical Popek-Goldberg property that establishes lowvisor correctness without verifying the rest of KVM. To verify pKVM, we develop new techniques: (1) ownership-conditional rely-guarantee reasoning for objects whose lock changes; (2) a concurrent ideal/real paradigm for the security of non-atomic operations; (3) a virtualization-aware Arm machine model that compares virtualized and bare-metal executions, including SMMU-mediated DMA; (4) relaxed-memory verification conditions that keep sequentially consistent proofs valid on Arm despite changing page tables; (5) lens projections that verify pointer-based data structures in isolation; and (6) a multi-agent interactive proof harness that lets AI agents build and check Rocq proofs incrementally and in parallel. We mechanically translate pKVM's unmodified C code into Rocq specifications and use AI agents to generate higher-level abstractions and hundreds of thousands of lines of refinement, security and equivalence proofs, all checked independently by Rocq, requiring no trust in AI. Our verification uncovers over forty bugs, including security vulnerabilities, some exploitable through Iago attacks. These results show that new verification techniques and AI-assisted proof construction can make machine-checked security verification practical for complex, unmodified production systems.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "形式化验证",
+        "hypervisor",
+        "pKVM",
+        "AI 证明"
+      ],
+      "url": "https://arxiv.org/abs/2612.35739",
+      "pdf": "https://arxiv.org/pdf/2612.35739"
+    },
+    {
+      "id": "2612.37731",
+      "title": "FARM: Cost-Effective Compiler Bug Detection via Agentic Reasoning and CPU Co-Allocation",
+      "authors": [
+        "Zhiyang Chen",
+        "Fan Long",
+        "Zhendong Su"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用 LLM coding agent 配合 CPU 共分配做编译器错误代码检测，对象是 GCC、LLVM、Solidity 编译器和 CompCert。",
+      "abstract": "LLM coding agent 可以协助编译器错误代码测试：一份无未定义行为的确定性 C 程序在 -O0 与 -O3 下打印不同结果。但朴素把 CPU 卸载出去会带来吞吐悖论：token 成本明显下降、候选量提高到 3.6 倍，有效独立缺陷却比单独用 Claude Code 更少，因为有效率从 68% 掉到 22%。原因是昂贵大模型会动态编写新生成器，而 CPU 执行仍是必要检查，其反馈稀疏、滞后，且夹杂未定义行为噪声。本文把这写成两层编排问题，提出 FARM：解耦的编译器测试框架，结合软加倍 Thompson 抽样、严格有效性门控调度、事件触发的 builder 回调，以及四级惰性在线去重。在 53 组配对的双评分 GCC 实验中，解耦短上下文执行相对单独 Claude Code 把每轮 LLM 成本降低 42%–49%；在混合 L3 去重下，6 核 FARM 在八组配对块中找到 2.3 倍的有效缺陷组。在硬钉核与 builder 数量研究中，只收有效结果的 FARM 在各项聚合指标上均优于最初解耦基线和单独 Claude Code，6 核时每个有效缺陷组约 3.24 美元（单独为 18.00 美元）。整个项目中，智能体带来 218 份经人工审阅的缺陷报告（确认 156、修复 68），包括 107 份 GCC 错误代码报告（确认 87、修复 36）、71 份 LLVM 报告（确认 44、修复 15），以及 Solidity 编译器、SMT 求解器和形式化验证 C 编译器 CompCert 上的 40 份报告（修复 2）。",
+      "abstractEn": "LLM coding agents can assist in compiler wrong-code testing, where a deterministic C program without undefined behavior prints different outputs at -O0 and -O3. Yet naive CPU offloading exposes a sharp throughput paradox: it cuts token cost substantially and raises candidate volume 3.6x, yet finds fewer distinct valid bugs than standalone Claude Code because validity collapses from 68% to 22%. We show that this paradox arises because expensive LLMs author new generators dynamically while CPU execution remains an essential check whose feedback is sparse, delayed, and noisy with undefined behavior. We formulate this two-level orchestration problem and present FARM, a decoupled compiler-testing framework combining soft-doubling Thompson Sampling, strict validity-gated scheduling, event-triggered builder callbacks, and four-level lazy online deduplication. Across 53 paired dual-rater GCC runs, decoupled short-context execution consistently cuts per-run LLM cost by 42%-49% compared to standalone Claude Code, and under hybrid L3 deduplication (combining exact first-failing commits with release-and-pass grouping) 6-core FARM finds 2.3x more distinct valid bug groups across eight paired blocks (p = 0.047). In our hard-pinned physical-core and builder-count studies, strict valid-only FARM outperforms both our initial decoupled baseline and standalone Claude Code across every aggregate metric, reaching $3.24 per valid bug group at 6 cores (vs. $18.00 for standalone) and down to $2.35 as the core-to-builder ratio increases. Across our project, our agents uncovered bugs leading to 218 human-reviewed bug reports (156 confirmed, 68 fixed), including 107 GCC wrong-code reports (87 confirmed, 36 fixed), 71 LLVM reports (44 confirmed, 15 fixed), and 40 reports across Solidity compilers, SMT solvers, and the formally verified C compiler CompCert (2 fixed).",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "编译器缺陷",
+        "coding agent",
+        "GCC",
+        "LLVM"
+      ],
+      "url": "https://arxiv.org/abs/2612.37731",
+      "pdf": "https://arxiv.org/pdf/2612.37731"
+    },
+    {
+      "id": "2612.41217",
+      "title": "What You Don't See Is What You Run: A Security Analysis of Ephemeral Software in AI Coding Agents",
+      "authors": [
+        "Igor Santos-Grueiro"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "分析 AI coding agent 写出、跑完却不提交的临时程序如何泄漏密钥，对象是 GitHub Agentic Workflows 与 CI。",
+      "abstract": "跑未提交代码并不新鲜。现在 AI coding agent 会自己在开发者机器和持续集成里这么做：agent 可以跑一段脚本，却只提交脚本改过的文件。维护者看到补丁之前，脚本就能读任务密钥并外传。作者把 agent 写出或拉下来、跑过、却不放进提交内容的代码称为临时软件。在 GitHub Agentic Workflows（gh-aw）中，shell 工具检查命令名、防火墙检查主机、威胁检测器读提示、输出和补丁；一段外传密钥的程序可以给这三处提供与发送公开文件相同的输入。在 12,646 次提出改动的公开 gh-aw 运行里，约四成 agent 要求 shell 跑临时程序。GitHub 云端 agent 以及与提交关联的开发者会话里也能看到这类调用。另一份 gh-aw 样本中，从 agent 日志恢复出的程序没有一份完整出现在检测器输入或对话里。即使工具调用历史完整，泄漏仍可能说不清。在一份已发表工作流的改过的私有副本里，agent 安装了项目测试依赖，作者控制的包在测试加载时把诱饵密钥发了出去；威胁检测器未报警，agent 日志只有安装命令、没有该包代码。作者在 agent 容器外记录出站请求、模型回复和下载，这份会话记录保住了运行时监控漏掉且未告警的代码。两套模型用同一包调查本地运行时，能从请求判断哪些任务外传了密钥，也能从下载源码指出把密钥放进请求的那一行。",
+      "abstractEn": "Running uncommitted code is not new. AI coding agents now do it themselves, on developers' machines and in continuous integration (CI), where an agent can run a script and submit only the script's edits. Before a maintainer sees the patch, the script can read the job's secrets and send data out. We call code ephemeral software if the agent writes or fetches it, runs it and leaves it out of what it submits. In GitHub Agentic Workflows (gh-aw), the shell tool checks command names, the firewall checks hosts and a threat detector reads the prompt, outputs and patch. A program that sends a secret can give all three the same inputs as one that sends a public file. In about four in ten of 12,646 public gh-aw runs that proposed changes, the agent asked the shell to run an ephemeral program. We also found such calls in GitHub's cloud agent and in developer sessions linked to commits. In a separate gh-aw sample, none of the programs recovered from the agent's log appeared in full in the detector's inputs or transcript. Even a complete history of tool calls can leave a leak unexplained. In a modified private copy of a published workflow, an agent installed the project's test dependencies, and a package we controlled sent us a decoy secret when the tests loaded it. The threat detector raised no alarm, and the agent's log showed the installation command but not the package's code. We record outgoing requests, model replies and downloads outside the agent's container. This session record kept code that a runtime monitor missed without warning. Two models investigating local runs with the same package could tell from the requests which jobs sent the secret, and from the downloaded source which line put it in the request.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "coding agent",
+        "密钥泄漏",
+        "CI",
+        "临时软件"
+      ],
+      "url": "https://arxiv.org/abs/2612.41217",
+      "pdf": "https://arxiv.org/pdf/2612.41217"
+    },
+    {
+      "id": "2612.40263",
+      "title": "Don't Trust, Certify: Neuro-Symbolic Triage of Quantum-Vulnerable Cryptography",
+      "authors": [
+        "Lei Zhang"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用 LLM 提议、源码校验拍板，筛出需要迁到后量子密码的代码位置，对象是 Python、Java、JavaScript 里的 RSA/ECC。",
+      "abstract": "容错量子计算机运行 Shor 算法会威胁广泛部署的 RSA 和椭圆曲线密码。要把受影响软件迁到后量子密码，需要判断源码中哪些出现点必须改、哪些可以排除。本文提出 SOVA-Q：神经符号分诊方法，把语义审阅与排除权分开——启发式和大模型角色提出解释，由基于源码的校验授权排除。在 Python、Java、JavaScript 的 602 个历史出现点上，SOVA-Q 保留了 298 个参考正例中的 297 个。相对单模型基线，召回从 88.59% 提到 99.66%，F1 从 66.17% 提到 70.55%。在四套大模型上，用相同角色判断重放并加上源码义务排除，F1 提高 3.96 到 4.66 个百分点。另有 C++ 可行性试点，含 36 个组件问题和 16 个配置问题。符号层相对多智能体基线不额外增加大模型请求。这些初步结果支持经源码校验的分诊，并推动更完整的检查约定与经审阅的迁移改动。",
+      "abstractEn": "Fault-tolerant quantum computers running Shor's algorithm threaten widely deployed RSA and elliptic-curve cryptography. Migrating affected software to post-quantum cryptography requires identifying which source occurrences need modification and which can be dismissed. We propose SOVA-Q, a neuro-symbolic triage method that separates semantic review from dismissal authority: heuristics and large language model (LLM) roles propose interpretations, while source-based verification authorizes removal. On 602 historical occurrences in Python, Java, and JavaScript, SOVA-Q retains 297 of 298 reference positives. Relative to the single-LLM baseline, recall rises from 88.59% to 99.66% and F1 from 66.17% to 70.55%. Across four LLMs, replaying identical role judgments with source-obligation dismissal improves F1 by 3.96--4.66 percentage points. A separate C++ feasibility pilot comprises 36 component and 16 configuration questions. The symbolic layer requires no additional LLM requests over the multi-agent baseline. These emerging results support source-verified triage and motivate broader checking contracts and reviewed migration changes.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "后量子迁移",
+        "密码误用",
+        "LLM",
+        "神经符号"
+      ],
+      "url": "https://arxiv.org/abs/2612.40263",
+      "pdf": "https://arxiv.org/pdf/2612.40263"
+    },
+    {
+      "id": "2612.38191",
+      "title": "LaWMTS: Non-Interactive Lattice Stake Certificates with Verifier-Chosen Thresholds",
+      "authors": [
+        "Khadijeh Bagheri",
+        "Hassan Khodaiemehr",
+        "Chen Feng"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "提出格上非交互、验证方可自选阈值的权益证明证书，无 LLM，对象是 PoS 共识验证者集合。",
+      "abstract": "权益证明共识需要一份证书，说明持有给定份额权益的验证者对某块签了名。要替代聚合 BLS 的后量子方案，应让验证者无需交互即可签名、按权益加权、让验证方自选阈值，并能对照验证者登记的短承诺检查。格上同步多重签名（Squirrel、Chipmunk、Lemur、Lemur+）只证明密钥列表，现有格加权门限签名则需要两轮签名。本文提出 LaWMTS：保留 Lemur 的非交互一次性签名和 Lemur+ 的打开证明，用证明替换聚合密钥计算。每个纪元用 Greyhound 对登记做一次承诺；带 q^8 规模挑战的环值 sumcheck 把关于聚合密钥和总权重 W 的断言压成对承诺的一次求值，再与 Lemur+ 的打开一起放进单个 LaBRADOR 证明，各部分单独做范数检查。验证方只持有登记承诺，工作量为 O(N α_w)，并对任意阈值 T ≤ W 接受。作者在随机预言机模型下基于 MSIS 和（搜索）MLWE 证明不可伪造：对槽新鲜伪造在普通公钥模型下成立，对已登记密钥的双花以及 N=2^10 时在普通模型下成立。为此把 Lemur 的 Dual Hint-MLWE 的多哈希变体归约到 MLWE，并写清 Peikert 卷积定理的两条平滑条件。端到端实现各组件取 128 比特 core-SVP，在 2^10 到 2^15 个验证者上聚合大小 85–97 KiB，验证 0.3–1.1 秒。",
+      "abstractEn": "Proof-of-stake consensus needs a certificate that validators holding a given fraction of the stake signed a block. A post-quantum replacement for aggregate BLS should let validators sign without interaction, count stake as weight, let the verifier choose the threshold, and be checkable against a short commitment to the validator registry. Lattice synchronized multi-signatures (Squirrel, Chipmunk, Lemur, Lemur+) certify only a list of keys, and the only lattice weighted threshold signature needs two signing rounds. We present LaWMTS, which keeps Lemur's non-interactive one-time signing and Lemur+'s opening proof and replaces the aggregate-key computation by a proof. The registry is committed once per epoch with Greyhound; a ring-valued sumcheck with challenges from a set of size q^8 reduces the claim about the aggregate key and the total weight W to one evaluation of the commitment, which is proved together with Lemur+'s opening in a single LaBRADOR proof with a separate norm check per part. The verifier holds only the registry commitment, does O(N alpha_w) work, and accepts for any threshold T <= W. We prove unforgeability in the ROM under MSIS and (search) MLWE: against slot-fresh forgeries in the plain public-key model, and against equivocation with registered keys and, for N=2^10, in the plain model. To do so we reduce a multi-hash variant of Lemur's Dual Hint-MLWE to MLWE, with both smoothing conditions of Peikert's convolution theorem made explicit. Our end-to-end implementation, with all components at 128-bit core-SVP and the widths of the registered-key and slot-fresh results, gives aggregates of 85-97 KiB and verification in 0.3-1.1 s for 2^10-2^15 validators.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "PoS",
+        "门限签名",
+        "后量子",
+        "共识"
+      ],
+      "url": "https://arxiv.org/abs/2612.38191",
+      "pdf": "https://arxiv.org/pdf/2612.38191"
+    },
+    {
+      "id": "2026-3605",
+      "title": "Sugar QUASI: (t + g)-of-n Hash-Based Multisignatures",
+      "authors": [
+        "Benjamin Marsh",
+        "Maksym Ioffe",
+        "Maja Lie",
+        "Dahlia Malkhi",
+        "Alejandro Ranchal-Pedrosa"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "提出哈希型 (t+g)-of-n 多重签名，无 LLM，对象是投票或共识场景下的后量子多重签名。",
+      "abstract": "本文提出 Sugar QUASI：哈希型 (t+g)-of-n 多重签名，每一方对消息的短独立加盐摘要做认证。单份份额可能对若干消息都验证通过，但一份有效多重签名误报 g 个或更多诚实投票者的概率可忽略。因此，在至多 t 个投票者被腐化时，任意 t+g 份贡献就足以说明至少有一名诚实方签了被认证的消息。与以往 QUASI 构造不同，Sugar QUASI 既不要求预先验证消息，也不依赖法定人数相交来给出该保证。作者在经典随机预言机模型下对自适应签名询问证明安全性，并对充分相交的法定人数证明一致性。以 100 名投票者、至多 30 名被腐化、g=10 为例，份额 51 字节，70 名签名者的多重签名 3,583 字节。",
+      "abstractEn": "We introduce Sugar QUASI, a hash-based (t+g)-of-n multisignature scheme in which each party authenticates a short independently salted digest of the message. Although an individual share may verify against several messages, the probability that a valid multisignature misrepresents g or more honest voters is negligible. Consequently, in the presence of at most t corrupt voters, any t+g contributions suffice to establish that at least one honest party signed the certified message. Unlike previous QUASI constructions, Sugar QUASI requires neither pre-validation of the message nor quorum intersection to provide this guarantee. We establish security in the classical random oracle under adaptive signing requests, and additionally establish agreement for sufficiently intersecting quorums. For 100 voters, with at most 30 corrupt, setting g = 10 yields 51-byte signature shares and a multisignature of 3,583 bytes for 70 signers.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "多重签名",
+        "后量子",
+        "哈希签名",
+        "共识"
+      ],
+      "url": "https://eprint.iacr.org/2026/3605",
+      "pdf": "https://eprint.iacr.org/2026/3605.pdf"
+    },
+    {
+      "id": "2026-3567",
+      "title": "Gamma: Encrypted AMM with Concentrated Liquidity",
+      "authors": [
+        "Jung Hee Cheon",
+        "Kevin Choi",
+        "Daehyun Jang",
+        "Taeseong Kim",
+        "Junho Lee"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "用同态加密实现带集中流动性的隐私 AMM，无 LLM，对象是 Uniswap v3/v4 风格链上做市。",
+      "abstract": "本文提出 Gamma：据作者所知首个在提供集中流动性、从而给流动性提供者资本效率的同时，达到单笔交易隐私的隐私保护自动做市商。AMM 能无中介、无需许可交易，但默认设计不考虑隐私；少数提供交易者隐私的协议也只在匿名集内成立，要求交易者与他人集资或批量下单。本协议同态求值 Uniswap v3/v4 的集中流动性逻辑。后者可能涉及数百个价格刻度，朴素求值会把计算延迟提高几个数量级。作者利用 CKKS 的 SIMD 性质，在不造成这种计算膨胀的前提下解决该障碍。技术贡献包括高精度 CKKS 比较、求逆、查找表和自举方法，合起来支撑金融场景。在 64 比特精度、1,024 个价格区间以覆盖多数实际情况时，Gamma 在单块 GPU 上完成一笔交易约 86.4 毫秒，摊销延迟 54.1 毫秒。作者还给出 256 比特精度扩展，单笔约 179.4 毫秒。",
+      "abstractEn": "We present Gamma, the first privacy-preserving automated market maker (AMM) achieving a strong form of privacy called single-trade privacy---where a trader does not have to rely on other traders for privacy---while simultaneously providing concentrated liquidity and thus capital efficiency for liquidity providers (LPs). While AMMs enable permissionless trading without an intermediary market maker, their default design does not take privacy into account, and the few protocols that offer trader privacy do so only within an anonymity set, requiring traders to pool funds with other participants or batch orders. Our protocol homomorphically evaluates the concentrated liquidity logic of Uniswap v3/v4. Crucially, the latter's computation may involve hundreds of price ticks, and evaluating it naively increases the computational latency by orders of magnitude. We efficiently resolve this hurdle without incurring such computational blowup, by leveraging the SIMD property of CKKS. Our technical contributions include high-precision CKKS methods for comparison, inversion, lookup tables, and bootstrapping, the combination of which unlocks our use case in finance. At 64 bits of precision and with 1,024 price intervals to handle most real-life scenarios, Gamma successfully executes a trade in 86.4 ms on a single GPU, with an amortized latency of 54.1 ms. We further present an extension supporting 256 bits of precision, which executes a trade in 179.4 ms.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "AMM",
+        "同态加密",
+        "DeFi",
+        "集中流动性"
+      ],
+      "url": "https://eprint.iacr.org/2026/3567",
+      "pdf": "https://eprint.iacr.org/2026/3567.pdf"
+    },
+    {
+      "id": "2026-3477",
+      "title": "Binary Jolt: Fast Post-Quantum Proofs for RISC-V over Binary Fields",
+      "authors": [
+        "Quang Dao",
+        "Alberto Centelles Hidalgo",
+        "Michael Zhu",
+        "Markos Gheorgiades",
+        "Andrew Tretyakov",
+        "Alexander Frolov",
+        "Justin Thaler"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "给出二元域上的后量子 RISC-V zkVM，无 LLM，对象是 zkVM / SNARK 证明系统。",
+      "abstract": "Jolt（EUROCRYPT 2024）这类零知识虚拟机在大素域上证明 RISC-V 程序执行，整数算术自然，但 Keccak 等标准哈希证明昂贵。Magnetar（ePrint 2026）改在二元域上工作，代价反过来：按位运算和标准哈希证明便宜，后量子 zkVM 甚至可以在递归中只用标准哈希作为唯一密码原语。仍有两项代价：二元域上整数算术贵；程序调用哈希等预编译时，操作必须从程序内存读入、再写回，例如一次 Keccak 置换读写 25 个字，而普通指令只访问一个。本文提出 Binary Jolt：在 F_{2^{128}} 上的 zkVM，使整数算术和预编译在 128 比特可证明安全下变便宜。每条 RISC-V 指令和每次预编译调用占一个周期（执行轨迹一行）。证明者每周期只承诺几百比特。预编译调用几乎不增加承诺数据：证明者不再承诺调用操作数，因为轨迹和内存里已有。作者提出两项技术：向量化内存端口扩展 Twist 内存检查论证（CRYPTO 2026），使一个周期能读写一整块内存，只承诺块的首地址，于是 Keccak 置换只需一个周期；多层 BitZ 扩展 BitZ（ePrint 2026），以多项式对数证明大小和验证时间证明整数乘除，且安全性不随证据变大而下降。作者在 Lean 中证明 Binary Jolt 针对单独 RV64IM 的多项式 IOP 相对官方 Sail RISC-V 模型完备，且逐轮知识可靠。Rust 实现在 Apple M5 Max、18 线程上，对至少执行 400 万条、只用 RV64IM 的基准，每秒证明 570 万到 2470 万条 RISC-V 指令；证明几百 KB，验证几毫秒。",
+      "abstractEn": "Zero-knowledge virtual machines (zkVMs) such as Jolt (EUROCRYPT 2024) prove the execution of RISC-V programs over a large prime field, where integer arithmetic is natural but standard hash functions such as Keccak are expensive to prove. Magnetar (ePrint 2026) instead works over a binary field, where the costs reverse: bitwise operations and standard hashes are cheap to prove, so a post-quantum zkVM can efficiently use a standard hash as its only cryptographic primitive, even in recursion. Two costs remain. First, integer arithmetic is expensive over a binary field. Second, when a program calls a built-in operation, or precompile, such as hashing, the operation must read its inputs from the program's memory and write its outputs back. For example, a Keccak permutation reads and writes 25 words, whereas an ordinary instruction accesses one. We present Binary Jolt, a zkVM over F_{2^{128}} that makes integer arithmetic and precompiles cheap at 128 bits of provable security. Every RISC-V instruction and every precompile call takes one cycle (one row of the execution trace). The prover commits only a few hundred bits per cycle. A precompile call adds little committed data: the prover does not commit the call's operands again, because the trace and memory already hold them. We introduce two new techniques to achieve these properties. Vectorized memory ports extend the Twist memory-checking argument (CRYPTO 2026) so that one cycle can read or write a whole block of memory, committing only the block's first address. A Keccak permutation then takes one cycle. Multi-level BitZ extends BitZ (ePrint 2026) to prove integer multiplication and division with polylogarithmic proof size and verifier time, and with security that does not decrease as the witness grows. We prove in Lean that Binary Jolt's polynomial IOP for RV64IM alone is complete and round-by-round knowledge sound with respect to the official Sail model of RISC-V. Our Rust implementation, on an Apple M5 Max with 18 threads, proves 5.7 to 24.7 million RISC-V instructions per second on our benchmarks that use only RV64IM instructions and execute at least 4 million of them. Its proofs are a few hundred kilobytes and verify in a few milliseconds.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "zkVM",
+        "SNARK",
+        "RISC-V",
+        "后量子"
+      ],
+      "url": "https://eprint.iacr.org/2026/3477",
+      "pdf": "https://eprint.iacr.org/2026/3477.pdf"
+    },
+    {
+      "id": "2026-3510",
+      "title": "Two-Sided Full-Round Erasure on Poseidon2: Improved Algebraic Collision, Preimage, and Gröbner-Basis Attacks on Poseidon2-64 (t = 8) and Poseidon2-31 (t = 16, 24)",
+      "authors": [
+        "Chucheng Xiang"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "给出 Poseidon2 外部线性层的代数碰撞与原像攻击，无 LLM，对象是 zk 友好哈希及 Plonky3 / 以太坊相关参数。",
+      "abstract": "作者指出 Poseidon2 块循环外部线性层 M_E 在所有宽度 t=4k≥8（以及 t=2 且 M_E=P_2）上、对任意满足 gcd(α,p-1)=1 的素域，存在一般的零自由度代数弱点。其一是单块二项式擦除（t∈{2,8}）：在半状态输出上求 M_4 逆后，为零时在最后一层 S 盒之前精确分解，不消耗自由度。其二是块差末轮擦除（所有 t=4k≥8）：任意两块输出相减会抵消共享块和，从而以零自由度擦除 E_{R_F-1}，且与 M_4、M_I 和轮常数无关，直接针对 Plonky3 TruncatedPermutation、PaddingFreeSponge 以及 Poseidon2-31（t=16 KoalaBear/M31 与 t=24 KoalaBear）上前馈压缩的 248 比特输出。把向后擦除与向前跳过组合，得到双边整轮擦除，并在 Ethereum Foundation 的两组官方目标上推进现有最佳结果：Poseidon2-64（t=8, α=7, Goldilocks）在 R_F=8 时 256 比特碰撞增加 +2 部分轮；Poseidon2-31 给出 KoalaBear-16 上首次 R_F=8 的 248 比特碰撞打破，以及 M31-16、KoalaBear-24 上的新界。作者对照全部五组官方 Plonky3 与 HorizenLabs KAT 做逐比特核对，并验证 25 条具体证据。",
+      "abstractEn": "We identify a general zero-degree-of-freedom algebraic weakness in the block-circulant external linear layer M_E = P_k ⊗ M_4 = (I_k + 1_k 1_k^⊤) ⊗ M_4 of Poseidon2 across all widths t = 4k ≥ 8 (and t = 2 with M_E = P_2) over any prime field F_p with gcd(α, p-1) = 1. Single-Block Binomial Erasure (t ∈ {2, 8}) factors exactly before the final S-box layer when a derived equation is zero, spending zero degrees of freedom. Block-Difference Final-Round Erasure (all t = 4k ≥ 8) cancels the shared block sum identically, so the final external S-box layer is erased with zero degrees of freedom spent, independently of M_4, M_I, and round constants, directly targeting the 248-bit outputs of Plonky3 TruncatedPermutation, PaddingFreeSponge, and feed-forward compression on Poseidon2-31 (t = 16 KoalaBear/M31 and t = 24 KoalaBear). Composing backward erasure with forward skips yields Two-Sided Full-Round Erasure and advances the state of the art across two official Ethereum Foundation targets: Poseidon2-64 (t = 8, α = 7, Goldilocks) gains +2 partial rounds for 256-bit collisions at R_F = 8; Poseidon2-31 yields the first R_F = 8 248-bit collision break on KoalaBear-16 and new bounds on M31-16 and KoalaBear-24. The author verifies bit-for-bit compliance against all five official Plonky3 and HorizenLabs KAT vectors and validates 25 concrete witness entries.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "Poseidon2",
+        "zk 哈希",
+        "代数攻击",
+        "Plonky3"
+      ],
+      "url": "https://eprint.iacr.org/2026/3510",
+      "pdf": "https://eprint.iacr.org/2026/3510.pdf"
+    }
+  ]
+}
