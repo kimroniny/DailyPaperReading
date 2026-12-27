@@ -1,0 +1,288 @@
+{
+  "date": "2026-12-27",
+  "papers": [
+    {
+      "id": "10.1145-3874192",
+      "title": "TraceRAG: Interpretable Distributed System Trace Anomaly Detection with Retrieval-Augmented Generation",
+      "authors": [
+        "Tong Zhou",
+        "Chenxi Zhang",
+        "Zicheng Yuan",
+        "Meng Wang",
+        "HaoBing Bai",
+        "Wenmao Liu",
+        "Ming Pu",
+        "Xin Peng"
+      ],
+      "year": 2026,
+      "venue": "TOSEM",
+      "abstractOneWord": "用混合检索增强生成引导大模型解释分布式系统异常调用链，对象是微服务轨迹。",
+      "abstract": "现代分布式系统越来越复杂，出现故障时很难分析根因。调用链记录请求在各服务实例上的执行过程，常被用来分析异常行为。发现异常调用链后，运维人员会把它的执行过程和属性与历史上相似的调用链对比，解释为何异常，从而把根因缩到更小范围。但调用链结构复杂、属性多样，要从大量历史记录里准确找出相似调用链再做对比并不容易。本文提出 TraceRAG，一种基于大模型、可解释的调用链异常检测方法。它用混合检索增强生成框架解释为何判定某条调用链异常：检索阶段在全局和局部两个尺度上找相似历史调用链，再用定制的规则增强重排序；生成阶段构造思维链提示，引导大模型对照检索到的调用链写出解释。在常用微服务基准上的实验表明，TraceRAG 在定位异常组件上优于已有调用链异常解释方法，识别故障类型的准确率也较高。",
+      "abstractEn": "Modern distributed systems have become increasingly complicated, making it hard to analyze the root causes in the system when various issues emerge. Traces record the detailed execution processes of requests through service instances and have been widely used to analyze the anomalous behaviors in the systems. When an anomalous trace is detected, by comparing the execution processes and the attributes of the trace with similar historical traces to explain why the trace is anomalous, operation engineers can localize the root cause of the anomalous system behaviors into a smaller scope. However, due to the complex structure and diverse attributes of traces, it is challenging to accurately find similar traces from a large number of historical trace records and then compare with these similar traces. In this paper, we propose TraceRAG, a novel Large Language Model (LLM)-based interpretable trace anomaly detection approach. TraceRAG leverages a novel hybrid Retrieval-Augmented Generation (RAG) framework to explain why the trace is determined to be anomalous. The retrieval stage of the framework uses a hybrid retrieval strategy to retrieve similar historical traces for each anomalous trace on both global scale and local scale, and uses a customized rule-enhanced re-ranking method to re-rank the retrieved traces. The generation stage of the framework constructs Chain-of-Thought (CoT) prompts to guide LLMs to generate explanations for each anomalous trace by comparing with the retrieved traces. Experimental studies on a widely used microservice benchmark show that TraceRAG outperforms existing trace anomaly explanation approaches in localizing anomalous components and achieves high accuracy in identifying fault types, which confirms the effectiveness of hybrid RAG framework of TraceRAG.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "调用链异常",
+        "检索增强生成",
+        "微服务",
+        "根因解释"
+      ],
+      "url": "https://doi.org/10.1145/3874192",
+      "pdf": "https://doi.org/10.1145/3874192"
+    },
+    {
+      "id": "2612.39932",
+      "title": "Grounding Intelligence: Neurosymbolic AI for Pre-Silicon SoC Security Verification",
+      "authors": [
+        "Md Shah Imran Shovon",
+        "Shuvagata Saha",
+        "Farimah Farahmandi",
+        "Mark Tehranipoor"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用神经符号方法约束大模型做流片前 SoC 安全验证，对象是片上系统和有限状态机安全目标。",
+      "abstract": "片上系统把多种功能做在一颗芯片上，追求高性能、低功耗和小面积。设计和验证主要围绕这些目标，安全常常被后置。安全验证复杂耗时，需要专家，还会拉长设计和上市周期。设计里留下的安全缺口可能被利用，用来暴露或改写资产、破坏访问控制，损害系统的机密性、完整性和可用性。因此应尽早在流片前做安全验证，这时修缺陷成本最低。信息流追踪、仿真、形式化验证和模糊测试等传统方法对每个设计都需要大量人工，大模型有希望减轻这部分工作。但大模型会幻觉，缺少可核验的领域知识，多次运行结果不稳定，上下文窗口有限，也无法保证正确、可解释的判定。神经符号方法把神经网络和符号推理结合起来，有助于让判定可解释。本文讨论神经符号如何支撑可靠的基于大模型的硬件安全验证：列出可靠验证的要求与障碍，说明神经符号如何应对，并给出一个由大模型提议、符号组件裁决的验证框架蓝图。针对有限状态机安全目标的原型案例表明，与纯大模型基线相比，神经符号让从设计文件到安全策略的步骤更稳定、成本更低、可追溯。文中还讨论了引入符号层的挑战、缓解办法和后续方向。",
+      "abstractEn": "Systems-on-chip (SoCs) combine many functions on one chip and offer high performance at low power and area. Design and verification effort is directed mainly at these goals, and security is often treated as an afterthought. Verifying security is complex and time-consuming, requires expertise and lengthens the design cycle and time-to-market. Security gaps left in a design can be exploited to expose or modify the assets it stores or to violate access control, compromising the confidentiality, integrity and availability of the system. Security should therefore be verified as early as possible, before fabrication, when correcting a flaw is least costly. Traditional methods, such as information flow tracking, simulation, formal verification and fuzzing, require substantial manual expertise for each design, and large language models (LLMs) have shown promise in reducing this effort. LLMs, however, hallucinate, lack verifiable domain knowledge, produce results that vary across runs, work within finite context windows and cannot guarantee a correct or explainable verdict. Neurosymbolic (NeSy) AI, which combines neural models with symbolic reasoning, has shown promise in making the decisions of AI systems explainable. We examine how NeSy can support reliable LLM-based hardware security verification. We identify the requirements of reliable LLM-based security verification and the problems that stand in their way, show how NeSy approaches address them, and outline a blueprint for a NeSy verification framework in which the LLM proposes and symbolic components decide. Case studies from a prototype for finite state machine security goals, compared with an LLM-only baseline, show that NeSy makes the steps from design files to security policies more consistent, less costly and traceable. We discuss the challenges of adopting the symbolic layer, their mitigation, and directions for future research.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "神经符号",
+        "SoC安全",
+        "硬件验证",
+        "大模型"
+      ],
+      "url": "https://arxiv.org/abs/2612.39932",
+      "pdf": "https://arxiv.org/pdf/2612.39932"
+    },
+    {
+      "id": "2612.35716",
+      "title": "Anchor: Automated Generation of Specification and Proof for System Verification",
+      "authors": [
+        "Haoran Ding",
+        "Zhaoguo Wang",
+        "Martin Rinard"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用大模型自动生成系统验证所需的规格和证明，对象是已验证操作系统、DHCP 服务和 Lean 定理证明器内核。",
+      "abstract": "本文提出 Anchor，用大模型为软件系统生成规格和正确性证明。从顶层函数的规格出发，它自动生成并证明被调用内部函数的规格。大型软件系统还会调用系统调用和第三方 API 等外部函数。已验证系统通常带有这些外部函数的规格，但因看不到实现，这些规格一般被直接信任。Anchor 对外部函数规格做可行性检查：若根本不存在能实现该规格的函数，就判定规格必错。作者在七组基准上评估：五套发表在顶级操作系统会议上的已验证系统、一套私有仓库中的已验证 DHCP 服务器，以及此前未验证的 Lean 定理证明器内核。结果表明，这些已验证系统都依赖带不可行规格的外部函数，这些规格掩盖了实现缺陷和系统级规格问题，后果包括资源泄漏、系统崩溃和内存安全违规。Anchor 还找出七个缺陷和两个顶层规格问题，并得到 Lean 开发者确认。修掉这些问题后，得到了 Lean 内核的首次验证。",
+      "abstractEn": "We present Anchor, a system that uses an LLM to generate specifications and correctness proofs for software systems. Starting with specifications for top level functions, Anchor automatically generates and proves specifications of invoked internal functions. Large software systems also invoke external functions such as system calls and third party APIs. Verified systems come with specifications for these external functions but these specifications are typically trusted because the code is unavailable. For these external function specifications Anchor implements a feasibility check that identifies specifications that must be incorrect because no function exists that implements the specification. We evaluate Anchor on seven benchmarks: 1) five verified systems published in top operating system conferences, 2) a verified DHCP server from a private repository, and 3) the previously unverified kernel of the Lean theorem prover. Our results show that all verified systems rely on external functions with infeasible specifications, that these infeasible specifications hide implementation bugs and system-level specification issues, and that the negative effects of these bugs and issues include resource leaks, system crashes, and memory safety violations. Anchor also identifies seven bugs and two top level specification issues as confirmed by the Lean developers. Fixing these bugs and issues produces the first verification of the Lean kernel.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "形式化验证",
+        "规格生成",
+        "操作系统",
+        "Lean内核"
+      ],
+      "url": "https://arxiv.org/abs/2612.35716",
+      "pdf": "https://arxiv.org/pdf/2612.35716"
+    },
+    {
+      "id": "2612.36688",
+      "title": "AGENTGUARD: Authenticated Delegation and Just-in-Time Policy Synthesis for Securing LLM Agents",
+      "authors": [
+        "Radouane Bouchekir",
+        "Damir Safin",
+        "Dian Balta"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用模型外的认证委托和即时策略合成约束大模型智能体权限，对象是带外部工具调用的 LLM agent。",
+      "abstract": "大模型智能体越来越多地通过外部工具和服务代用户行动，认证与任务级授权之间出现缺口。当前智能体使用冒充用户的持有者凭证，凭证里既没有智能体身份，也没有用户授权范围的可验证记录，依赖方无法确认某个智能体是在用户授权的委托下为该用户行动。间接提示注入会让这个问题更严重：攻击者把指令嵌进不可信内容，就能影响智能体提议的动作，而底层凭证仍然有效。本文提出 AgentGuard，把认证和任务级授权分开，并都在智能体模型之外强制执行。认证委托确定智能体的常设权限，即时策略合成再把权限收窄到当前任务。与让模型去识别注入指令的防御不同，AgentGuard 从不对内容分类。合成器从运营方定义的授权分类中选择，得到的策略用回答集编程对照一组安全性质做形式化验证，再用链式核验对照请求检查，之后才约束动作。在 AgentDojo 基准的六个大模型上，AgentGuard 把工具边界上的注入攻击成功率降到接近零，受攻击时的效用和正常效用与无防护智能体相差不到一个百分点。强制层使回合时间变为原来的 5.6 倍，智能体自身上下文大约增加 14%。",
+      "abstractEn": "Large language model (LLM) agents increasingly act on users' behalf through external tools and services, exposing a gap between authentication and task-level authorization. Today an agent acts under a bearer credential that impersonates the user. Such a credential carries neither an agent identity nor a verifiable record of the authority the user delegated, so a relying party cannot verify that a specific agent is acting for a specific user under a delegation the user authorized. This gap becomes particularly problematic under indirect prompt injection (IPI), where attacker-controlled instructions embedded in untrusted content can influence which actions an agent proposes while the underlying credentials remain valid. In this paper, we present AgentGuard, a security guardrail that separates authentication from task-level authorization and enforces both outside the agent model. Authenticated delegation establishes the standing authority to an agent, and just-in-time policy synthesis narrows that authority to the current task. Unlike defenses that ask a model to detect injected instructions, AgentGuard never classifies content. The synthesizer selects from an operator-defined authorization taxonomy, the resulting policy is formally verified in answer set programming against a set of safety properties and checked against the request by chain-of-verification before it governs any action. Across six LLMs on AgentDojo benchmark, AgentGuard reduces the success rate of benchmark injection attacks at the tool boundary to near zero, while leaving utility under attack and benign utility within one percentage point of the undefended agent. In terms of AgentGuard overhead, the enforcement layer multiplies episode time by 5.6x over all episodes, while the agent's own context grows by about 14%.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "智能体授权",
+        "间接提示注入",
+        "即时策略",
+        "委托"
+      ],
+      "url": "https://arxiv.org/abs/2612.36688",
+      "pdf": "https://arxiv.org/pdf/2612.36688"
+    },
+    {
+      "id": "2612.40629",
+      "title": "Memory Is Not Permission: Guarding Tool Calls Driven by Agent Long-term Memory",
+      "authors": [
+        "Cheng Liu",
+        "Xingyu Li",
+        "Xiaolei Liu"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "把长期记忆与工具参数权限分开，阻止被污染记忆驱动未授权调用，对象是带长期记忆的 LLM agent。",
+      "abstract": "长期记忆让大模型智能体可以跨会话复用信息，但也让被投毒、篡改或过期的记忆影响带外部效果的动作。恶意记忆可以诱导智能体把未授权的值填进敏感工具参数。根本问题是：系统把记忆的信息用途和工具参数上的权限混在一起。摘要、合并、更新和回放等记忆派生还会让信息脱离原来的目的、有效性和来源约束，使派生记忆行使其来源并不支持的权限。作者把这种失败称为授权放大，并针对常见记忆变换构造了评测基准。为阻止恶意记忆驱动未授权工具调用，本文提出 ATLAS-Scope，一个把记忆内容与可执行权限分开的授权控制平面。它把记录在记忆中的认证委托编译成参数级授权收据，阻止派生过程中权限扩大，并在执行前调解敏感参数。在五个模型、两套授权基准以及 AgentPoison、MINJA、FragFuse 攻击共十组设定上，ATLAS-Scope 的平均未授权工具调用成功率是 0.84%，正常任务成功率是 95.56%，其中八组未授权成功率为 0%。",
+      "abstractEn": "Long-term memory enables large language model (LLM) agents to reuse information across sessions, but also lets poisoned, tampered, or stale memories influence actions with external effects. Malicious memories can steer an agent to populate sensitive tool arguments with unauthorized values. The fundamental problem is that systems conflate the informational use of memory with authority over tool arguments. Memory derivations such as summarization, merging, updating, and replay can further detach information from its original purpose, validity, and provenance constraints, allowing derived memories to exercise authority unsupported by their sources. We call this failure \"authorization amplification\" and construct a benchmark for evaluating it across common memory transformations. To prevent malicious memories from driving unauthorized tool calls, we present ATLAS-Scope, an authorization control plane that separates memory content from executable authority. It compiles authenticated delegations recorded in memory into argument-level authorization receipts, prevents authority from expanding during derivation, and mediates sensitive arguments before execution. Across ten model-dataset panels spanning five models, two authorization benchmarks, and the AgentPoison, MINJA, and FragFuse attacks, ATLAS-Scope achieves an average unauthorized tool-call success rate (UTCS) of 0.84% and benign task success rate (BTS) of 95.56%, with 0% UTCS in eight panels.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "长期记忆",
+        "工具调用",
+        "授权放大",
+        "智能体安全"
+      ],
+      "url": "https://arxiv.org/abs/2612.40629",
+      "pdf": "https://arxiv.org/pdf/2612.40629"
+    },
+    {
+      "id": "2026-3625",
+      "title": "StreamSig: Forecast-Free Streaming Aggregation of Post-Quantum Signatures for Ethereum",
+      "authors": [
+        "Ganqin Liu",
+        "Hao Cheng"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "不预测到达时间、按证明成本跳变点流式聚合后量子签名，对象是以太坊委员会证明聚合。",
+      "abstract": "以太坊后量子证明聚合的草案设计给委员会聚合者 2.4 秒，在收集投票后证明并广播最多 2048 个基于哈希的签名的聚合。对全部投票做一次证明必须等收集结束。聚合者可以边到边证明，但一组一旦开始证明就不能改。聚合者必须在不知道其余投票何时到达、会到多少的情况下，决定何时开始以及一组放多少票。本文提出 StreamSig，一种不需要到达预测的在线聚合算法。关键观察是：证明器的填充使证明成本在某些组大小处跳变。即使 2048 票都已到手，把其中 448 票单独证明也能把总证明时间缩短 13%；均分成两组则会增加 13%。StreamSig 在这些跳变点下方成组，并尽早证明每一组。对任意到达序列，安全检查限制它相对直接聚合最多落后多少。作者在 leanVM 上实现了 StreamSig。八核上，在 2048 票的十四种合成到达场景中，StreamSig 完成时间中位数比直接聚合早 593 毫秒，比现有以太坊客户端的三分之二触发策略早 322 毫秒；相对已知精确到达时间表的规划器，中位数只慢 1 毫秒。两核上直接聚合要 3.2 秒，而 StreamSig 在测试的四种场景中有三种能在 2.4 秒预算内完成。结果表明，即使聚合者只有少量 CPU 核，及时的后量子签名聚合也已可及。",
+      "abstractEn": "Ethereum's draft design for aggregating post-quantum attestations gives a committee aggregator 2.4 seconds after vote collection to prove and broadcast an aggregate of up to 2,048 hash-based signatures. A single proof over all votes cannot start until collection ends. An aggregator can save time by proving groups of votes as they arrive, but a group is fixed once its proof starts. The aggregator must decide when to start and how many votes to include without knowing when the remaining votes will arrive or how many will come. We present StreamSig, an online aggregation algorithm that requires no arrival forecast. Our key observation is that padding in the prover makes proving cost jump at certain group sizes. Even when all 2,048 votes are available, proving 448 of them separately reduces total proving time by 13%, whereas splitting the votes into two equal groups increases it by 13%. StreamSig forms groups just below these jumps and proves each as early as it can. For any arrival sequence, a safety check bounds how far it can finish behind direct aggregation. We implement StreamSig on leanVM. On eight cores, across fourteen synthetic arrival scenarios with 2,048 votes, StreamSig finishes a median of 593 ms earlier than direct aggregation and 322 ms earlier than a two-thirds trigger adapted from an existing Ethereum client. It trails a planner given the exact arrival schedule by only 1 ms in the median. On two cores, direct aggregation takes 3.2 seconds, whereas StreamSig finishes within the 2.4-second budget in three of the four scenarios tested. These results suggest that timely post-quantum signature aggregation is within reach for Ethereum, even for aggregators with only a few CPU cores.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "后量子签名",
+        "签名聚合",
+        "以太坊",
+        "证明调度"
+      ],
+      "url": "https://eprint.iacr.org/2026/3625",
+      "pdf": "https://eprint.iacr.org/2026/3625.pdf"
+    },
+    {
+      "id": "2026-3640",
+      "title": "Reed: Post-Quantum-Secure Byzantine Consensus via Coded Authentication",
+      "authors": [
+        "Nibesh Shrestha",
+        "Dahlia Malkhi"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "用编码认证做后量子拜占庭共识，去掉诚实方必须签同一消息的假设，对象是状态机复制协议。",
+      "abstract": "后量子签名会让法定人数证书传输变贵。QUASI 是一类后量子聚合签名协议：当诚实方已经就某陈述达成一致时，每方只认证其编码的少量符号。本文提出 Reed，把 QUASI 适配并接入共识投票的拜占庭容错状态机复制协议。Reed 解决把 QUASI 带进共识的两个问题。第一，去掉所有诚实方签同一消息的假设，即使故障领导者向不同方发送不同区块，也能防止冲突证书。第二，即使证书误述了全部诚实贡献者，仍保证决策有效。在 n=3f+s+1 方、0≤s≤f 为超出标准 3f+1 阈值的额外方时，Reed 在部分同步下容忍 f 个拜占庭故障。作者证明了确定性编码投票的紧韧性界。当每票认证 r 符号摘要中的一个域符号、法定人数大小为 n-f 时，要在分裂投票下保证唯一认证摘要，需要 n≥3f+r。Reed 用 Reed-Solomon 码达到该界。证书还提供公开问责：同一视图中两个不同的已签名提案可证明领导者歧义，同一视图中两个针对不同摘要的投票证书可识别至少 f+1 个双投者。给定基于哈希的验证密钥名册，Reed 在可靠信道上产生可转移证书且不需要发送方认证，每视图消息量为 O(n^{2})。GST 之后的好情况下，诚实领导者能立即扩展上一视图的已认证区块、诚实方持有该区块并准备投票时，Reed 乐观响应：所有诚实方在提案组播后 3δ 内提交，其中 δ 为实际最大消息延迟。对 f=s=33，100 票证书携带 18.75 KiB 签名材料，而同样链参数下 100 个完整摘要 Winternitz 投票需要 104.7 KiB。",
+      "abstractEn": "Post-quantum signatures can make quorum certificates expensive to transmit. QUASI is a recently introduced family of post-quantum aggregate signature protocols operating in a newly conceived regime: when honest parties already agree on a statement, each party authenticates only a few symbols of its encoding. We introduce Reed, a Byzantine fault-tolerant state machine replication protocol that adapts QUASI and integrates it into consensus voting. Reed overcomes two challenges in bringing QUASI into consensus. First, it removes the assumption that all honest parties sign the same message, preventing conflicting certificates even when a faulty leader sends different blocks to different parties. Second, it ensures decision validity even when a certificate misrepresents all of its honest contributors. With n=3f+s+1 parties, where 0≤s≤f counts the parties beyond the standard 3f+1 threshold, Reed tolerates f Byzantine faults under partial synchrony. We prove a tight resilience bound for deterministic coded voting. When each vote authenticates one field symbol of an r-symbol digest and quorums have size n-f, guaranteeing a unique certified digest under split votes requires n≥3f+r. Reed attains this bound with Reed-Solomon codes. Its certificates also provide public accountability: two distinct signed proposals in one view prove leader equivocation, and two vote certificates for distinct digests in one view identify at least f+1 double voters. Given an authenticated roster of hash-based verification keys, Reed produces transferable certificates over reliable channels without sender authentication and uses O(n^{2}) messages per view. In the good case after GST, when an honest leader can immediately extend the previous view's certified block and honest parties hold that block and are ready to vote, Reed is optimistically responsive. All honest parties commit within 3δ of proposal multicast, where δ is the maximum actual message delay. For f=s=33, a 100-vote certificate carries 18.75 KiB of signature material, compared with 104.7 KiB for 100 full-digest Winternitz votes using the same chain parameters.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "拜占庭共识",
+        "后量子",
+        "编码认证",
+        "状态机复制"
+      ],
+      "url": "https://eprint.iacr.org/2026/3640",
+      "pdf": "https://eprint.iacr.org/2026/3640.pdf"
+    },
+    {
+      "id": "2026-3611",
+      "title": "NADIR: Practical Two-Pairing zk-SNARKs with Proofs of Two G1 Elements and One Field Element",
+      "authors": [
+        "Peimin Gao",
+        "Yuxi Xue",
+        "Man Ho Au"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "构造只需两次配对、证明更短的实用 zk-SNARK，并在以太坊上降低验证 gas，对象是配对友好曲线上的证明系统。",
+      "abstract": "本文提出 NADIR，一种面向平方秩 1 约束系统（SR1CS）的公开可验证 zk-SNARK。一份证明由两个 G1 元素和一个域元素组成，验证只需两次配对。在 BLS12-381 上证明 128 字节，而 Groth16 为 192 字节、Polymath 为 176 字节、PARI 为 160 字节。在 BN254 上 NADIR 为 96 字节，其余为 128 字节。NADIR 有常数大小的验证密钥，对 SR1CS 有拟线性证明者。为缩小证明，把商项与一个见证多项式合并，把证明中的域元素从两个减到一个。再修改多项式打开以复用已有承诺密钥，少一次配对。在 (2N+3) 次幂离散对数假设下（N 为约束数），NADIR 在带遗忘采样的代数群模型和随机预言机模型中知识可靠，随机预言机可编程时强模拟可提取；在非可编程随机预言机模型中完全完备且完全零知识。在一类 Type-III 配对、常数验证密钥、通用群可靠且 Fiat-Shamir 前完备误差可忽略的配对方程 SNARK 中，作者证明 NADIR 在两条曲线上都达到最小证明大小。在平方链上，Rust 实现的单核证明时间相对 PARI 减少 10% 到 15%，相对 Groth16 减少 34% 到 38%。四个公开输入时，两条曲线上验证都不到 1 毫秒。在以太坊上，BLS12-381 验证器相对 PARI 减少 14% gas。",
+      "abstractEn": "We present NADIR, a publicly verifiable zk-SNARK for square rank-1 constraint systems (SR1CS). A proof consists of two G1 elements and one field element and requires only two pairings to verify. On BLS12-381, proofs take 128 bytes, compared with 192 bytes for Groth16, 176 bytes for Polymath, and 160 bytes for PARI. On BN254, NADIR takes 96 bytes and the others take 128 bytes. NADIR has a constant-size verification key and a quasilinear prover for SR1CS. To reduce the proof size, we merge the quotient term with one of the witness polynomials, reducing the proof's field elements from two to one. We further modify the polynomial opening to reuse existing commitment keys, saving one pairing. Under the (2N+3)-power discrete logarithm assumption, where N is the number of constraints, NADIR is knowledge sound in the algebraic group model with oblivious sampling and the random oracle model, and strongly simulation-extractable when the random oracle is programmable. It is perfectly complete and perfectly zero-knowledge in the non-programmable random oracle model. Assuming 3SAT is not in SIZE(2^{n^c}) for some constant 0<c<1, where n is the input bit length, we prove that NADIR achieves the minimum proof size on both curves within a class of pairing-equation SNARKs over Type-III (asymmetric) pairings with constant-size verification keys, generic-group soundness, and negligible completeness error before Fiat-Shamir. On squaring chains, our Rust implementation reduces single-core proving time by 10--15% relative to PARI and 34--38% relative to Groth16. With four public inputs, verification takes less than 1 ms on both curves. On Ethereum, the BLS12-381 verifier reduces gas costs by 14% relative to PARI.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "zk-SNARK",
+        "配对证明",
+        "以太坊gas",
+        "SR1CS"
+      ],
+      "url": "https://eprint.iacr.org/2026/3611",
+      "pdf": "https://eprint.iacr.org/2026/3611.pdf"
+    },
+    {
+      "id": "2026-3534",
+      "title": "Whiteout: Low-Overhead Statistical Zero Knowledge for Lattice-Based Succinct Arguments",
+      "authors": [
+        "Quang Dao",
+        "Markos Georghiades",
+        "Amirhossein Khajehpour",
+        "Alberto Centelles",
+        "Omid Bodaghi",
+        "Giuseppe Vitto",
+        "Mohammadtaghi Badakhshan",
+        "Fengrun Liu",
+        "Jiapeng Zhang",
+        "Justin Thaler"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "给格上的简洁论证加上统计零知识且开销较低，对象是 Jolt zkVM 和 Falcon 签名聚合。",
+      "abstract": "基于格的多项式承诺让后量子简洁论证更小、验证更快：用 Akita 多项式承诺编译的 Jolt zkVM 可为最多 2^30 周期的 RISC-V 执行生成约 100 KB、验证数十毫秒的证明。但这些论证不是零知识，而已有的格上零知识论证证明大、验证慢，或只在 Module-LWE 下计算隐藏见证。本文提出 Whiteout，一个编译器，让任何基于 Akita 的 sumcheck 论证具有统计零知识，并在 Module-SIS 下保持可靠。Whiteout 把椭圆曲线论证的 BlindFold 做法迁到格上：隐藏证明者消息，推迟验证者检查，随机化这些检查的见证，再对随机化后的陈述做非零知识证明。与 LaZer 工具包类似，证明者只随机化几次 Akita 折叠后留下的短见证，使用 LNP22 风格的 Sigma 协议。因此开销几乎不随陈述变大。为了效率，结构化投影在无数字或范围检查的情况下检查掩码见证的精确范数，并用 Gärtner 的迭代拒绝采样收窄掩码。作者实现了 Whiteout，并在 Jolt 和聚合 Falcon 签名的 Aerie 上测开销。对 2^20 到 2^24 周期的 Jolt 轨迹，证明增加 7 到 13 KiB，单线程证明时间增加 2.2% 到 25%，验证增加 7 到 10 毫秒。对 Aerie 中 32768 个 Falcon-512 签名，聚合增加 12.4 KiB（0.9%）和 16 线程下 0.17 秒。相对最接近的 LaZer，Whiteout 的零知识对验证者便宜四十倍以上，证明大小和证明时间的增量也更小。",
+      "abstractEn": "Lattice-based polynomial commitments have made post-quantum succinct arguments small and fast to verify: the Jolt zkVM compiled with the Akita polynomial commitment (ePrint 2026) proves RISC-V executions of up to 2^30 cycles with proofs of about 100 KB that verify in tens of milliseconds. But these arguments are not zero knowledge, and existing lattice-based zero-knowledge arguments have large proofs, slow verification, or hide the witness only computationally under Module-LWE. We present Whiteout, a compiler that makes any sumcheck-based argument over Akita statistically zero knowledge and keeps it sound under Module-SIS. Whiteout ports the BlindFold recipe for elliptic-curve arguments (Vega, S&P 2026) to lattices: hide the prover's messages, defer the verifier's checks on them, randomize the witness of those checks, and prove the randomized statement without zero knowledge. As in the LaZer toolkit (ePrint 2026), the prover randomizes only the short witness left after a few Akita folds, using an LNP22-style Sigma-protocol (CRYPTO 2022). The overhead thus stays nearly fixed as the statement grows. For efficiency, structured projections check the exact norm of the masked witness with no digits or range checks, and Gartner's iterative rejection sampling (CRYPTO 2025) narrows the mask. We implement Whiteout and measure its overhead on Jolt and Aerie (ePrint 2026), which aggregates Falcon signatures. For Jolt traces of 2^20 to 2^24 cycles, enough to prove possession of a valid mobile driving licence, it adds 7 to 13 KiB to the proof and, on one thread, 2.2 to 25% to proving time and 7 to 10 ms to verification. For 32,768 Falcon-512 signatures in Aerie, it adds 12.4 KiB (0.9%) to the aggregate and 0.17 s to aggregation with 16 threads. Against the LaZer toolkit, the closest prior system, Whiteout's zero knowledge is over 40 times cheaper for the verifier and also adds less to proof size and proving time.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "零知识",
+        "zkVM",
+        "格密码",
+        "多项式承诺"
+      ],
+      "url": "https://eprint.iacr.org/2026/3534",
+      "pdf": "https://eprint.iacr.org/2026/3534.pdf"
+    },
+    {
+      "id": "2026-3562",
+      "title": "Sieve: Honest-Majority Threshold ML-DSA via Oblivious Compaction of Rejection Checks",
+      "authors": [
+        "Jipeng Zhang",
+        "Jiaheng Zhang"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "用遗忘压缩把拒绝采样检查收到少量槽位，实现诚实多数门限 ML-DSA，对象是后量子门限签名。",
+      "abstract": "FIPS 204 模格数字签名算法（ML-DSA）的门限签名去掉单点密钥泄露，同时仍通过未改动的验证器。保持精确的 FIPS 204 签名定律，使不可伪造性可归约到带公开 t0 的 ML-DSA 在（量子）随机预言机模型中的 UF-NMA 安全。拒绝采样是主要障碍：每次尝试要检查数千个秘密坐标，已发表的诚实多数协议要么在线检查全部坐标，要么偏置掩码。消息到达前，均匀掩码就确定了可能通不过任一侧秘密范数检查的坐标，每次尝试平均大约三个。剩下的检查是对公开挑战线性的单侧测试。Sieve 基于 Quorus 2.0，把这些边界偏移及其带符号旋转密钥行遗忘压缩到 L≤49 个填充槽，每次尝试溢出低于 2^{-128}。在线阶段，签名者一轮打开 L 个掩码标量即可检查全部槽。对无偏密钥、最多 2^{64} 次已承诺尝试和最多 2^{64} 批预处理，总统计损失低于 2^{-65}。寿命 128 配置（61 到 64 个槽、三次验证重复）把损失降到 2^{-128} 以下。Sieve 在 2t+1≤n≤255 方、对抗 t 个腐败时用三轮在线签名。它达到带选择性中止的通用可组合安全，存在性不可伪造性可归约到 ML-DSA。可选扩展在假定稳健设置下为 n≥3t+1 增加在线保证输出和本地归责。在全部 FIPS 204 参数集上，Sieve 每次尝试每对等方在线发送 3.9 到 6.6 KB，每个预签名存储 87 到 159 KB，预处理流量占主导，每方每签名 31 到 107 MB。在模拟的七区域 1 Gbit/s 广域网（n≤127；Amazon Web Services 上对 ML-DSA-44 和 -65 验证到 n≤13）中，Sieve 的全互连延迟中位数为 340 到 427 毫秒。相对 Quorus 2.0 的三轮查表变体，n≤7 时延迟持平，n≥31 时快 1.05 到 1.37 倍（100 Mbit/s 时最高 2.44 倍），在线字节少 2.9 到 3.6 倍，CPU 少 2.1 到 9.3 倍。相对默认四轮 Quorus 2.0 快 1.35 到 2.17 倍。",
+      "abstractEn": "Threshold signing for the FIPS 204 Module-Lattice-Based Digital Signature Algorithm (ML-DSA) removes single points of key compromise while passing the unmodified verifier. Preserving the exact FIPS 204 signature law keeps unforgeability reducible to the UF-NMA security of ML-DSA with public t_0 in the (quantum) random-oracle model. Rejection sampling is the central obstacle: each attempt tests thousands of secret coordinates, so published honest-majority protocols check all coordinates online or bias masks. Before the message arrives, the uniform mask fixes the coordinates that can fail either secret norm check, about three on average per attempt. Each remaining check is a one-sided test linear in the public challenge. Building on Quorus 2.0, Sieve obliviously compacts these boundary offsets and their signed rotated key rows into L ≤ 49 padded slots, with overflow below 2^-128 per attempt. Online, signers check all slots by opening L masked scalars in one round. For an unbiased key over at most 2^64 committed attempts and at most 2^64 preprocessing batches, total statistical loss stays below 2^-65. The lifetime-128 profile (with 61-64 slots and three verification repetitions) lowers this loss below 2^-128. Sieve signs in three online rounds for 2t+1 ≤ n ≤ 255 parties against t corruptions. It achieves universally composable security with selective abort (exact up to overflow when all signers follow the protocol) and existential unforgeability reducible to ML-DSA. An optional extension adds online guaranteed output and local blame for n ≥ 3t+1 under an assumed robust setup. Across all FIPS 204 parameter sets, Sieve sends 3.9-6.6 KB per peer per attempt online and stores 87-159 KB per presignature, while preprocessing dominates traffic at 31-107 MB per party per signature. On an emulated seven-region 1 Gbit/s wide-area network (n ≤ 127; validated on Amazon Web Services for n ≤ 13 on ML-DSA-44 and -65), Sieve measures 340-427 ms median all-to-all latency. Against Quorus 2.0's three-round lookup variant, it ties in latency at n ≤ 7 and runs 1.05-1.37x faster at n ≥ 31 (up to 2.44x at 100 Mbit/s) with 2.9-3.6x fewer online bytes and 2.1-9.3x less CPU. It is 1.35-2.17x faster than default four-round Quorus 2.0.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "门限签名",
+        "ML-DSA",
+        "拒绝采样",
+        "多方计算"
+      ],
+      "url": "https://eprint.iacr.org/2026/3562",
+      "pdf": "https://eprint.iacr.org/2026/3562.pdf"
+    },
+    {
+      "id": "2026-3487",
+      "title": "Blind Adaptor Signatures: Formalization, (Im)possibilities, and Efficient Constructions from Schnorr",
+      "authors": [
+        "Xiangyu Liu"
+      ],
+      "year": 2026,
+      "venue": "PKC 2027",
+      "abstractOneWord": "形式化盲适配器签名并给出不可能性与 Schnorr 高效构造，对象是比特币支付通道等链上隐私支付。",
+      "abstract": "盲适配器签名由 Qin 等人在 S&P 2023 提出，用于保护隐私的支付通道并改善比特币可扩展性。它自然结合盲签名和适配器签名的功能。给定公开陈述 Y，持有签名密钥的签名者和持有消息的用户交互，向用户输出预签名。用户随后可用与 Y 对应的见证 y 把预签名适配成有效完整签名（可适配性）。得到的签名应不泄露见证（见证隐藏），或与普通签名不可区分。同时，签名者在协议中学不到消息（盲性），之后可从内部状态和最终签名提取见证（可提取性）。本文复查已有文献，指出定义中的多处缺陷：现有两个构造要么在 S&P 2023 的弱盲性下不安全，要么难以实际实例化。作者证明盲性、正确见证提取和见证隐藏不能同时保证；再通过弱化或去掉其中一条，分别给出基于适配器签名和（部分）盲签名黑盒的三种通用构造。最后给出基于 Schnorr 的 BASig_Schnorr，达到盲性和不可链接性（强于见证隐藏），但没有可提取性。该方案输出标准 Schnorr 签名且效率高，适合比特币相关应用。",
+      "abstractEn": "Blind Adaptor Signatures (BASig) were introduced by Qin et al. [S&P'23] to enable privacy-preserving payment channels and improve Bitcoin's scalability. A blind adaptor signature scheme naturally combines the functionalities of blind signatures and adaptor signatures. Given a public statement Y, a signer holding the signing secret key and a user holding a message engage in a protocol that outputs a pre-signature to the user. This pre-signature can subsequently be adapted into a valid full signature using a witness y corresponding to Y (adaptability). The resulting signature is required to reveal no information about the witness (witness hiding), or be indistinguishable from a standard signature. Meanwhile, the signer learns nothing about the message during the protocol ((weak) blindness), and can later extract a witness from its internal state and the resulting signature (witness extractability). In this work, we revisit the existing literature on blind adaptor signatures and identify several flaws in the definitions. In particular, we show that the only two existing BASig constructions are either insecure under the weak blindness notion of [S&P'23], or difficult to instantiate in practice. We then undertake a comprehensive study of blind adaptor signatures. We show an impossibility result that blindness, correct witness extraction, and witness hiding cannot be guaranteed simultaneously. We further investigate the achievable security notions of BASig by weakening or removing one of the above properties, and propose three generic constructions based on black-box uses of adaptor signatures and/or (partially) blind signatures in each of the settings. We propose a Schnorr-based BASig scheme BASig_Schnorr that achieves blindness and unlinkability (a stronger notion than witness hiding), but no extractability. The scheme outputs standard Schnorr signatures and is highly efficient, making it particularly attractive for Bitcoin-related applications.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "适配器签名",
+        "盲签名",
+        "支付通道",
+        "比特币"
+      ],
+      "url": "https://eprint.iacr.org/2026/3487",
+      "pdf": "https://eprint.iacr.org/2026/3487.pdf"
+    }
+  ]
+}
