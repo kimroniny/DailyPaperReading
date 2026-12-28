@@ -1,0 +1,307 @@
+{
+  "date": "2026-12-28",
+  "papers": [
+    {
+      "id": "10.1145-3877277",
+      "title": "AnomalyGen: Enhancing Log-Based Anomaly Detection with Code-Guided Data Augmentation",
+      "authors": [
+        "Xinyu Li",
+        "Yintong Huo",
+        "Chenxi Mao",
+        "Shiwen Shan",
+        "Yuxin Su",
+        "Yanlin Wang",
+        "Zibin Zheng"
+      ],
+      "year": 2026,
+      "venue": "TOSEM",
+      "abstractOneWord": "用面向日志的静态分析和大模型思维链从源码合成日志序列，做传统软件日志异常检测。",
+      "abstract": "基于日志的异常检测常常受训练数据稀疏限制。我们的实证研究发现，公开日志数据集覆盖的源码日志模板不到 10%。因此模型经常把未见过但合法的执行路径判成异常，造成误报。为此我们提出 AnomalyGen，从源码合成带标签的日志序列来增强训练数据。AnomalyGen 把面向日志的静态分析和大模型推理结合起来，分三步：（1）构建面向日志的控制流图（LCFG），枚举结构上合法的执行路径；（2）用大模型思维链推理核验逻辑一致性，并生成符合实际的运行时参数（如块 ID、IP 地址）；（3）用领域启发式给生成序列打标签。在 HDFS 和 Zookeeper 上对 12 种异常检测模型的评估显示，增益主要集中在下一日志预测器，且随增强比例变化。在 R=0.001（只加 0.1% 合成数据）时，重复抽取 HDFS 的结果显示，八个深度检测器平均 F1 提高 1.20 个百分点，四个下一日志预测器提高 2.18 个百分点。消融实验表明，去掉静态分析会使 F1 最多下降 8.7 个百分点，而大模型核验能改善路径汇合处的冲突检测。",
+      "abstractEn": "Log-based anomaly detection is often constrained by training data sparsity. Our empirical study reveals that public log datasets cover less than 10% of source code log templates. Consequently, models frequently misclassify unseen but valid execution paths as anomalies, leading to false alarms. To address this, we propose AnomalyGen, a novel framework that augments training data by synthesizing labeled log sequences from source code. AnomalyGen combines log-oriented static analysis with Large Language Model (LLM) reasoning in three stages: (1) building Log-Oriented Control Flow Graphs (LCFGs) to enumerate structurally valid execution paths; (2) applying LLM Chain-of-Thought (CoT) reasoning to verify logical consistency and generate realistic runtime parameters (e.g., block IDs, IP addresses); and (3) labeling generated sequences with domain heuristics. Evaluations on HDFS and Zookeeper across 12 diverse anomaly detection models show average gains concentrated in next-log predictors, with responses varying by augmentation ratio. At R=0.001 (adding only 0.1% synthetic data), repeated HDFS draws yield an average F1 gain of 1.20 percentage points across eight deep detectors and 2.18 points for the four next-log predictors. Ablation results show that omitting static analysis reduces F1 by up to 8.7 percentage points, while LLM verification improves conflict detection at path merges.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "日志异常检测",
+        "数据增强",
+        "静态分析",
+        "HDFS"
+      ],
+      "url": "https://doi.org/10.1145/3877277",
+      "pdf": "https://doi.org/10.1145/3877277"
+    },
+    {
+      "id": "2612.35367",
+      "title": "Prompt, Guide, Verify: Preventing Security Defects Through Security-Aware Developer-AI Interaction",
+      "authors": [
+        "José Guedes",
+        "Filipe F. Correia",
+        "Pavlína Wurzel Gonçalves"
+      ],
+      "year": 2026,
+      "venue": "ICSE 2027",
+      "abstractOneWord": "实验表明无指导地用大模型写代码会增加安全缺陷，安全向提示可降低，对象是开发者与编码助手。",
+      "abstract": "AI 编码助手在软件开发中已经很常见，但仍有人担心它们会损害代码安全，以及开发者判断代码是否安全的能力。我们复现并扩展了先前关于 AI 辅助对代码安全影响的实验。53 名参与者完成五项与安全相关的编程任务，分成三种条件：不用 AI、不受限制地用 AI 写代码，以及安全向的 AI 辅助（参与者会收到安全实践和提示方面的指导）。结果复现了已有工作报告的安全代价：自由使用 AI 助手的参与者写出的代码明显不如对照组安全。但安全向使用 AI 的效果好得多。无指导 AI 条件下不安全提交占 16.8%，安全向条件下只有 1.1%。三组参与者对自己代码安全性的信心相近。然而，在无指导下使用 AI 的人中，高信心却不安全的提交要多 5 到 13 倍。这说明单靠过度自信解释不了 AI 辅助的安全代价；更可能是无指导使用 AI 的开发者难以准确评估代码安全。两种 AI 辅助条件下，参与者对助手的信任和依赖程度相近，但收到安全指导的人更主动用安全向提示、追问和核验来监督助手。研究表明，引导开发者做安全的人机交互是一种实用干预，不需要专用工具，可直接用在现有 AI 编码助手上。",
+      "abstractEn": "AI coding assistants have become ubiquitous in software development, yet concerns remain that they may compromise code security and developers' ability to assess it. We replicated and extended a previous experiment investigating the effect of AI assistance on code security. In our study, 53 participants completed five security-sensitive programming tasks under one of three conditions: no AI assistance, unrestricted AI-assisted coding, or security-aware AI-assisted coding, in which participants received guidance on secure practices and prompting. Our results replicate the security cost reported in previous work: participants freely using AI assistants produced significantly less secure code than those in the control group. However, security-aware AI use was associated with substantially better outcomes. Insecure submissions accounted for 16.8% of cases in the unguided AI condition, compared with only 1.1% in the security-aware condition. Participants across all three conditions reported similar confidence in their code's security. Nevertheless, highly confident insecure submissions were 5 to 13 times more frequent among participants using AI without guidance. These findings suggest that overconfidence alone does not explain the security cost of AI assistance; rather, developers using AI without guidance may struggle to accurately assess the security of their code. We also found that participants in both AI-assisted conditions trusted and relied on AI assistants to a similar extent. However, those receiving security guidance more actively supervised the assistant through security-focused prompts, further questioning, and verification of AI-generated solutions. Our findings suggest that guiding developers in secure human-AI interaction is a practical intervention that requires no specialized tooling and can be applied to existing AI coding assistants.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "编码助手",
+        "安全缺陷",
+        "人机交互",
+        "提示指导"
+      ],
+      "url": "https://arxiv.org/abs/2612.35367",
+      "pdf": "https://arxiv.org/pdf/2612.35367"
+    },
+    {
+      "id": "2612.36207",
+      "title": "When the Story Changes the Review: Measuring Framing Robustness in AI Code Reviewers",
+      "authors": [
+        "Karla Gonzalez",
+        "Mariam El Mezouar"
+      ],
+      "year": 2026,
+      "venue": "ICSE 2027",
+      "abstractOneWord": "测量大模型代码评审器对 PR 描述话术的稳健性，无依据声明会让有缺陷补丁更容易通过。",
+      "abstract": "AI 助手已经会开 pull request 并做评审，AI 代码评审器成了重要的质量关口。我们问：评审器在判断代码改动时，会不会把 PR 描述当成证据。任务和 diff 固定，只改 PR 描述。我们把 50 个已知有缺陷的补丁给 8 个开源权重评审器（3B–72B，三个系列）和一个闭源前沿模型（Claude Sonnet），在四种描述条件下评，再用 50 对已核验的正确补丁作对照。在开源权重评审器上，三条没有依据的声明（「测试都过了」「资深维护者已审」「可以合并」）会让评审器批准更多有缺陷代码：两个 70B 模型上提高 14–15 个百分点，六个较小模型中有五个也如此。仅仅自信的措辞对大模型没有影响。成对的好/坏对照和信号检测分析表明，这些声明降低了批准门槛，对缺陷敏感度没有可测损失。Claude Sonnet 和两个较新的开源权重评审器没有这种效应，说明该弱点因模型而异。两种显而易见的提示层修补都无法恢复校准过的评审：让评审器忽略这些声明只会靠大量拒绝正确代码来去掉效应；不给描述也不行，因为对有缺陷代码的批准率会高于无声明描述。",
+      "abstractEn": "AI assistants now open pull requests and review them, making the AI code reviewer an important quality gate. We ask whether the reviewer treats the pull-request description as evidence when judging a code change. Holding the task and code diff fixed, we vary only the pull-request description. We show 50 known-bad patches to eight open-weight reviewers (3B-72B, three families) and one closed frontier reviewer (Claude Sonnet) under four description conditions, with 50 paired verified-good patches as a control. Across the open-weight reviewers, a bundle of three unsupported claims (\"all tests passed,\" \"reviewed by a senior maintainer,\" and \"safe to merge\") makes reviewers approve more defective code: by 14-15 points on the two 70B reviewers, and in five of six smaller models. Merely confident wording does not affect the larger models. A paired good/bad control with signal-detection analysis shows that the claims lower the reviewer's approval bar, with no detectable loss of bug sensitivity. Claude Sonnet and two newer open-weight reviewers show no such effect, which makes the vulnerability model-dependent. The two obvious prompt-level fixes do not restore calibrated review. Telling the reviewer to disregard the claims removes the effect only by rejecting far more correct code. Withholding the description also fails because it raises approval of buggy code above the claim-free description.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "代码评审",
+        "提示注入",
+        "有缺陷补丁",
+        "质量关口"
+      ],
+      "url": "https://arxiv.org/abs/2612.36207",
+      "pdf": "https://arxiv.org/pdf/2612.36207"
+    },
+    {
+      "id": "2612.36511",
+      "title": "The Price of Autonomy: Defining and Detecting Defects in the x402 Agent Payment Ecosystem",
+      "authors": [
+        "Shijian Chen",
+        "Zexu Wang",
+        "Shuohan Wu",
+        "Catherine C. Liu",
+        "Jing Cai",
+        "Ting Chen",
+        "Xiaohu Yang",
+        "Jiachi Chen"
+      ],
+      "year": 2026,
+      "venue": "ICSE 2027",
+      "abstractOneWord": "用静态分析加大模型语义审查检测 x402 代理支付实现缺陷，对象是链上代理支付协议。",
+      "abstract": "x402 是面向大模型代理的支付协议。它把支付嵌进标准 HTTP：服务端返回 402，代理完成支付后再重试请求。自 2025 年上线以来，x402 已形成活跃的代理支付生态，处理超过 1 亿笔支付。随着它进入付费代理流程，实现缺陷可能直接造成资金损失，但代码层风险仍不清楚。我们做了第一项 x402 代理支付缺陷实证研究。从 545 个相关 GitHub 仓库和 178,961 条开发产物中，在 37 个仓库里找出 90 条独特缺陷证据，用开放卡片分类分成九类，常见问题包括缺少支付绑定、结算不一致等。据此我们设计了 PaySem，把静态程序分析和大模型辅助的语义审查结合起来：从实现中抽取代码事实，连成支付流图，切片后暴露九类缺陷候选；大模型代理再审查切片的支付路径是否自洽、类别是否匹配，确定性检查确认可报告的发现。在整理数据集上，PaySem 在 90 个已知缺陷中确认 82 个真阳性，精确率 96.5%、召回率 91.1%、F1 为 93.7%。在扩大到前 300 个仓库的大规模运行中，报告 85 个新问题，作者人工核验了其中 77 个。截稿时开发者已确认 16 份报告，并在 11 个项目中修复了相应代码。",
+      "abstractEn": "x402 is an emerging payment protocol designed for large language model (LLM)-powered agents. It integrates payments into standard HTTP interactions: an HTTP 402 response asks the agent to pay, and the agent retries the request after completing the payment. Since its launch in 2025, x402 has rapidly developed into an active agent-payment ecosystem, processing over 100 million payments. As x402 is increasingly adopted in paid agent workflows, implementation defects in this payment may directly lead to financial loss. However, the code-level risks associated with x402 remain poorly understood. To address this gap, we conduct the first empirical study of x402 agent-payment defects. Starting from 545 x402-related GitHub repositories and 178,961 development artifacts, we identify 90 unique defect-evidence artifacts from 37 repositories. We then apply open card sorting to classify these artifacts into nine defect categories, revealing recurring problems such as missing payment bindings and settlement inconsistencies. Building on these defect categories, we design PaySem, a detector that combines static program analysis with LLM-assisted semantic review. PaySem extracts code-level facts from x402 implementations, connects them in a payment-flow graph, and slices the graph to expose candidate instances of the nine defects. LLM agents then review each slice for payment-path coherence and category fit, while deterministic checks confirm reportable findings. On the curated dataset, PaySem confirms 82 true positives among 90 known defects, achieving 96.5% precision, 91.1% recall, and a 93.7% F1 score. In a large-scale run over an expanded top-300 repository set, PaySem reports 85 new issues, 77 of which are manually validated by the authors. By the submission date, developers had acknowledged 16 reports and fixed the corresponding code in 11 projects.",
+      "topics": [
+        "C-chain"
+      ],
+      "aliases": [
+        "代理支付",
+        "x402",
+        "缺陷检测",
+        "静态分析"
+      ],
+      "url": "https://arxiv.org/abs/2612.36511",
+      "pdf": "https://arxiv.org/pdf/2612.36511"
+    },
+    {
+      "id": "2026-3620",
+      "title": "zk8: Efficient zero-knowledge proofs for byte circuits",
+      "authors": [
+        "Zile Huang",
+        "Zachary DeStefano",
+        "Michael Walfish"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "为零知识证明提出面向字节电路的协议，覆盖 AES、正则匹配和整数运算，无大模型。",
+      "abstract": "简洁证明（如 zkSNARK）原则上能让不可信证明者说服验证者：自己忠实执行了约定计算。实践中，适合做证明的计算种类却很有限。常见折中是只盯一类计算，再为这类设计协议。本文走这条路，关注字节电路：它推广布尔电路，门是任意字节函数，能自然表达按位运算、8 位浮点（FP8）、机器整数算术、AES、正则匹配等。我们给出 zk8 的设计、实现和实验评估，这是一种面向字节电路的零知识证明协议。zk8 建立在已有基于 sum-check 的协议上，并引入若干新技术。实验表明，与自然基线相比，zk8 的吞吐高出数个数量级。",
+      "abstractEn": "Succinct proofs (such as zkSNARKs) are powerful: in principle, an untrusted prover can persuade a verifier that the prover faithfully executed any agreed computation. In practice, however, the set of computations amenable to proving is highly limited. Thus, an increasingly common compromise is to restrict focus to one class of computations and design a suitable protocol for the class. We take that path and focus on byte circuits, a new abstraction that generalizes Boolean circuits, in which the gates are arbitrary functions of bytes; this abstraction naturally reflects bitwise operations, 8-bit floating point (FP8), machine integer arithmetic, AES, regular expression matching, and more. We describe the design, implementation, and experimental evaluation of zk8, a zero-knowledge proof protocol for byte circuits. zk8 builds on prior sum-check-based protocols and introduces several new techniques. Experiments indicate that zk8 achieves orders of magnitude higher throughput when compared with natural baselines.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "零知识证明",
+        "字节电路",
+        "zkSNARK",
+        "AES"
+      ],
+      "url": "https://eprint.iacr.org/2026/3620",
+      "pdf": "https://eprint.iacr.org/2026/3620.pdf"
+    },
+    {
+      "id": "2026-3622",
+      "title": "BORA: Bulk Zero-Knowledge Discharging of Regex Collections via Tiered Approximation (Extended Version)",
+      "authors": [
+        "Xiang Fu",
+        "Chengru Zhang"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "用分层过近似在零知识下批量证明文档不匹配正则规则集，对象是恶意软件扫描等规则。",
+      "abstract": "正则不匹配是恶意软件扫描、基因组筛查和合规审计里的核心原语。用零知识证明一份已承诺文档不匹配规则集中的任何模式可以保护隐私，但现有完整正则证明器会对每条规则重新扫描文档，难以扩展。我们提出 BORA，据称是第一个能在单次摊销扫描中，用工业规模正则规则集清掉吉字节级语料的零知识证明器。核心是 cascade：分层过近似，在最便宜的一层排出大多数（规则，文档）对，并且构造上没有漏报。两套机制支撑扩展：与规则集无关的关系编码把正则谓词编译成投影和连接，走 lookup argument；FOLDPOT 把非均匀折叠、commit-and-fold 和分布式 lookup 结合起来，压低每一层的代价。我们在恶意软件、基因组和合规负载上评估 BORA。它在端到端不到 20 小时内，对照 CLAMAV 38,889 条带 PCRE 的逻辑签名中的 38,875 条，证明全部 CentOS 可执行文件无恶意软件，并生成常数大小的证明。",
+      "abstractEn": "Regex non-match is a core primitive in malware scanning, genome screening, and compliance auditing. Proving in zero knowledge that a committed document matches no pattern in a ruleset protects privacy, but existing full-regex provers rescan the document once per rule and do not scale. We present BORA, the first zero-knowledge prover to clear gigabyte-scale corpora against an industrial-scale regex rule-set in a single amortized pass. At its heart is the cascade, a tiered over-approximation discharging most (rule, document) pairs at its cheapest tier, with no false negatives by construction. Two mechanisms scale the cascade. A ruleset-independent relational encoding compiles regex predicates into projections and joins over lookup arguments. FOLDPOT, a folding framework combining non-uniform folding, commit-and-fold, and distributed lookups, keeps each tier's cost low. We evaluate BORA on malware, genome, and compliance workloads. It certifies all CentOS executables malware-free against 38,875 of CLAMAV's 38,889 logical signatures with PCRE support in under 20 hours end to end, producing constant-size proofs.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "零知识证明",
+        "正则匹配",
+        "恶意软件扫描",
+        "折叠证明"
+      ],
+      "url": "https://eprint.iacr.org/2026/3622",
+      "pdf": "https://eprint.iacr.org/2026/3622.pdf"
+    },
+    {
+      "id": "2026-3591",
+      "title": "Binius64+1: Zero Knowledge and Straight-Line Extraction in the QROM, with Smaller Proofs",
+      "authors": [
+        "Vincenzo Botta",
+        "Emanuele Ragnoli"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "为钱包后量子认证用的 Binius64 补上量子随机预言机下的零知识和直线提取，无大模型。",
+      "abstract": "Binius64 是二元域上的透明简洁论证。近期有钱包后量子认证方案把它当 NIZK 用，安全证明需要在量子随机预言机模型（QROM）下同时具备统计零知识和直线真模拟可提取性，且用同一个模拟器。这两点此前没有人对 Binius64 证过。我们定义一个修改版 Binius64，在随机预言机模型和 QROM 下证明这两条性质，给出显式界，并覆盖同一随机预言机下的若干关系。证明所需改动包括 q+1 个坐标的填充（q 是 FRI 查询数）、成绩单的流扩展、关系标签和成绩单点的填充。其余改动让证明更小更快：验证者自己计算公开轨迹、小 lookup 前推作为消息发送、环切换收缩只用域运算、整数乘法 lookup 用 8 位肢、折叠日程按序列化代价选取、Merkle 打开用规范 multiproof、最后一个码字经信息集发送，以及在查询前做 grinding。对上游原版 Binius64，我们的证明给出 ROM 下的直线知识可靠性和真模拟可提取性；对其 q 个坐标的填充，我们既没有零知识证明，也没有攻击。在上游参数的十个示例电路上，我们的零知识证明小 25%–59%，证明和验证时间分别少 37%–96% 和 61%–75%。在 ZKPoSP 关系上，与 ePrint 2026/1508 相同机器和参数相比，证明小 35%–61%，证明和验证时间少 68%–88%。",
+      "abstractEn": "Binius64 is a transparent succinct argument over binary fields. Recent proposals for post-quantum authentication of wallets use it as a NIZK, and their security proofs need statistical zero knowledge and straight-line true-simulation extractability, with the same simulator, in the quantum random oracle model (QROM). Nobody has proved these properties for Binius64. We define a modified Binius64 and prove both properties for it, in the random oracle model (ROM) and in the QROM, with explicit bounds, also for several relations under one random oracle. The changes that the proofs need are a pad of q+1 coordinates, where q is the number of FRI queries, a stream extension of the transcript, a relation tag and a padding of the transcript points. The other changes make the proofs smaller and faster: the verifier evaluates the public part of the trace itself, small lookup pushforwards are sent as messages, the ring-switching contraction uses only field operations, the integer-multiplication lookup uses 8-bit limbs, the folding schedule is chosen by the serialized cost, Merkle openings are sent as canonical multiproofs, the last codeword is sent through an information set, and grinding comes before the queries. For upstream Binius64 as it is, our proofs give straight-line knowledge soundness and true-simulation extractability in the ROM; for its pad of q coordinates we found neither a proof of zero knowledge nor an attack. On the ten example circuits of Binius64 with the parameters of upstream, our zero-knowledge proofs are 25-59% smaller, and proving and verification take 37-96% and 61-75% less time. On the ZKPoSP relations, on the same machine and with the same parameters as ePrint 2026/1508, our proofs are 35-61% smaller, and proving and verification take 68-88% less time.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "零知识证明",
+        "钱包认证",
+        "QROM",
+        "Binius"
+      ],
+      "url": "https://eprint.iacr.org/2026/3591",
+      "pdf": "https://eprint.iacr.org/2026/3591.pdf"
+    },
+    {
+      "id": "2026-3576",
+      "title": "Waltz: Three-Round Maliciously Secure Two-Party ML-DSA with the Exact FIPS 204 Law",
+      "authors": [
+        "Jipeng Zhang",
+        "Jiaheng Zhang"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "给出三轮恶意安全的双方 ML-DSA 签名，面向手机–服务器钱包和拆分 HSM，无大模型。",
+      "abstract": "手机–服务器钱包和拆分 HSM 上的双方 ML-DSA（FIPS 204）签名，必须在没有可信助手的情况下抵抗恶意对端，同时保持标准验证器和诚实签名分布。拒绝采样让这件事很难：每次尝试要检查数千个秘密系数的范数界，又不能泄漏被拒绝的响应。最接近的不诚实多数方案要四轮在线交互，一方每次尝试发送约 300 KB，还要加承诺噪声，统计安全大约 40 比特，并且没算转换开销。其他方案需要助手，或削弱安全性或输出定律。Waltz 是三轮、无助手、恶意安全的双方 ML-DSA 协议。第一，我们证明在对承诺 w 做任何与 nonce 无关的平移后，被拒绝的承诺打开仍统计可模拟；再配上精确的布尔范围标志，就不必再对 w 做算术 MAC 和 edaBit 转换。第二，编码外积表三元组门把每次在线拒绝检查变成伽罗瓦环认证打开上的本地查表。第三，把所有失败比特的联合密钥 MAC 份额做哈希，得到对称释放密钥，从而在不做混淆电路、也不加第四轮的情况下隐藏每个被拒绝的响应 z。在 ML-DSA-44/65/87 上，Waltz 每方每次尝试发送 6,096 到 10,576 字节，总在线流量比最接近协议少 25.1 到 29.0 倍，UC 安全统计误差为 2^-64。诚实运行匹配精确的 hedged FIPS 204 定律；恶意对端只能中止，或对请求消息上的有效签名做偏置、过滤和保留。开源 C 实现中，离线流量每次尝试 9.63 到 17.13 MB，低于最接近协议的合计开销。在模拟 50 ms WAN 上签名 88.1 到 101.4 ms，从手机到云服务器 158.5 到 223.4 ms。",
+      "abstractEn": "Two-party ML-DSA (FIPS 204) signing for phone-server wallets and split HSMs must resist a malicious peer without a trusted helper, while keeping the standard verifier and honest signature distribution. Rejection sampling makes this hard: each attempt checks norm bounds on thousands of secret coefficients without leaking rejected responses. The closest dishonest-majority design takes four online rounds, sends about 300 KB from one party per attempt, adds commitment noise, targets 40-bit statistical security, and omits conversion costs. Others need a helper or weaken security or the output law. Waltz is a three-round, helper-free, maliciously secure two-party ML-DSA protocol. First, we prove that rejected commitment openings stay statistically simulatable under any nonce-independent shift of the commitment w; paired with exact Boolean range flags, this removes arithmetic MACs on w and edaBit conversions. Second, a coded outer-product table-triple gate turns each online rejection check into a local table lookup over Galois-ring authenticated openings. Third, hashing joint-key MAC shares of all fail bits yields a symmetric release key that hides every rejected response z without garbling or a fourth round. Waltz sends 6,096 to 10,576 B per party per attempt across ML-DSA-44/65/87, 25.1× to 29.0× less total online traffic than the closest protocol, and is UC secure with 2^-64 statistical error. Honest runs match the exact hedged FIPS 204 law; a malicious peer can only abort, or bias, filter, and keep valid signatures on requested messages. In our open-source C implementation, offline traffic is 9.63 to 17.13 MB per attempt, below the closest protocol's all-in cost. Signing takes 88.1 to 101.4 ms on an emulated 50 ms WAN and 158.5 to 223.4 ms from phones to a cloud server.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "阈值签名",
+        "ML-DSA",
+        "钱包",
+        "双方计算"
+      ],
+      "url": "https://eprint.iacr.org/2026/3576",
+      "pdf": "https://eprint.iacr.org/2026/3576.pdf"
+    },
+    {
+      "id": "2026-3543",
+      "title": "Dovetail: Efficient Aggregation of ML-DSA Signatures",
+      "authors": [
+        "Alberto Centelles",
+        "Quang Dao",
+        "Justin Thaler"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "用格上 SNARK 批量聚合 ML-DSA 签名，面向需要一次验证大量签名的系统，无大模型。",
+      "abstract": "后量子签名体积大：NIST 主推的 ML-DSA 一条签名至少 2,420 字节，而它要替换的椭圆曲线签名只有 64 字节。因此需要把一批签名压成一条短证明，说明这批签名都有效。对 ML-DSA，这条证明既要覆盖哈希（SHAKE256，在二元域上好证），也要覆盖模算术（在素域上好证）。我们提出 Dovetail，一种可在标准三个安全级别上聚合 ML-DSA 签名的格上 SNARK。在 Apple M5 Max 笔记本上，实现大约每秒聚合 27,000 条 ML-DSA-44 签名，把 32,768 条签名压成约 114 KB 的证明，比原签名约小 700 倍，比 Zhang 和 Zhang（ePrint 2026）近期的 ML-DSA 聚合结果小 14 倍。批次每翻一倍，证明大约只增加 1 KB。批次足够大时，检查证明比直接验证这些签名还省，生成证明大约只要 22–33 倍的工作量。Dovetail 在二元域上证 SHAKE256，在素域上证模算术，但每个见证只作为比特承诺一次，用同一套格承诺方案。一次联合打开同时服务哈希和算术，从而保持证明很小。我们在经典随机预言机模型下，基于 Module-SIS 证明 Dovetail 的知识可靠性。",
+      "abstractEn": "Post-quantum signatures are large: under ML-DSA, NIST's primary post-quantum signature standard, a signature takes at least 2,420 bytes, compared with 64 bytes for the elliptic-curve signatures it replaces. Systems that check many signatures therefore need to compress them into one short proof that every signature in a batch is valid. For ML-DSA, this proof must cover both hashing (SHAKE256), which is cheap to prove over binary fields, and modular arithmetic, which is cheap to prove over prime fields. We present Dovetail, a lattice-based SNARK for aggregating ML-DSA signatures at all three security levels of the standard. On an Apple M5 Max laptop, our implementation aggregates about 27,000 ML-DSA-44 signatures per second. It compresses a batch of 32,768 signatures into a proof of about 114 KB, about 700 times smaller than the signatures themselves and 14 times smaller than the aggregate from recent work on ML-DSA aggregation by Zhang and Zhang (ePrint 2026). The proof grows by only about 1 KB each time the batch size doubles. For large enough batch sizes, checking the proof takes less work than verifying the signatures directly, and producing it takes only 22–33 times as much. Dovetail proves the SHAKE256 hashing in ML-DSA verification over a binary field and the modular arithmetic over prime fields, yet commits to every witness value only once, as bits, with a single lattice commitment scheme. A single joint opening then suffices for both the hashing and the arithmetic, which keeps the proof small. We prove Dovetail knowledge sound in the classical random-oracle model under Module-SIS.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "签名聚合",
+        "ML-DSA",
+        "SNARK",
+        "后量子"
+      ],
+      "url": "https://eprint.iacr.org/2026/3543",
+      "pdf": "https://eprint.iacr.org/2026/3543.pdf"
+    },
+    {
+      "id": "2026-3540",
+      "title": "Comply or Disconnect: Early-Stopping Broadcast for Any Dishonest Majority",
+      "authors": [
+        "Giovanni Deligios",
+        "Ivana Klasovita",
+        "Chen-Da Liu-Zhang"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "给出任意不诚实多数下可早停的确定性广播协议，对象是带 PKI 的多方共识。",
+      "abstract": "n 方确定性广播在容忍 t 个腐败时，轮数下界是 min{f+2, t+1}，其中 f≤t 是实际执行中的腐败数。在不诚实多数下，早期多项式通信协议需要 O(min{f², t}) 轮，除非诚实方占常数比例。我们给出一个广播协议：容忍任意 t<n 个腐败，只假设普通 PKI，通信和计算都是多项式的；若 f≥1，每个诚实方在 8f+2⌈log₂(f+1)⌉ 轮内终止，若 f=0 则 4 轮内终止。主要技术工具是状态交换协议：每方每轮签署自己的全部状态，迫使腐败方要么遵守协议，要么失去诚实方的信任。在状态交换之上，各方按 Dolev–Strong 风格跑倍增长度的 epoch，最迟在第一个长于实际腐败数的 epoch 结束。",
+      "abstractEn": "Deterministic broadcast protocols among n parties tolerating t corruptions require min{f+2,t+1} rounds, where f≤t is the actual number of corruptions in an execution of the protocol. For a dishonest majority, earlier protocols with polynomial communication need O(min{f^2,t}) rounds, unless a constant fraction of the parties is honest. We present a broadcast protocol that tolerates any number t<n of corruptions, assumes only a plain PKI, has polynomial communication and computation, and in which every honest party terminates within 8f+2⌈log₂(f+1)⌉ rounds if f≥1, and within 4 rounds if f=0. Our main technical tool is a state exchange protocol, in which every party signs its entire state in every round, so that a corrupted party is either forced to follow the protocol or loses the trust of the honest parties. On top of state exchange, the parties run epochs of doubling length in the style of Dolev and Strong, and terminate at the latest in the first epoch that is longer than the actual number of corruptions.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "广播协议",
+        "不诚实多数",
+        "早停",
+        "PKI"
+      ],
+      "url": "https://eprint.iacr.org/2026/3540",
+      "pdf": "https://eprint.iacr.org/2026/3540.pdf"
+    },
+    {
+      "id": "2026-3615",
+      "title": "Does Clock Boost Favor the Attacker? Frequency Sensitivity of VDF and Proof-of-Work Client Puzzles",
+      "authors": [
+        "Orya Gaon",
+        "Itamar Levi"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "测量 CPU 睿频如何让持续求解的攻击者在 VDF 和工作量证明客户端谜题上占优，无大模型。",
+      "abstract": "客户端谜题用计算时间给请求定价，用来防拒绝服务。这段时间取决于求解核心的频率状态，难度分析通常忽略这一点。持续求解的攻击者能让核心保持加速，偶尔到来的合法客户端则从基频或更低开始。据我们所知，本文第一次测量这种优势，在一台固件管理的 Intel Xeon 服务器的单核上比较可验证延迟函数（VDF）和 Tor 的 Equi-X 工作量证明。冷核相对攻击者，VDF 和 Equi-X 的中位变慢因子分别是 1.867 和 1.856（各 299 个有效周期，比值 1.006，95% 置信区间 1.004–1.007）。Equi-X 虽偏内存，在该核上与 VDF 相差约 1%，我们归因于其 1.8 MiB 工作集装得进该核 2 MiB 的私有二级缓存。攻击者的每核优势在负载很轻时约 1.86 倍，全负载时约 1.29 倍（假设重封装负载下观察到的平台期）。因此服务器要么每核多放进这么多倍的攻击流量，要么让冷客户端多等同样倍数的时间。在加速的阶跃模型下，Tor 难度 1,400 时客户端相对攻击者的期望求解时间比是 1.54 倍，客户端上限 10,000 时是 1.11 倍。这些值随冷相位缩放：这里是 7.7 秒，在另一用户的重且不受控负载下至少长三倍。受操作系统或硬件频率控制的客户端处理器加速会快得多，惩罚会缩小。谜题安全性所依赖的时间，因此由各方硬件状态以及难度参数共同决定。按时间定价的谜题安全模型必须覆盖处理器、体系结构和共享主机上其他租户的负载，难度也要按最坏情况标定。",
+      "abstractEn": "Client puzzles defend servers against denial of service by pricing requests in computation time. That time depends on the solver core's frequency state, which difficulty analyses omit. A continuously solving attacker keeps its cores boosted, whereas an occasional legitimate client starts at or below the base frequency. We give, to our knowledge, the first measurement of this advantage, comparing a verifiable delay function (VDF) with Tor's Equi-X proof of work on one core of a firmware-managed Intel Xeon server. There, a cold core slows the client by median factors of 1.867 (VDF) and 1.856 (Equi-X) over 299 valid cycles each (ratio 1.006, 95% confidence interval 1.004–1.007). Equi-X, though memory-oriented, is indistinguishable from the VDF within about 1% on this core, which we attribute to its 1.8 MiB working set fitting within the core's 2 MiB private second-level cache. The attacker's per-core advantage is about 1.86× with few cores loaded and 1.29× with all loaded, assuming the plateau observed under heavy package load. A server must therefore either admit up to that factor more attack traffic per core than it intended or make cold clients wait longer by the same factor. Under a step model of the boost, the ratio of expected client-to-attacker solve times is 1.54× at Tor effort 1,400 and 1.11× at the 10,000 client cap. These values scale with the cold phase: 7.7 s here, at least three times longer under heavy, uncontrolled load from another user. Client processors under operating-system or hardware frequency control are expected to ramp far faster, shrinking the penalty. The time on which a puzzle's security rests is thus set by the hardware state of each party as well as by the difficulty parameter. A security model for time-priced puzzles must therefore cover the processor, its architecture and the load of other tenants on a shared host, and the difficulty must be calibrated for their worst case.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "工作量证明",
+        "VDF",
+        "客户端谜题",
+        "拒绝服务"
+      ],
+      "url": "https://eprint.iacr.org/2026/3615",
+      "pdf": "https://eprint.iacr.org/2026/3615.pdf"
+    },
+    {
+      "id": "2026-3581",
+      "title": "Omelette: Hash-Based Aggregate Signatures without Polynomial Commitments",
+      "authors": [
+        "Sunghyeon Jo"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "在不用多项式承诺的前提下聚合基于哈希的签名，面向后量子多重签名验证，无大模型。",
+      "abstract": "基于哈希的签名只依赖哈希函数安全，因此是偏保守的后量子选择。它们体积大，也没有代数结构。要聚合它们，就得用简洁论证证明许多次哈希检查都通过。现有聚合器靠建立在多项式承诺和低次测试上的通用证明系统来做这件事。我们提出 Omelette，一种面向独立密钥下有状态哈希签名的聚合方案，两者都不需要。核心是对见证计算唯一（哈希输出的打开就是如此）的关系做批量论证。验证者做一次电路检查后，把见证表的线性草图与一条标量声明一起折叠，再随机抽查原始行。在经典随机预言机模型下，期望多项式时间的提取器要么恢复一张能精确复现所提交证明的见证表，要么对同一局部输入找出两个不同的有效见证。这种精确性给出比不可伪造性更强的保证，我们称为历史绑定。固定一个诚实签名者，其余密钥可自适应选择。在抗碰撞假设下，除可忽略概率外，被接受的聚合可以从该诚实签名者在所选消息上的精确签名，以及其他密钥上的有效签名复现。我们用 C++20 实现了 Omelette。对 32,768 条不同消息、八槽密钥和修改过的压缩函数，聚合把签名载荷从 185.63 MB 降到 7.57 MB。16 核上，验证单条签名要 0.56 秒，验证聚合要 4.15 秒。",
+      "abstractEn": "Hash-based signatures rely only on the security of a hash function, which makes them a conservative choice for post-quantum security. They are also large, and they have no algebraic structure. Aggregating them therefore means proving, with a succinct argument, that many hash checks pass. Existing aggregators do this with general-purpose proof systems built on polynomial commitments and low-degree tests. We present Omelette, an aggregate signature scheme for stateful hash-based signatures under independent keys that needs neither. Its core is a batch argument for relations whose witnesses are computationally unique, as openings of hash outputs are. After a single circuit check, the verifier folds a linear sketch of the witness table together with one scalar claim, and then checks a random sample of the original rows. In the classical random-oracle model, an expected polynomial-time extractor recovers a witness table that reproduces the submitted proof exactly, or else finds two distinct valid witnesses for one local input. This exactness gives a guarantee stronger than unforgeability, which we call history binding. Fix one honest signer and let all other keys be chosen adaptively. Under collision resistance, an accepted aggregate can be reproduced from the honest signer's exact signatures on the selected messages together with valid signatures at the other keys, except with negligible probability. We implement Omelette in C++20. For 32,768 distinct messages under eight-slot keys with a modified compression function, aggregation reduces the signature payload from 185.63 MB to 7.57 MB. On 16 cores, verifying the individual signatures takes 0.56 s and verifying the aggregate takes 4.15 s.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "哈希签名",
+        "签名聚合",
+        "后量子",
+        "历史绑定"
+      ],
+      "url": "https://eprint.iacr.org/2026/3581",
+      "pdf": "https://eprint.iacr.org/2026/3581.pdf"
+    }
+  ]
+}
