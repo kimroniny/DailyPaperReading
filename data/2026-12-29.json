@@ -1,0 +1,318 @@
+{
+  "date": "2026-12-29",
+  "papers": [
+    {
+      "id": "2612.43375",
+      "title": "Inside Job: Stake Concentration and Validator-Associated Extraction on Solana",
+      "authors": [
+        "Yujing Chen",
+        "Zhiyuan Wan",
+        "Difan Xie",
+        "Xiaohu Yang"
+      ],
+      "year": 2026,
+      "venue": "NDSS 2027",
+      "abstractOneWord": "大规模实证 Solana 验证者的质押集中、出块行为与夹心提取，无 LLM，对象是 Solana 验证者。",
+      "abstract": "Solana 是高吞吐区块链，验证者在共识、出块和交易处理中起核心作用。通过按质押加权的领导者选举和基于领导者的交易转发，验证者既有协议影响力，也能优先看到待处理交易。但验证者特权如何分布、如何被行使、又如何与安全风险相关，仍缺少系统研究。为此，我们从三个互补角度对 Solana 验证者做大规模实证研究：按质押衡量的验证者权力分布、出块行为，以及与验证者相关的提取。我们构建了覆盖验证者、出块和夹心活动的三个大规模数据集，包含 2150 万个区块、超过 10 亿条 Jito bundle，以及超过 60 万次 Solana 夹心攻击。结果揭示了与验证者特权相关的多种安全问题。按验证者粒度衡量会低估质押集中度，因为它忽略了共享运营方控制。我们还发现与经济利益相关的持续出块行为，以及部分验证者在自己的领导者窗口内夹心活动升高。此外，除夹心攻击频率外，我们还发现其他与验证者相关的提取证据：一例资金流可追溯、符合验证者自我交易的情形，以及多个验证者之间协调提取的模式。基于这些发现，我们讨论了验证者安全风险，以及对验证者问责和协议设计的含义。",
+      "abstractEn": "Solana is a high-throughput blockchain platform in which validators play a central role in consensus, block production, and transaction processing. Through stake-weighted leader selection and leader-based transaction forwarding, validators possess both protocol influence and privileged visibility into pending transactions. However, how validator privilege is distributed, exercised, and associated with security risks remains underexplored. To address this gap, we perform a large-scale empirical study of Solana validators from three complementary perspectives: stake-based validator power distribution, block-production behavior, and validator-associated extraction. We construct three large-scale datasets capturing validators, block production, and sandwich activity, spanning 21.5 million blocks, over 1 billion Jito bundles, and over 0.6 million sandwich attacks on Solana. Our findings reveal multiple security concerns associated with validator privilege. We find that validator-level measurements can underestimate stake concentration by overlooking shared operator control. We further identify persistent block-production behaviors associated with economic benefits, and elevated sandwich activity in their own leader windows of certain validators. Moreover, we uncover evidence of validator-associated extraction beyond sandwich attack prevalence, including a case with traceable fund flows consistent with validator-associated self-dealing, as well as patterns consistent with coordinated extraction across multiple validators. Based on our findings, we provide insights into validator security risks and discuss implications for validator accountability and protocol design.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "Solana",
+        "验证者",
+        "MEV",
+        "夹心攻击"
+      ],
+      "url": "https://arxiv.org/abs/2612.43375",
+      "pdf": "https://arxiv.org/pdf/2612.43375"
+    },
+    {
+      "id": "2612.43901",
+      "title": "Do LLM Vulnerability Detection Agents Respond to Retrieved Evidence? A Counterfactual Audit with TrustLens",
+      "authors": [
+        "Gaoyuan Du",
+        "Nasir U. Eisty",
+        "Siwei Cui",
+        "Xueping Li"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用反事实审计检查大模型漏洞检测智能体是否真在响应已知缺陷，对象是 C/C++ 与 Java 仓库。",
+      "abstract": "背景：大模型漏洞检测智能体会先读仓库代码，再判断是否存在漏洞。目标：检验它们的结论是否响应记录在案的缺陷，也就是官方补丁真正修掉的那个漏洞。方法：TrustLens 在有漏洞/已修补的程序对上审计只读智能体，记录它们读过的代码，并定位发现位置，从而把对目标缺陷的响应与对其他代码的告警（判定为有漏洞）分开。我们在 C/C++ 函数切片对（有缺陷函数及其调用者和被调用者）上审计 14 个模型，并在选定系统上审计 150 个完整仓库、150 个在最新模型训练截止日期之后才修复的漏洞，以及 99 对 Java 样本。结果：在工具调用少、输出被截断的短预算协议下，十个系统都没有可检测的响应。在允许更多工具调用并定位发现的扩展协议下，Claude Opus 5.5 响应很强，Opus 4.8 中等。GPT-6 Sol、GLM-5 和 DeepSeek-V3.2 则改变告警放置位置，并在有缺陷函数上产生响应。Qwen3-Coder-30B 和 Devstral-2 在切片语料上没有可检测响应，尽管七个系统在多数告警时都会打开有缺陷文件。在切片上，只有 Opus 4.8 在被问到是否存在任意漏洞时，作为智能体的响应显著强于单次提示。完整仓库会提高 Opus 4.8 的响应。在截止日期之后的仓库上，有响应的系统可以在没有记住补丁的情况下响应，尽管识别记忆可能帮助 Opus 4.8 处理切片。除 DeepSeek-V3.2 外，各系统在 Java 上都有可检测响应。口头化的置信度几乎不能指示错误。结论：短预算协议、按结论计分，以及切片设置都会改变评价结论，评估者应当报告这些条件。",
+      "abstractEn": "Context: Large language model (LLM) vulnerability detection agents read repository code before judging whether it is vulnerable. Objective: We test whether their verdicts respond to the recorded defect, the vulnerability an official fix removed. Method: TrustLens audits read-only agents on vulnerable/patched program pairs, logs the code they read, and locates findings to separate responses to that defect from alarms (vulnerable verdicts) about other code. We audit 14 models on C/C++ function-slice pairs (the defective function, its callers, and its callees) and selected systems on 150 full repositories, 150 vulnerabilities fixed after the newest model's training cutoff, and 99 Java pairs. Results: With few tool calls and truncated outputs (a short-budget protocol), none of ten systems responds detectably. Under an extended protocol with more tool calls and located findings, Claude Opus 5.5 responds strongly and Opus 4.8 moderately. GPT-6 Sol, GLM-5, and DeepSeek-V3.2 instead change where they place alarms and respond on the defective function. Qwen3-Coder-30B and Devstral-2 show no detectable slice-corpus response, although all seven open the defective file on most alarms. On slices, only Opus 4.8, asked about any vulnerability, responds significantly more as an agent than as a single prompt. Full repositories raise Opus 4.8's response. On post-cutoff repositories, the responding systems can respond without a memorized fix, although recognition may aid Opus 4.8 on slices. All but DeepSeek-V3.2 respond detectably on Java. Verbalized confidence barely signals errors. Conclusions: Because the short-budget protocol, verdict-level scoring, and slices can each change the conclusion, evaluators should report them.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "漏洞检测",
+        "智能体",
+        "反事实审计",
+        "C/C++"
+      ],
+      "url": "https://arxiv.org/abs/2612.43901",
+      "pdf": "https://arxiv.org/pdf/2612.43901"
+    },
+    {
+      "id": "2612.43345",
+      "title": "FACET: Leveraging Bidirectional Program Slicing and LLMs for Vulnerability Detection",
+      "authors": [
+        "Het Riteshkumar Shah",
+        "Dhruv Sharma",
+        "Arun Balaji Buduru",
+        "Pankaj Jalote"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用双向程序切片加大模型做 C/C++ 漏洞检测与 CWE 分类。",
+      "abstract": "C/C++ 代码中的漏洞检测很难，因为漏洞往往来自跨多个位置的数据流和控制流关系，而不是单个语句。大模型能捕捉更高层语义，因而有潜力，但现有基于大模型的方法直接处理原始函数文本，迫使模型在庞大、嘈杂的上下文里隐式推断与漏洞相关的依赖链。这一局限在 PrimeVul 这类基准上尤其明显，那里有漏洞函数和修补函数往往只差几行。我们提出 FACET（Forward-And-backward Code Embedding Transformer），通过双向程序切片显式建模依赖：后向切片捕捉程序状态的来源和前置条件，前向切片捕捉下游效应和传播。微调后的大模型分别编码两类切片，再用交叉注意力融合表示，最后做 CWE 分类。我们假设显式的双向依赖建模会优于原始文本微调和检索增强基线。我们在 PrimeVul 上用五个开源大模型骨干评估 FACET，发现它持续优于对照方法，说明切片架构的收益并不依赖特定骨干。这些结果表明，显式双向程序切片比只依赖原始代码或外部检索上下文，更适合做稳健的漏洞检测。",
+      "abstractEn": "Vulnerability detection in C/C++ code is difficult because vulnerabilities often arise from data-flow and control-flow relationships spanning multiple locations rather than individual statements. While LLMs show promise due to their ability to capture higher-level semantics, existing LLM-based approaches operate on raw function text, forcing models to implicitly infer vulnerability-relevant dependency chains within large, noisy contexts, a limitation that is especially acute on benchmarks like PrimeVul, where vulnerable and patched functions differ by only a few lines. We propose FACET (Forward-And-backward Code Embedding Transformer), a framework that explicitly models dependencies via bidirectional program slicing: backward slices capture the origins and preconditions of program state, while forward slices capture downstream effects and propagation. A fine-tuned LLM encodes both slice types, and cross-attention fuses their representations before CWE classification. We hypothesized that explicit bidirectional dependency modeling would outperform raw-text fine-tuning and retrieval-augmented baselines. We evaluate FACET on PrimeVul across five open-source LLM backbones and find that it consistently outperforms the compared methods, suggesting that the benefits of its slicing-based architecture are not specific to a particular backbone. These results demonstrate that explicit bidirectional program slicing offers a more robust strategy for vulnerability detection than relying on raw code or external retrieval context alone.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "漏洞检测",
+        "程序切片",
+        "CWE",
+        "C/C++"
+      ],
+      "url": "https://arxiv.org/abs/2612.43345",
+      "pdf": "https://arxiv.org/pdf/2612.43345"
+    },
+    {
+      "id": "2612.42463",
+      "title": "BinVulGen: Automatic Generation of Vulnerability Datasets by Certified Injection of Defects Using LLMs",
+      "authors": [
+        "Sima Arasteh",
+        "Pegah Jandaghi",
+        "Aaron Portnoy",
+        "Mukund Raghothaman",
+        "Christophe Hauser"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用大模型向真实函数注入缺陷，再以差分 fuzz 核验，生成源码与二进制漏洞数据集。",
+      "abstract": "把机器学习用于漏洞发现，需要大规模、有代表性的训练数据。但构造这类数据往往是开发和评测漏洞检测工具最耗时的一步。现有做法要么人工整理历史漏洞，要么在合成代码库里人为注入缺陷。近期有工作尝试自动化这一过程，但这些系统无法保证生成的代码库能编译，也无法保证注入的缺陷被核验为可利用漏洞。因此现有数据集要么太小、不够像真实缺陷，要么混入无法编译或未经核验的样本。我们提出 BinVulGen，这是一套自动化系统，能从真实程序构造大规模有漏洞数据集，并保证成功编译，以及特定漏洞类型确实存在。BinVulGen 用大模型向已有真实函数注入接近实际的漏洞，再通过对原始版本和变异版本做差分模糊测试，核验漏洞是否存在。用这条流水线，我们构造了 5402 个有漏洞样本，覆盖源码和二进制两种表示，包含六类漏洞：堆释放后使用（CWE-416）、双重释放（CWE-415）、栈缓冲区溢出（CWE-121）、堆缓冲区溢出（CWE-122）、内存泄漏（CWE-401）以及非法堆释放（CWE-590）。我们进一步用该数据集训练四个先进的机器学习漏洞检测模型，两个在源码层、两个在二进制层；在合成数据和真实漏洞数据上的评估表明这一做法有效。",
+      "abstractEn": "The application of machine learning to vulnerability discovery requires large, representative training datasets. Creating such datasets, however, is often the most time-consuming part of developing and benchmarking vulnerability detection tools. Existing approaches rely on laborious manual curation of historical vulnerabilities or include synthetic codebases with artificially injected bugs. Recent efforts have attempted to automate this process, but these automation systems cannot guarantee that the resulting codebases compile or that the injected bugs are certified as exploitable vulnerabilities. Consequently, current datasets are either too small for effective training, unrepresentative of real-world bugs, or compromised by uncompilable and unverified samples. We introduce BinVulGen, an automated system that constructs a large dataset of vulnerable real-world programs, guaranteeing successful compilation and the validated presence of a specific vulnerability type. BinVulGen leverages large language models (LLMs) to inject realistic vulnerabilities into existing real-world functions, and certifies the presence of the vulnerability in the modified functions by performing differential fuzzing of the original and mutated versions. Using this pipeline, we construct a dataset of 5,402 vulnerable samples spanning both source code and binary representations, covering six vulnerability classes: heap-use-after-free (CWE-416), double-free (CWE-415), stack buffer overflow (CWE-121), heap buffer overflow (CWE-122), memory leaks (CWE-401), and invalid heap frees (CWE-590). We further validate the utility of this dataset by training four state-of-the-art machine learning-based vulnerability detection models, two operating at the source code level and two at the binary level; evaluation on both synthetic and real-world vulnerability datasets demonstrates the effectiveness of our approach.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "漏洞数据集",
+        "缺陷注入",
+        "差分fuzz",
+        "二进制"
+      ],
+      "url": "https://arxiv.org/abs/2612.42463",
+      "pdf": "https://arxiv.org/pdf/2612.42463"
+    },
+    {
+      "id": "2612.42349",
+      "title": "LLM-Based High-Precision Detection of Vulnerable Method APIs in Third-Party Libraries",
+      "authors": [
+        "Geng Li",
+        "Wang Lingxiang",
+        "Raymond Lin",
+        "Na Meng",
+        "Ying Zhang"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用大模型结合 CVE 描述和修复提交，定位 Java 第三方库中真正有漏洞的方法。",
+      "abstract": "现代 Java 应用越来越依赖开源库，第三方组件中的漏洞方法 API（VM）成为软件供应链的关键攻击面，攻击者可借此危害下游应用。许多软件成分分析工具依赖从漏洞修复提交（VFC）或 CVE 描述得到的 VM 规格。但现有规格常常不准：要么把所有被修改或删除的方法都当成有漏洞，造成过近似；要么只靠信息稀少的 CVE 描述，漏掉真正有漏洞的方法。为此，我们系统分析了 184 个库中 627 个 VM 对应的 CVE 描述及其 VFC。结果是：（1）CVE 描述很少能定位 VM：只有 10% 同时给出有漏洞的类和方法名，73% 完全不给位置；（2）VFC 噪声大：其中被改动的方法只有 15% 真正有漏洞，把每次编辑都当成 VM 会产生误报。基于这些观察，我们提出 VMSpot，用大模型 GPT-OSS-120B 在给定 CVE 描述及其 VFC 时定位 VM：它从 VFC 重建方法级实体，再按 CVE 描述排序。在 184 条数据集上，VMSpot 达到 0.86 MAP 和 0.89 MRR，超过所有基于提示的基线和 Codex 编码智能体；在评估所用大模型训练截止日期之后披露的 30 条 CVE 时间保持集上，达到 0.91 MAP 和 0.93 MRR。在四个大模型骨干上，开源的 GPT-OSS-120B 与闭源模型表现相当。VMSpot 缩小了漏洞库中的信息缺口，有助于提高 VM 识别精度。",
+      "abstractEn": "As modern Java applications increasingly depend on open-source libraries, vulnerable method APIs (VMs) in third-party components have become critical attack vectors in the software supply chain, enabling adversaries to compromise downstream applications. Many software composition analysis tools rely on pre-specified VM specifications derived from vulnerability-fixing commits (VFCs) or CVE descriptions. However, existing VM specifications are often inaccurate: they either over-approximate by treating all methods modified or removed as vulnerable, or under-approximate by relying on sparse CVE descriptions and thus miss truly vulnerable methods. To address that limitation, we conduct an empirical study of 627 VMs across 184 libraries by systematically analyzing CVE descriptions and their corresponding VFCs. Our findings show that (1) CVE descriptions rarely localize VMs: only 10% name both the vulnerable class and method, and 73% give no location at all; and (2) VFCs are noisy: only 15% of the methods they edit are vulnerable, so treating every edited method as a VM yields false positives. Building on these observations, we created VMSpot, a novel framework powered by the large language model (LLM) GPT-OSS-120B, to localize VMs given a CVE description and its VFC: it reconstructs method-level entities from the VFC and ranks them conditioned on the CVE description. On the 184-entry dataset, VMSpot achieves 0.86 MAP and 0.89 MRR, outperforming all prompt-based baselines and the Codex coding agent, and it reaches 0.91 MAP and 0.93 MRR on a temporal holdout of 30 CVE entries disclosed after the evaluated LLMs' training cutoffs. Across four LLM backbones, the open-source GPT-OSS-120B performs comparably to closed-source models. VMSpot bridges the information gap in vulnerability databases, and helps improve the accuracy of VM identification.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "供应链",
+        "Java库",
+        "CVE",
+        "漏洞方法"
+      ],
+      "url": "https://arxiv.org/abs/2612.42349",
+      "pdf": "https://arxiv.org/pdf/2612.42349"
+    },
+    {
+      "id": "2612.41467",
+      "title": "What Counts as a Match in Vulnerability Detection? A Dataset with Fine-Grained Annotations Linking Root-Cause Lines to Weakness Types",
+      "authors": [
+        "Kaixuan Men",
+        "Xiang Gao",
+        "Tianlin Li",
+        "Qingao Dong",
+        "Kai Huang",
+        "Xudong Ma",
+        "Yongkai Tian",
+        "Jiahao Fan",
+        "Yang Liu",
+        "Jie Luo"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用多智能体给 C/C++ 函数标注根因行与 CWE，评测大模型漏洞诊断而不是只看标签对错。",
+      "abstract": "大模型可以正确标出某个函数有漏洞，却指错行，或把漏洞归到错误的弱点类型。如果只按预测标签计分，这种回答会和正确诊断得到同样的分数。为区分这两种结果，我们提出 DiagVul，这是一个包含 140140 个 C/C++ 函数、覆盖 439 类 CWE 的数据集。我们的多智能体框架区分根因行、汇聚行和上下文行，把每个根因对应到相应 CWE，并解释漏洞如何产生；对无漏洞函数则记录相关防护。人工核验显示，每个标注字段的通过率都超过 90%。我们用诊断率（DR）评估十个大模型：即在单次回答中标出漏洞、至少命中一条参考根因行、并把对应 CWE 排第一的有漏洞函数比例。七个模型在二分类检测上召回超过 60%，但开源模型的 DR 最高只有 6.36%，闭源模型最高 17.97%。在 PrimeVul 的一个子集上，DeepSeek-Coder-V2-Lite 按标签一致率在六个模型中排第一，按 DR 计分则降到第五。对 Qwen3.5-9B 的六种微调策略也出现类似反转。只在二分类标签上做单阶段训练，检测平均精度最高（70.59%），DR 却最低（5.15%）。在 DiagVul 上做两阶段微调，先学解释再对齐简洁诊断目标，把 DR 提高到 17.45% 以上，是原来的三倍多。与基座模型相比，微调后的模型在长尾和未见 CWE 上定位更准，也能正确诊断更多新披露漏洞。",
+      "abstractEn": "A large language model (LLM) can correctly flag a vulnerable function while pointing to the wrong lines or attributing the vulnerability to the wrong weakness type. Evaluating only the predicted label gives such a response as much credit as a correct diagnosis. To distinguish these outcomes, we introduce DiagVul, a dataset of 140,140 C/C++ functions spanning 439 Common Weakness Enumeration (CWE) categories. Our multi-agent framework distinguishes root-cause lines from sink and context lines, links each root cause to the corresponding CWE, and explains how the vulnerability arises. For non-vulnerable functions, it documents the relevant safeguards. In a manual audit, verification rates exceeded 90% for every annotation field. We evaluate ten LLMs using Diagnosis Rate (DR), the percentage of vulnerable functions for which a single response flags the vulnerability, identifies at least one reference root-cause line, and ranks the corresponding CWE first. Seven models exceed 60% recall in binary detection, yet DR peaks at 6.36% for open-weight models and 17.97% for closed-source models. On a subset of PrimeVul, DeepSeek-Coder-V2-Lite ranks first among six models by label agreement but falls to fifth when we score the same responses by DR. We observe a similar reversal across six fine-tuning strategies for Qwen3.5-9B. Single-stage training on binary labels alone yields the highest average precision for detection (70.59%) but the lowest DR (5.15%). Two-stage fine-tuning on DiagVul, first with explanations and then with concise diagnostic targets, more than triples DR to 17.45%. Compared with the base model, the fine-tuned model also localizes vulnerabilities more accurately across long-tail and unseen CWE categories and correctly diagnoses more newly disclosed vulnerabilities.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "漏洞诊断",
+        "CWE",
+        "数据集",
+        "C/C++"
+      ],
+      "url": "https://arxiv.org/abs/2612.41467",
+      "pdf": "https://arxiv.org/pdf/2612.41467"
+    },
+    {
+      "id": "2612.43162",
+      "title": "CircomVis: Visual Debugging of Zero-Knowledge Circuits through Hierarchical Abstraction",
+      "authors": [
+        "Xuan Chen",
+        "Haoyun Guo",
+        "Siming Chen"
+      ],
+      "year": 2026,
+      "venue": "IEEE TVCG",
+      "abstractOneWord": "可视化调试 Circom 零知识电路的源码计算与约束，并评测大模型定位电路逻辑错误，对象是 zk 电路。",
+      "abstract": "Circom 是广泛用于实现 zk-SNARK 算术电路的领域专用语言。调试这些电路很难，因为开发者必须把深层嵌套的源码计算对应到庞大的编译约束系统，并判断它们是否强制了预期行为。我们提出 CircomVis，这是面向 Circom 开发者和审计人员、按模板审查电路逻辑的可视化分析系统。系统协同模板树、源码语义图和约束强制视图。抽象部分编译会用保持接口的模拟替换已确认子组件的内部实现，再重新编译所选范围，从而暴露局部计算和组件连接。用户选择一个组件，在联动视图中追踪信号关系，并把源码计算、编译约束与预期行为对比，以定位可能的逻辑错误。我们通过两个先前已审计漏洞的案例研究、与六位有零知识电路开发或审计经验的从业者对比，以及 40 例大模型缺陷定位基准来评估 CircomVis。专家表示层次结构帮助他们看到原先只能在脑子里重建的关系，部分调试帮助他们聚焦相关代码。CircomVis 提供的上下文提高了三个受评模型的 Hit@1，对 Coverage@3 的影响则因模型而异。案例研究表明，审查子组件时还要检查父组件如何使用它，联动的源码视图和约束视图为诊断提供互补证据。",
+      "abstractEn": "Circom is a domain-specific language widely used to implement arithmetic circuits for zero-knowledge succinct non-interactive arguments of knowledge (zk-SNARKs). Debugging these circuits is challenging because developers must relate deeply nested source computations to large compiled constraint systems and determine whether they enforce the intended behavior. We present CircomVis, a visual analytics system for Circom developers and auditors to review circuit logic template by template. The system coordinates a Template Tree, a Source Semantics Graph, and a Constraint Enforcement view. Abstract partial compilation replaces the internals of confirmed child components with interface-preserving mocks and recompiles the selected scope, exposing local computations and component connections. Users select a component, trace signal relationships across the linked views, and compare source computations and compiled constraints with their intended behavior to locate potential logical errors. We evaluate CircomVis through two case studies of previously audited vulnerabilities, a comparative study with six practitioners experienced in zero-knowledge circuit development or auditing, and a 40-case benchmark of bug localization with large language models (LLMs). Experts reported that the hierarchy helped them see relationships they otherwise reconstructed mentally and that partial debugging helped them focus on relevant code. CircomVis context improved Hit@1 for all three evaluated models, while effects on Coverage@3 varied by model. The case studies highlight that reviewing a child component also requires checking how its parent uses it, and linked source and constraint views provide complementary evidence for diagnosis.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "Circom",
+        "zk电路",
+        "可视化调试",
+        "约束系统"
+      ],
+      "url": "https://arxiv.org/abs/2612.43162",
+      "pdf": "https://arxiv.org/pdf/2612.43162"
+    },
+    {
+      "id": "2612.44375",
+      "title": "Grant Once, Revoke Everywhere: Cross-Application AI Agent Authorization via On-Chain Credentials",
+      "authors": [
+        "Ko Fujimura"
+      ],
+      "year": 2026,
+      "venue": "ICA 2026",
+      "abstractOneWord": "用链上不可转让凭证做跨应用智能体授权与吊销，无 LLM 检测方法，对象是 MCP、Web API 和智能合约。",
+      "abstract": "把工作委托给自主智能体的人，必须能授予、检查、限时并单方面吊销它在所有可能接触的工具上的权限：Model Context Protocol（MCP）服务器、Web API、智能合约。如果授权按应用分别管理，每个应用各自维护主体-角色列表和吊销路径，同一次委托会被重复管理，过期副本也会比委托人的意图活得更久。我们提出一种架构：角色成员资格等于持有独立签发、不可转让的代币凭证。受保护目标只声明哪些代币类型满足各个本地角色；强制仍在本地完成，共享账本是每个目标读取的唯一授权状态。我们用网关包装未修改的 MCP 服务器并对其隐藏凭证，再加上角色服务、钱包认证的 Web API 和符合规范的合约来实例化该架构。委托人自行给智能体签发代币，通过销毁来吊销，不需要智能体配合。代币还可以带过期时间，到期后每个目标都会拒绝，无需额外交易。我们评估了跨强制点和组织的复用、管理成本、延迟、传播、故障和攻击，以及一个真实编码智能体在任务中途被吊销和过期的情形。网关在本地每次调用增加 1.5 毫秒中位延迟，在公共测试网上为 46 毫秒；销毁会在包含该读取的第一次准入时生效；在所有故障场景和智能体试验中，被拒绝的调用都没有到达上游服务器。",
+      "abstractEn": "A human who delegates work to an autonomous agent must be able to grant, inspect, time-bound and unilaterally revoke its authority across every tool it may touch: Model Context Protocol (MCP) servers, web APIs, smart contracts. Where authorization is administered application by application, each keeps its own subject-role list and revocation path, so one delegation is administered repeatedly and a stale copy outlives the principal's intent. We present an architecture in which role membership is ownership of an independently issued, non-transferable token credential. A protected target declares only which token types satisfy each local role; enforcement stays local, and a shared ledger is the one authorization state every target reads. We instantiate it with a gateway that wraps unmodified MCP servers and keeps their credentials from the agent, a role service, a wallet-authenticated web API and conformant contracts. A principal issues its own agent's token and revokes it by burning it, which needs no cooperation from the agent. A token can also carry an expiry, after which every target denies it with no further transaction. We evaluate reuse across enforcement points and organizations, administration cost, latency, propagation, faults and attacks, and a real coding agent whose authority is revoked and expired mid-task. The gateway adds 1.5 ms median per call locally and 46 ms on a public testnet, a burn takes effect at the first admission whose read includes it, and no denied call reached an upstream server in any fault scenario or agent trial.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "链上凭证",
+        "智能体授权",
+        "MCP",
+        "吊销"
+      ],
+      "url": "https://arxiv.org/abs/2612.44375",
+      "pdf": "https://arxiv.org/pdf/2612.44375"
+    },
+    {
+      "id": "2026-3570",
+      "title": "Gust: Rate-Shifting Polynomial Commitments from General Linear Codes",
+      "authors": [
+        "Yuhao Jia",
+        "Chaoping Xing",
+        "Chen Yuan",
+        "Jielong Zhang"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "从一般线性码构造可变码率的哈希多项式承诺，无 LLM，对象是证明系统。",
+      "abstract": "基于哈希的多线性多项式承诺具有透明设置和可置信的后量子安全性。STIR（CRYPTO 2024）和 WHIR（EUROCRYPT 2025）表明，在打开阶段降低码率可以显著减少验证者查询和证明大小。但它们的降码率技术只适用于 Reed-Solomon 码，并依赖支持高效 FFT 编码的域。要把这些收益推广到任意有限域上的一般线性码仍然困难。我们提出 Gust，这是一种与域无关、基于哈希的多线性多项式承诺方案，建立在一类称为膨胀码的新线性码上。对相对距离为正常数、域大小至少为 σ² 的基码，追加基码符号的稀疏随机线性组合，可以把码率降为原来的 1/σ，并以高概率把相对距离放大到 1−O(1/σ)。每个追加符号只依赖 O(log σ) 个基码符号。对一般线性码，Gust 达到与 STIR 和 WHIR 相同的渐近查询复杂度，即 O(λ log log N + log N)。我们在三个不同域上实现了 Gust。在 N=2²⁸ 时，Goldilocks 上的 Gust 证明比 WHIR 快 3.26 倍，验证时间相当，证明略小。在 Mersenne-127 上，与 BaseFold（CRYPTO 2024）相比，Gust 把证明大小缩小 10.4 倍，验证时间缩短 5.61 倍。在 F_{2^{128}} 上，Gust 的证明者时间与 Flock（ePrint 2026/1329）中的 Ligerito 相当，验证时间减少 46.8%，证明大小减少 27.5%，证明比 FRI-Binius（EUROCRYPT 2026）快 3.31 倍，证明大小约为其一半。",
+      "abstractEn": "Hash-based multilinear polynomial commitments provide transparent setup and plausibly post-quantum security. STIR (CRYPTO 2024) and WHIR (EUROCRYPT 2025) demonstrate that decreasing the code rate during opening can substantially reduce verifier queries and proof size. However, their rate-reduction techniques are specific to Reed-Solomon codes and rely on fields that support efficient fast Fourier transforms (FFTs) for encoding. Extending these benefits to general linear codes over arbitrary finite fields remains challenging. We present Gust, a field-agnostic, hash-based multilinear polynomial commitment scheme based on a new class of linear codes, called inflated codes. For base codes with constant positive relative distance over fields of size at least σ², appending sparse random linear combinations of base-code symbols reduces the rate by a factor of σ and, with high probability, amplifies the relative distance to 1-O(1/σ). Each appended symbol depends on only O(log σ) base-code symbols. Gust achieves the same asymptotic query complexity as STIR and WHIR, namely O(λ log log N + log N), for general linear codes. We implement Gust over three different fields. At N=2^{28}, Gust over Goldilocks proves 3.26× faster than WHIR while achieving comparable verification time and slightly smaller proofs. Over Mersenne-127, Gust reduces proof size by a factor of 10.4 and verification time by a factor of 5.61 compared with BaseFold (CRYPTO 2024). Over F_{2^{128}}, Gust achieves comparable prover time to Ligerito in Flock (ePrint 2026/1329) while reducing verification time by 46.8% and proof size by 27.5%, and proves 3.31× faster than FRI-Binius (EUROCRYPT 2026) with approximately half the proof size.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "多项式承诺",
+        "线性码",
+        "证明系统",
+        "后量子"
+      ],
+      "url": "https://eprint.iacr.org/2026/3570",
+      "pdf": "https://eprint.iacr.org/2026/3570.pdf"
+    },
+    {
+      "id": "2026-3552",
+      "title": "Incrementally Verifiable Computation in the Random Oracle Model",
+      "authors": [
+        "Ziyi Guan"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "仅用随机预言机构造确定性增量可验证计算，并否定 NP 上黑盒知识可靠性的 IVC，无 LLM。",
+      "abstract": "Valiant（2008）提出的增量可验证计算（IVC）让验证者无需重放即可检查很长的计算。每一步，证明者更新一个短证明，说明当前状态可从初始状态到达。Valiant 问：随机预言机模型（ROM）中能否做 IVC。他提出一种递归组合知识证明的构造。若用 Micali（2000）的计算可靠性证明来实例化，需要对随机预言机做非黑盒使用。这一做法后来在 ROM 中被排除。更一般地，Valiant 猜想：确定性计算的 IVC（P 上的 IVC）在 ROM 中不可能。我们否定了这一猜想，给出仅从随机预言机构造 P 上 IVC 的第一个方案，并实现了该构造。在迭代 SHA-256 上，我们的实现与现有 IVC 实现相当。那么 NP 上的 IVC 呢？这里证明者每一步收到一个局部证据。假设单向函数存在，我们排除 ROM 中具有黑盒知识可靠性的 NP 上 IVC。普通可靠性的 NP 上 IVC 是否可能，仍然开放。",
+      "abstractEn": "Incrementally verifiable computation (IVC), introduced by Valiant (2008), allows a verifier to check a long computation without replaying it. At each step, the prover updates a short proof that the current state is reachable from the initial state. Valiant asked whether IVC is possible in the random oracle model (ROM). He proposed a construction that recursively composes proofs of knowledge. Instantiating it with the computationally sound proofs of Micali (2000) would require a non-black-box use of the random oracle. This approach was later ruled out in the ROM. More generally, Valiant's conjecture states that IVC for deterministic computations (IVC for P) is impossible in the ROM. We disprove this conjecture by giving the first construction of IVC for P from a random oracle alone. We also implement our construction. On iterated SHA-256, our implementation is competitive with existing IVC implementations. What about IVC for NP? Here the prover receives a local witness at each step. Assuming one-way functions exist, we rule out IVC for NP with black-box knowledge soundness in the ROM. This leaves open whether IVC for NP with ordinary soundness is possible.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "IVC",
+        "随机预言机",
+        "可验证计算",
+        "证明系统"
+      ],
+      "url": "https://eprint.iacr.org/2026/3552",
+      "pdf": "https://eprint.iacr.org/2026/3552.pdf"
+    },
+    {
+      "id": "2026-3544",
+      "title": "Reed-Solomon List Size Bounds Beyond the Johnson Radius and Shorter Proofs for Multilinear Polynomial Commitments",
+      "authors": [
+        "Yuhao Jia",
+        "Chaoping Xing",
+        "Chen Yuan",
+        "Jielong Zhang",
+        "Ruiqi Zhu"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "给出超越 Johnson 半径的 RS 列表界，并据此构造更短的多线性多项式承诺，无 LLM。",
+      "abstract": "我们给出 Reed-Solomon（RS）码和交错 RS 码在有限码长下、超出 Johnson 半径的显式列表大小界。这些界适用于特征足够大的域上任意互异赋值点集合。在码长 n=2²⁴ 时，相对我们实例化的 Dao、Kominers 和 Thaler（ePrint 2026）的界，列表译码半径提高 1.17 到 7.23 个百分点。我们还给出跨码长的一致界，在一段码率区间上严格改进两种一阶 DKT 界。利用这些界，我们构造 Sift，这是一种透明的多线性多项式承诺方案，既不需要相互相关一致性，也不需要列表译码算法，并以直线提取实现逐轮知识可靠性。采用 WHIR（EUROCRYPT 2025）的降码率技术后，Sift 对安全参数 λ 和系数为 N=2ᵐ 的 m 元多线性多项式，达到 O(N log N) 的提交和打开时间，以及 O(λ log N log log N) 的证明大小和验证时间。在 100 比特安全、初始码率 1/2、Goldilocks 域 F_{2⁶⁴−2³²+1}、m=24 时，Sift 在 32 线程上提交并打开耗时 78.10 秒，验证 2.60 毫秒，证明大小 135.90 KiB。",
+      "abstractEn": "We give explicit bounds on the list size of Reed-Solomon (RS) codes and interleaved RS codes beyond the Johnson radius at finite code lengths. Our bounds hold for arbitrary sets of distinct evaluation points over fields of sufficiently large characteristic. At code length n = 2^{24}, we improve the list decoding radius by 1.17 to 7.23 percentage points over our instantiations of the bounds of Dao, Kominers and Thaler (ePrint 2026). We also give a uniform bound across code lengths that strictly improves upon both first-order DKT bounds over an interval of code rates. Using these bounds, we construct Sift, a transparent multilinear polynomial commitment scheme that requires neither mutual correlated agreement nor a list-decoding algorithm and achieves round-by-round knowledge soundness with straight-line extraction. By adopting the rate-reduction technique of WHIR (EUROCRYPT 2025), Sift achieves O(N log N) commit and open times, O(λ log N log log N) proof size and verification time for security parameter λ and an m-variable multilinear polynomial with N = 2^m coefficients. For 100-bit security and initial rate 1/2 over the Goldilocks field F_{2^{64}-2^{32}+1} at m = 24, Sift commits and opens in 78.10 s, verifies in 2.60 ms on 32 threads, and produces a 135.90 KiB proof.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "Reed-Solomon",
+        "多项式承诺",
+        "列表译码",
+        "接近性"
+      ],
+      "url": "https://eprint.iacr.org/2026/3544",
+      "pdf": "https://eprint.iacr.org/2026/3544.pdf"
+    },
+    {
+      "id": "2612.40031",
+      "title": "Beyond Voting Blocs: Clone-Invariant Metric Entropy for DAO Decentralization",
+      "authors": [
+        "Damien Berriaud",
+        "Sven Bruhin",
+        "Roger Wattenhofer"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用抗克隆的度量熵衡量 DAO 去中心化并抵抗女巫拆分，无 LLM，对象是 DAO 治理。",
+      "abstract": "衡量去中心化自治组织（DAO，去中心化 Web 即 Web3 的治理机构）的去中心化，本质上受假名性困扰：集中的投票权可以藏在许多协同地址后面。近期工作提出投票集团熵（VBE）框架来解决这一问题，但我们表明它在理论、实现和方法上都有多处缺陷。我们不再依赖脆弱的基于划分的投票集团，而把 DAO 去中心化度量转到连续的度量熵框架。我们形式化抗操纵去中心化度量的两个期望性质：对完全克隆不变，以抵消女巫拆分；以及 Lipschitz 连续，以限制冷淡多样化攻击的影响，即攻击者在自己并不看重的提案上模拟自然分歧。我们指出一个同时满足二者的经典熵泛函。关键的是，该框架引入一种有原则的嵌入方法，纳入合格投票权，使系统性冷淡反映在去中心化分数中。在覆盖六个主要 DAO 的数据集上，我们用受控扰动验证该度量表现符合预期，包括女巫拆分、冷淡、羊群和冷淡多样化。总体实验表明，该度量比已有替代方案稳健得多，为约束 Web3 治理兑现去中心化承诺提供了有原则的工具。",
+      "abstractEn": "Measuring decentralization in Decentralized Autonomous Organizations (DAOs), the governance bodies of the decentralized Web (Web3), is fundamentally challenged by pseudonymity: concentrated voting power can be hidden across many coordinated addresses. Recent work introduced the Voting-Bloc Entropy (VBE) framework to address this exact problem, but we show that it suffers from multiple theoretical, implementation, and methodological shortcomings. Rather than relying on brittle partition-based voting blocs, we shift the paradigm of DAO decentralization measurement to a continuous metric entropy framework. We formalize two desiderata for a manipulation-resistant decentralization measure---invariance to perfect clones, which neutralizes Sybil splitting, and Lipschitz continuity, which bounds the impact of indifference diversification attacks, where an attacker simulates organic disagreement across proposals it does not value---and identify a classical entropy functional satisfying both. Crucially, our framework introduces a principled embedding method that incorporates eligible voting power to ensure that systemic apathy is reflected in the decentralization score. On a dataset spanning six major DAOs, we verify empirically that the measure behaves as expected under controlled perturbations---Sybil splitting, apathy, herding, and indifference diversification. Overall, our experiments show that the proposed measure is substantially more robust than prior alternatives, providing a principled tool to hold Web3 governance accountable to its decentralization claims.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "DAO",
+        "去中心化",
+        "女巫攻击",
+        "治理"
+      ],
+      "url": "https://arxiv.org/abs/2612.40031",
+      "pdf": "https://arxiv.org/pdf/2612.40031"
+    }
+  ]
+}
