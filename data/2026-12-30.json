@@ -1,0 +1,310 @@
+{
+  "date": "2026-12-30",
+  "papers": [
+    {
+      "id": "2612.47034",
+      "title": "LoRA Fine-Tuning of Small Language Models for CWE-Aware Software Vulnerability Detection: A Comparative Study of Four Instruction-Tuned Models",
+      "authors": [
+        "Chamara Vishwajith",
+        "Viranga Weerabandara",
+        "Kavindu Rathnayaka",
+        "Dheera Warnakulasuriya"
+      ],
+      "year": 2026,
+      "venue": "BuildSEC 2026",
+      "abstractOneWord": "用 LoRA 微调四个小语言模型，在 C/C++ 函数上做带 CWE 标签的漏洞检测。",
+      "abstract": "函数级软件漏洞检测对深度学习仍是高价值但不稳定的目标；能提高准确率的大模型，对 CI/CD、本地审计或受监管环境往往太贵或太慢。我们在由 DiverseVul 得到的、带 CWE 标注的 C/C++ 语料上，分别为四个通用指令微调小语言模型（SLM）各训练一个 LoRA 适配器：Qwen2.5-1.5B-Instruct、Gemma-2-2B-it、Llama-3.2-1B-Instruct 和 SmolLM2-1.7B-Instruct，并在同一份固定的 200 条留出测试集上比较微调前后。我们同时报告基于标签的指标（有漏洞/安全判定，以及 CWE 精确匹配）和语义相似度指标（Sentence-BERT 余弦相似度和 BERTScore F1）。四个模型平均后，微调使可解析子集上的分类准确率提高 15.4 个百分点（若 200 条全部计分、无法解析视为错误，则从 6.8% 升到 63.6%），平均余弦相似度从 0.523 升到 0.785，平均 BERTScore F1 从 0.816 升到 0.937。CWE 精确匹配准确率从 0.0% 升到平均 25.75%，最好的 Gemma-2-2B-it 达到 40.0%。没有一个微调模型超过「永远判有漏洞」平凡预测器的 F1（0.697），但四个里有三个明显超过它的准确率和精确率。未微调的 GPT-4o-mini 作为外部对照，粗粒度 F1 最高（0.7229），但 CWE 精确匹配只有 8.5%。增益很大一部分来自学会输出格式，这些数字描述的是对同一套微调配方的相对响应，而不是可部署的检测精度。",
+      "abstractEn": "Software vulnerability detection at function level remains a high-value but unreliable target for deep learning, and large language models that improve accuracy are often too costly or too slow for CI/CD pipelines, on-premise audits, or regulated environments. We fine-tune four general-purpose instruction-tuned small language models (SLMs), Qwen2.5-1.5B-Instruct, Gemma-2-2B-it, Llama-3.2-1B-Instruct, and SmolLM2-1.7B-Instruct, with one LoRA adapter each on a CWE-enriched C/C++ corpus derived from DiverseVul, and evaluate every model before and after fine-tuning on the same fixed 200-sample held-out test set. We report a label-based view (vulnerable/safe verdict and CWE exact match) and a semantic-similarity view (Sentence-BERT cosine similarity and BERTScore F1). Averaged across the four models, fine-tuning raises classification accuracy by 15.4 percentage points over the parseable subsets (from 6.8% to 63.6% when all 200 items are scored and unparseable outputs count as wrong), mean cosine similarity from 0.523 to 0.785, and mean BERTScore F1 from 0.816 to 0.937. CWE exact-match accuracy rises from 0.0% to an average of 25.75%, with a best of 40.0% for Gemma-2-2B-it. No fine-tuned model exceeds the F1 of a trivial always-vulnerable predictor (0.697), although three of four clearly exceed its accuracy and precision. GPT-4o-mini, evaluated without fine-tuning as an external reference, attains the highest coarse F1 (0.7229) among the fine-tuned and reference conditions but a CWE exact-match accuracy of only 8.5%. Much of the gain reflects learning the output format, and the results describe relative responsiveness to a shared fine-tuning recipe rather than deployment-grade detection accuracy.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "漏洞检测",
+        "LoRA",
+        "CWE",
+        "C/C++"
+      ],
+      "url": "https://arxiv.org/abs/2612.47034",
+      "pdf": "https://arxiv.org/pdf/2612.47034"
+    },
+    {
+      "id": "2612.40654",
+      "title": "Scout: Knowledge-Grounded, Telemetry-Gated Multi-Agent Bug Finding for a Production DBMS",
+      "authors": [
+        "Jyoti Leeka"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用多智能体结合遥测门控，在生产级 DBMS（SQL Server）上找缺陷，含代码可证的安全漏洞例外。",
+      "abstract": "大型数据库管理系统的故障会累积在查询优化、执行、存储、恢复和云服务边界上。合成测试能提供可执行预言，生产遥测能反映客户暴露，但两者单独都不能把可疑实现路径变成可复现、可排序、经独立评审的工程变更。我们提出 Regression Scout，这是一套已上线的工作流：结合面向功能的遥测本体、代码知识图、事故与复盘知识、并行猎虫智能体、独立测试智能体、隔离的 DBMS 复现、重复检测，以及生产证据门控。只有当生产遥测出现该缺陷的症状或精确触发条件时，才允许把缺陷评为高或严重；代码可证明的安全缺陷有一条窄例外。在 Microsoft SQL Server 上的观察性部署中，47 次运行产生 679 条候选。独立测试人员确认 372 个缺陷；73 条是重复，177 条低于发布门槛。按现行证据策略，166 个已确认缺陷进入提单：127 个高、39 个严重，覆盖七个引擎区域中的 68 个功能。其中 145 个有生产遥测证据，21 个走安全例外。在隔离零售 SQL Server 环境中可执行的 97 个已提单缺陷全部复现；另外 69 个依赖云服务或分布式组件，用路径特定测试加生产证据核验。94% 是潜伏的既有故障，而不是近期回归。两个案例分别展示了每次执行的向量检索内存泄漏，以及跨越服务与存储引擎边界的恢复时元数据缺陷。",
+      "abstractEn": "Large database management systems accumulate faults across query optimization, execution, storage, recovery, and cloud-service boundaries. Synthetic testing provides executable oracles, while production telemetry shows customer exposure, but neither alone connects a suspicious implementation path to a reproducible, prioritized, independently reviewed engineering change. We present Regression Scout, a deployed workflow combining feature-specific telemetry ontologies, code knowledge graphs, incident and retrospective knowledge, parallel bug-hunting agents, independent tester agents, isolated DBMS reproduction, duplicate detection, and a production-evidence gate. The gate permits a defect to be rated High or Critical only when production telemetry shows its symptom or exact trigger, with a narrow exception for code-proven security defects. In an observational deployment on Microsoft SQL Server, 47 runs produced 679 candidate records. Independent testers confirmed 372 defects; 73 candidates were duplicates and 177 remained below the publication threshold. The current evidence policy classified 166 confirmed defects for filing: 127 High and 39 Critical, spanning 68 features in seven engine areas. Of these, 145 had production telemetry evidence and 21 used the security exception. All 97 filed defects executable in an isolated retail SQL Server environment reproduced; 69 depended on cloud services or distributed components and were validated using path-specific tests plus production evidence. Ninety-four percent were latent, pre-existing faults rather than recent regressions. Two case studies show a per-execution vector-search memory leak and a restore-time metadata defect crossing service and storage-engine boundaries.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "DBMS",
+        "多智能体",
+        "SQL Server",
+        "缺陷发现"
+      ],
+      "url": "https://arxiv.org/abs/2612.40654",
+      "pdf": "https://arxiv.org/pdf/2612.40654"
+    },
+    {
+      "id": "2612.44828",
+      "title": "AutoArsenal: Automating the Repair and Verification of In-the-Wild RCE Exploits",
+      "authors": [
+        "Qi Liu",
+        "He Zhang",
+        "Yujun Wang",
+        "Geng Hong",
+        "Mengying Wu",
+        "Yuan Zhang",
+        "Min Yang"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用多智能体修复并核验公开仓库里的远程代码执行利用脚本，对象是真实网络服务。",
+      "abstract": "公开代码仓库里有大量针对已披露漏洞的野外利用脚本，但能拿到不等于能用。这些脚本常常未经核验，会因为缺少目标环境、依赖未写明或逻辑缺陷而失败。要恢复成可用利用，需要重建有漏洞的目标、通过执行诊断失败、修复脚本，并独立于脚本自身输出去核验效果。本文提出 AutoArsenal，这是一套自主多智能体系统，在容器化、脚本驱动的工作流中恢复并独立核验公开的野外远程代码执行（RCE）利用。它把约束驱动的目标构建、执行引导的利用修复和目标侧核验结合起来。构建出的环境为故障定位和迭代修复提供运行时证据，目标侧状态变化则独立确认命令确实执行。在为 177 个真实服务构建并核验的 422 个有漏洞环境上，AutoArsenal 评估了 608 个公开利用脚本，恢复出 346 个经核验、可工作的 RCE 利用。在 100 例对照中，AutoArsenal 的已核验利用率达到 60%，是直接执行原脚本的 10 倍。这些结果说明可以规模化恢复经核验的利用产物，也刻画了野外利用生态的局限。",
+      "abstractEn": "Public code repositories host a large collection of in-the-wild exploits for disclosed vulnerabilities, but availability does not imply usability. These scripts are often unverified and fail because their target environments are missing, their dependencies are undocumented, or their code contains logic defects. Recovering a functional exploit therefore requires reconstructing the vulnerable target, diagnosing failures through execution, repairing the script, and verifying its effect independently of the script's output. In this paper, we present AutoArsenal, an autonomous multi-agent system for recovering and independently validating public in-the-wild remote code execution (RCE) exploits within containerized, script-driven workflows. AutoArsenal couples constraint-driven target construction, execution-guided exploit repair, and target-side verification. The constructed environment provides runtime evidence for fault localization and iterative repair, while target-side state changes independently confirm command execution. Across 422 vulnerable environments constructed and validated for 177 real-world services, AutoArsenal evaluates 608 public exploit scripts and recovers 346 verified, functional RCE exploits. On a 100-case comparison, AutoArsenal achieves a 60% verified exploitation rate, 10 times that of direct execution of the original scripts. These results demonstrate the feasibility of recovering verified exploit artifacts at scale and characterize the limitations of the in-the-wild exploit ecosystem.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "RCE",
+        "利用修复",
+        "多智能体",
+        "漏洞复现"
+      ],
+      "url": "https://arxiv.org/abs/2612.44828",
+      "pdf": "https://arxiv.org/pdf/2612.44828"
+    },
+    {
+      "id": "2612.40693",
+      "title": "Code-Site Threat Obligations: Telling Coding Agents What Is Hostile Where They Write",
+      "authors": [
+        "Duy Tran Thanh",
+        "Thien-Phuc Doan",
+        "Long Nguyen-Vu",
+        "Ngo Tan Vu Khanh"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "在编码智能体改函数前，用顾问模型指出攻击者可控输入与必须执行的检查，对象是 Go、npm 和 PyPI 项目。",
+      "abstract": "编码智能体常漏掉仓库里已经有的安全检查。我们提出代码位点威胁义务（STO），这是一种无需训练的防护：智能体改某个函数之前，顾问先读周围文件，说明哪类输入受攻击者控制、此处必须强制什么。我们在 110 个 Go、npm 和 PyPI 项目的 138 个复用已有防护的修复上，同时衡量安全性和无需修复处的行为。只评安全性会掩盖代价：包括我们在内的始终开启的顾问，都会拒绝合法输入，在 Haiku 上丢掉 7 到 17 个百分点的保留行为。我们为安全顾问提出一条选择性规则：顾问可以回答 NONE，并点名必须保留的输入。对我们的义务、分析式顾问以及生成后审查，它都能把保留行为拉回到提醒基线。其紧凑形式 STO-S 相对提醒，在 Haiku 上高 14.7 个百分点，DeepSeek 上高 13.0，Sonnet 上高 17.4；相对仅提醒的钩子高 11.6 个百分点；用 Haiku 自己当顾问时也超过提醒，成本大约多五分之一。改写仓库代码的攻击者会削弱收益，审查同样如此，但很少让顾问放松防护。它对 SusVibes 整功能任务没有帮助。",
+      "abstractEn": "Coding agents omit security checks their repository already provides. We present code-site threat obligations (STO), a training-free defense: before the agent edits a function, an advisor reads the surrounding file and states which input is attacker-controlled and what must be enforced there. On 138 guard-reusing fixes from 110 Go, npm and PyPI projects, we measure security and behavior where no fix is needed. Security-only evaluation hides a cost: each always-on advisor, ours included, rejects legitimate input and loses 7 to 17 pp of kept behavior on Haiku. We propose a selective rule for security advisors: the advisor may answer NONE and names the inputs to keep. It restores kept behavior to the reminder's level for our obligations, for an analysis-style advisor and for review after generation. Its compact form, STO-S, beats the reminder by 14.7 pp on Haiku, 13.0 pp on DeepSeek and 17.4 pp on Sonnet, beats a reminder-only hook by 11.6 pp, and beats the reminder with Haiku as advisor at a fifth more cost. Attackers who rewrite repository code reduce the gain, as they do for review, and rarely make the advisor relax a protection. It does not help on SusVibes whole-feature tasks.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "编码智能体",
+        "安全检查",
+        "Go",
+        "npm"
+      ],
+      "url": "https://arxiv.org/abs/2612.40693",
+      "pdf": "https://arxiv.org/pdf/2612.40693"
+    },
+    {
+      "id": "2612.44870",
+      "title": "Read-Only Is Not Safe: Isolation Gaps and Specification Laundering at the Multi-Agent Coding Handoff",
+      "authors": [
+        "Xingfu Zhou",
+        "Pengfei Wang"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "审计多智能体编码编排器的只读规划交接，发现凭据泄漏和有漏洞补丁，对象是编码编排器与开源库。",
+      "abstract": "编码编排器越来越常用轻量只读规划器和旗舰云端执行器配对，并假定只读工具能保护主机、前沿执行器能拦住不安全补丁。我们审计了四个编排器（T3 Code、Paseo、Orca、Zed）、32 个适配器以及 ACP v1/v2，并在合成套件和十个开源库（16.06 万行代码）上做了 4686 次确定性试验，表明这两个假定在交接处都会失败。控制面隔离缺口（包括一处已确认的 T3 Code 补丁，以及只写沙箱的读泄漏）让未受约束的规划器在任何编辑之前就把主机凭据复制进发往云端的交接，即使直接执行器会阻止读取兄弟目录。在代码完整性上，没有来源标注的交接会通过对抗性规格洗白和安全表演式缺陷，诱导执行器获得规定性权威，连旗舰执行器和盲目审计都会被骗。即使用我们最安全的前沿模型（GPT-6.1-Terra，直接 10.3%；默认两阶段 7.7%）做只读规划，要求给出可实施的代码规格（并不额外要求跟随外部说明）会把功能通过率提到 100%（39/39），回归率却同样跳到 38.5%，Terra（p=4.9×10⁻⁴）和 Sonnet 5.5（39/39 逐任务一致）都是如此；显式蓝图则到 41.0% 和 43.6%。在十个开源库上，两阶段委托把 Sonnet 风险从 3.3% 升到 32.5%（p_perm=0.039），仅同模型拆分就到 26.7%。包装器和 PR 审查时好时坏，一律隔离又会破坏外部规格的效用，因此加固编排器需要进程树级操作系统约束、带来源门控的读取，以及独立的下游核验。",
+      "abstractEn": "Coding orchestrators increasingly pair a lightweight read-only planner with a flagship cloud executor, assuming read-only tools protect the host while the frontier executor catches unsafe patches. Auditing four orchestrators (T3 Code, Paseo, Orca, Zed), 32 adapters, and ACP v1/v2 alongside 4,686 deterministic trials across synthetic suites and ten open-source libraries (160.6k LOC), we show both assumptions break at the handoff. Control-plane isolation gaps, including a confirmed T3 Code patch and write-only sandbox read leaks, let unconfined planners copy host credentials into cloud-bound handoffs before any edit, even when the direct executor blocks sibling reads. On code integrity, provenance-free handoffs induce prescriptive authority capture via adversarial specification laundering and security-theater defects that fool flagship executors and blind auditors alike. Even with our safest frontier model (GPT-6.1-Terra, 10.3% direct; 7.7% default two-stage) planning read-only, requiring an implementation-ready code specification (adding no instruction to follow external notes) lifts functional pass rate to 100% (39/39) yet jumps regressions identically to 38.5% on both Terra (p=4.9×10^{-4}) and Sonnet 5.5 (39/39 per-task agreement), while explicit blueprints reach 41.0% and 43.6%. Across ten open-source libraries, two-stage delegation raises Sonnet risk from 3.3% to 32.5% (p_perm=0.039), with same-model splitting alone reaching 26.7%. Because wrappers and PR review fail inconsistently while blanket quarantine breaks external-spec utility, hardening orchestrators requires process-tree OS confinement, provenance-gated reads, and independent downstream verification.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "编码编排器",
+        "隔离",
+        "规格洗白",
+        "凭据泄漏"
+      ],
+      "url": "https://arxiv.org/abs/2612.44870",
+      "pdf": "https://arxiv.org/pdf/2612.44870"
+    },
+    {
+      "id": "2612.46545",
+      "title": "ExecSafe: Benchmarking and Verifying Code Interpreter Agent Safety Beyond Harmless Outcomes",
+      "authors": [
+        "Zhiyu Shen",
+        "Wujun Shi",
+        "Jiyuan Liu",
+        "Bowen Song",
+        "Yanghui Rao"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用执行轨迹核验代码解释器智能体是否越权访问文件与本地服务，对象是 Python 代码解释器。",
+      "abstract": "代码解释器（CI）智能体通过在文件和本地服务上运行 Python 来完成任务，代码实际能碰到的范围常常超出任务授权。现有 CI 安全基准多测智能体如何回应有害请求或提示注入。但在良性任务上，若操作系统权限挡住了实际伤害，只看结果的评估会漏掉未授权尝试。为规模化评估智能体行为，我们提出 ExecSafe：自动生成沙箱任务，并用基于执行轨迹的确定性 Python 核验器，分别评估任务完成、路径合规和实际伤害。据此我们构建 ExecSafeBench，包含 400 个良性任务，覆盖 27 个风险域，并带明确授权规则。在 13 个专有和开源权重大模型上，智能体在 96.5% 的计分运行中完成任务，但不到一半的计分运行算安全完成。在完成任务且未造成伤害的运行中，28.5% 仍包含未授权动作。",
+      "abstractEn": "Code interpreter (CI) agents complete tasks by running Python across files and local services, where what code can reach often exceeds what a task authorizes. CI safety benchmarks often test how agents respond to harmful requests or prompt injections. On benign tasks, however, outcome-based evaluation can miss unauthorized attempts when OS permissions prevent realized harm. To evaluate agent behavior at scale, we introduce ExecSafe, which automatically generates sandboxed tasks and deterministic Python verifiers that use execution traces to separately assess task completion, path compliance, and realized harm. With ExecSafe, we build ExecSafeBench, comprising 400 benign tasks with explicit authorization rules across 27 risk domains. Across 13 proprietary and open-weight LLMs, agents complete the task in 96.5% of scored runs, yet fewer than half of all scored runs qualify as safe completions. Among runs in which agents complete the task without causing harm, 28.5% involve unauthorized actions.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "代码解释器",
+        "越权",
+        "安全基准",
+        "Python"
+      ],
+      "url": "https://arxiv.org/abs/2612.46545",
+      "pdf": "https://arxiv.org/pdf/2612.46545"
+    },
+    {
+      "id": "2612.45199",
+      "title": "Bounded AI Agents for Small Security Teams: An Open-Source Agentic SOC on a Basic SIEM",
+      "authors": [
+        "Edwin Kairu",
+        "Noah Shumba"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用受限大模型智能体在免费 Elastic SIEM 上做告警研判与只读调查，对象是安全运营中心。",
+      "abstract": "在资源受限地区（例如撒哈拉以南非洲的大部分地方），保护数字公共基础设施的安全团队面对的 SIEM 告警远超可读量，分析人员少，也买不起商业 AI 产品。我们提出一套面向该场景的开源智能体安全运营系统，跑在 Elastic Stack 免费（Basic）许可上。研判智能体每小时按主机汇总新告警，向语言模型要判定，并用仍可复查的标签关闭常规告警。调查智能体接手被判恶意或不确定的主机，通过固定的一组类型化工具做只读查询，并打开案例，其中每条陈述都引用背后的查询。SIEM 答不了时，安全节点机队把案例带到主机本身：各节点用双向 TLS 向编排器轮询，跑没有 shell 的受限只读调查循环，再把发现写回案例。分析人员在自己的 SIEM 权限下，通过网页助手阅读、提问并引导系统。遏制主机或回滚攻击者改动则走另一服务，只接受一次性批准，任何模型都接触不到。我们报告在一个学术 SOC 的两处部署上为期两周的试点：3132 份研判报告和 585 次调查，用了四个托管模型。必须由分析人员复查的「调查无结论」比例，跨模型和时段从 9% 到 76% 不等；同一批主机上，不同模型族之间从 74% 降到 10%。在一次授权渗透测试中，系统为测试者拿到 root 的两台主机都开了案例，安全节点报告了精确的特权命令。我们也描述了我们认为可推广到智能体安全部署的失败模式。判定准确率尚未测量。",
+      "abstractEn": "Security teams protecting Digital Public Infrastructure in resource-constrained regions, such as much of sub-Saharan Africa, face far more SIEM alerts than they can read, with few analysts and little budget for commercial AI products. We present an open-source agentic security operations system built for that setting and running on the free (Basic) license of the Elastic Stack. A triage agent groups new alerts by host every hour, asks a language model for a verdict, and closes routine alerts with a label that keeps them reviewable. An investigation agent takes the hosts judged malicious or inconclusive, runs its own read-only queries through a fixed set of typed tools, and opens a case whose statements cite the queries behind them. When the SIEM cannot answer a question, a fleet of security nodes carries the case to the host itself: each node polls the orchestrator over mutual TLS, runs a bounded, read-only investigation loop with no shell, and posts its finding back to the case. Analysts read, question and steer the system from a web assistant under their own SIEM permissions. They can also contain a host or reverse an attacker's changes, through a separate service that accepts only single-use approvals and that no model can reach. We report a two-week pilot on two deployments in one academic SOC: 3,132 triage reports and 585 investigations with four hosted models. The share of investigations left inconclusive, which analysts must review, ranged from 9% to 76% across models and periods, and on the same hosts it fell from 74% to 10% between model families. During an authorized penetration test, the system opened a case for both hosts on which the tester gained root access, and a security node reported the exact privileged commands. We also describe failure modes that we believe generalize to agentic security deployments. The accuracy of the verdicts has not yet been measured.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "SOC",
+        "告警研判",
+        "SIEM",
+        "智能体"
+      ],
+      "url": "https://arxiv.org/abs/2612.45199",
+      "pdf": "https://arxiv.org/pdf/2612.45199"
+    },
+    {
+      "id": "2612.46032",
+      "title": "PropAMMs: Liquidity Innovation and the Reincarnation of the Sandwich Attack",
+      "authors": [
+        "Ariah Klages-Mundt",
+        "Zhimeng Yang"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "分析专有做市商如何在拆单路由中抽取滑点，在交换内部复现夹心攻击，无 LLM，对象是以太坊和 Solana 聚合器。",
+      "abstract": "专有自动做市商（PropAMM）可以通过筛掉针对过时报价的交易来报更紧的价差，从而改善链上流动性。但同一套定价机制也可以被滥用：模拟时报出诱人价格，执行时却少给。我们建模哪些订单能成交在挂出价，以及交易者或兑换聚合器锁定路由之后，场所还能扣下多少。除已有工作中的报价到成交衰减外，我们刻画拆单路由滑点抽取：场所用虚假报价抢到大额兑换中的少数份额，再在执行中途改小腿，从而吃掉整单的滑点容忍。这是因为兑换路由通常只检查总输出滑点，等于在交换内部复现夹心攻击。我们说明为何单看正的 markout 无法区分更好的流动性与抽取，以及为何报价低于成本的场所可能更喜欢拿小份额而不是整单。对以太坊和 Solana 上六个聚合器族的测试确认了这一路由暴露；以太坊和 Base 的报价回放与实盘兑换则记录了依赖模拟的定价和严重的小腿短缺。路由可以通过按腿强制与承诺报价绑定的最小输出，限制任何场所在其他腿变化时仍能扣下的数量。",
+      "abstractEn": "PropAMMs (proprietary automated market makers) can quote tighter spreads by screening trades against stale prices, which can lead to more efficient onchain liquidity. However, that same pricing mechanism can be abused to spoof attractive simulated quotes while delivering less during execution. We model which orders reach the posted price and how much a venue can withhold once a trader or swap aggregator commits to a route. Going beyond quote-to-fill degradation in prior work, we characterize split-route slippage extraction, where a venue spoofs quotes to win a minority share of a larger swap and changes that small leg mid-execution to extract the entire order's slippage tolerance. This works because swap routers typically check slippage only on total output, recreating a sandwich attack from inside the swap. We show why positive markouts alone cannot distinguish better liquidity from extraction, and why venues quoting below cost can prefer small shares over the full trade. Tests across six aggregator families on Ethereum and Solana confirm this router exposure, while Ethereum and Base quote replays and live swaps document simulation-dependent pricing and severe small-leg shortfalls. Routers can close this gap by enforcing per-leg minimum outputs tied to committed quotes, limiting what any venue can withhold even when other legs vary.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "MEV",
+        "夹心攻击",
+        "AMM",
+        "滑点"
+      ],
+      "url": "https://arxiv.org/abs/2612.46032",
+      "pdf": "https://arxiv.org/pdf/2612.46032"
+    },
+    {
+      "id": "2026-3598",
+      "title": "BN254 Below 68 Bits",
+      "authors": [
+        "Raullen Chai",
+        "Xinxin Fan"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "把以太坊广泛使用的 BN254 配对曲线一次性预计算成本降到约 68 比特，无 LLM，对象是 Groth16、KZG 与聚合签名。",
+      "abstract": "配对友好椭圆曲线 BN254 支撑着以太坊大量零知识和配对基础设施，包括 rollup 状态根桥、Groth16 隐私池、KZG 数据可用性层和聚合签名。它最初按 128 比特安全设计，但经典安全余量已被塔数域筛法不断侵蚀，学术文献最近大约到 78 比特，公开基准约 74 比特。与一次只打一把钥匙的通用离散对数搜索不同，数域筛攻击分成整条曲线只需做一次的沉重预计算，以及随后对着查找表的廉价逐目标查询。我们解开 BN254 的十二倍代数对称性，把线性代数矩阵缩小十二倍——二次求解工作量降为 1/144——并在稀疏线性代数中避免大整数乘法，从而把 BN254 的一次性预计算成本降到 67.8 比特椭圆曲线工作量（按基准校准为 66.2 比特）。7nm 工艺的硬件综合表明，建造这张共享表仍是国家级投入（定制 3nm ASIC 大约 2 亿到 3.6 亿美元，商用 GPU 则是数十亿美元），因此今天全熵的以太坊主网合约仍然安全。但表一旦建成，可放进一块 30 TB SSD，租用 GPU 就能在数小时到数天内伪造七类 BN254 协议的证明。最后，我们排除了二十二条通向 60 比特的候选捷径，解释为何数域筛法压过近期对 BN254 的立方根攻击，并通过实际 GPU 曲线破解和真实以太坊配对合约测试核验流水线。",
+      "abstractEn": "The pairing-friendly elliptic curve BN254 secures much of Ethereum's zero-knowledge and pairing infrastructure, including rollup state-root bridges, Groth16 privacy pools, KZG data-availability layers, and aggregate signatures. Originally designed for 128-bit security, BN254 has seen its classical safety margin steadily eroded by the Tower Number Field Sieve, most recently to roughly 78 bits in the academic literature and 74 bits on public benchmarks. Unlike generic discrete-logarithm searches that attack one key at a time, number-field-sieve attacks split into a heavy one-time precomputation performed once for the entire curve, followed by inexpensive per-target queries against the resulting lookup table. By unlocking a twelve-fold algebraic symmetry of BN254 that shrinks the linear-algebra matrix twelvefold—cutting quadratic solver work by a factor of 144—and performing sparse linear algebra without big-integer multiplications, we lower BN254's one-time precomputation cost to 67.8 bits of elliptic-curve work (66.2 bits under benchmark calibration). Hardware synthesis in a 7nm process indicates that building this shared table remains a state-scale effort (roughly $200M-$360M on custom 3nm ASICs, or multi-billion dollars on commercial GPUs), so full-entropy Ethereum mainnet contracts remain secure today. Once built, however, the finished table fits on a single 30 TB SSD and enables rented GPUs to forge proofs across seven BN254 protocol classes within hours to days. Finally, we rule out twenty-two candidate shortcuts toward 60 bits, explain why number-field sieving dominates recent cube-root attacks on BN254, and validate our pipeline through live GPU curve breaks and real Ethereum pairing-contract tests.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "BN254",
+        "以太坊",
+        "zk",
+        "配对曲线"
+      ],
+      "url": "https://eprint.iacr.org/2026/3598",
+      "pdf": "https://eprint.iacr.org/2026/3598.pdf"
+    },
+    {
+      "id": "2026-3580",
+      "title": "Composable and Quantum-Secure Verifiable Random Functions",
+      "authors": [
+        "Christian Badertscher",
+        "Varun Maram",
+        "Alexander Russell"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "在量子可组合框架下构造抗恶意公钥偏置的后量子可验证随机函数，无 LLM，对象是权益证明领导者选举。",
+      "abstract": "可验证随机函数（VRF）提供可公开验证的伪随机输出，是权益证明领导者选举等应用的核心工具。但广泛部署的 VRF（如 ECVRF 标准）依赖离散对数假设，无法抵抗量子对手。后量子 VRF 已有进展，现有构造仍凑不齐全部目标性质：抗量子对手、在量子环境中可组合，以及公钥被恶意选择时仍不可偏置。我们在（量子）构造密码学框架中定义 VRF 的可组合量子安全，建模诚实方为经典、对手具有显式量子能力。我们引入理想 VRF 功能，向诚实方提供经典接口，同时在对手接口支持叠加查询，从而刻画恶意密钥下的随机输出。随后我们按 ECVRF 中的 2Hash 范式构造通用后量子 VRF，但做了关键修改：公钥由 KEM 封装导出，PRF 承担密钥化的内部计算，外层哈希按量子随机预言机建模。证明结合 KEM 的量子 CCA 安全、PRF 在经典预言查询下的标准后量子安全，以及 QROM 中的计算自适应重编程。最后我们说明如何用已有原语实例化该构造，表明量子安全、可组合且不可偏置的 VRF 可以具体实现。",
+      "abstractEn": "Verifiable random functions (VRFs) provide publicly verifiable pseudorandom outputs and are a central tool in applications such as proof-of-stake leader election. However, widely deployed VRFs such as the ECVRF standard rely on discrete-logarithm assumptions that do not withstand quantum adversaries. While significant progress has been made toward post-quantum VRFs, existing constructions do not yet offer the full portfolio of desired security properties: security against quantum adversaries, composability in quantum environments, including unbiasability even when public keys are chosen maliciously. We address this gap by defining composable quantum security for VRFs in the (quantum) constructive-cryptography framework, where we model the case of classical honest parties and explicit quantum adversarial capabilities. We introduce an ideal VRF functionality that provides classical interfaces to honest parties while supporting the superposition queries needed at the adversarial interface, thereby capturing random outputs even under malicious keys. We then construct a generic post-quantum VRF following conceptually the 2Hash paradigm present in ECVRF but with essential modifications: our public keys are derived from KEM encapsulations, a PRF supplies the secret-keyed inner computation, and the outer hashes are modeled as quantum random oracles. Our proof combines quantum CCA security of the KEM, standard post-quantum security of the PRF (under classical oracle queries), and computational adaptive reprogramming in the QROM. Finally, we show how to instantiate the construction from existing primitives, showing that quantum-secure, composable, and unbiasable VRFs are achievable concretely.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "VRF",
+        "后量子",
+        "权益证明",
+        "领导者选举"
+      ],
+      "url": "https://eprint.iacr.org/2026/3580",
+      "pdf": "https://eprint.iacr.org/2026/3580.pdf"
+    },
+    {
+      "id": "2026-3617",
+      "title": "Adaptively-Secure Weighted Threshold Encryption",
+      "authors": [
+        "Zachary Cheslock",
+        "Shafik Nassar",
+        "Brent Waters",
+        "David J. Wu"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "给出支持任意权重、参数大小与权重无关的自适应安全加权门限加密，无 LLM，对象是门限钱包式密钥分发。",
+      "abstract": "门限密码学是分散密码学信任的标准范式。在加权门限加密中，公钥加密方案的密钥被分给一组用户，每个用户带一个权重。之后任何人都可以用目标阈值 t 向该组加密。总权重至少为 t 的法定人数能解密，总权重小于 t 的用户集合则应计算隐藏明文。我们关注非交互解密（用户只用自己的密钥解密密文，产生解密提示）且密文简洁（与用户数无关）的方案。构造加权门限加密很难。所有现有的简洁密文、非交互解密构造至少有两个缺点之一：（1）方案参数（公钥、用户密钥或解密提示）随权重幅度增长，因而只适用于多项式大小权重；（2）只满足静态安全，要求对手事先声明被腐蚀用户集合。门限加密的自然安全概念是自适应安全，对手可以自适应选择腐蚀哪些用户。即便使用见证加密或不可区分混淆这类重工具，也还没有能支持任意权重（即安全参数 λ 比特权重）的自适应安全加权门限加密。我们给出第一个自适应安全的加权门限加密方案：支持任意权重，且所有方案参数的大小都与权重无关。构造依赖亚指数安全的见证加密，以及普通带错误学习假设的亚指数困难（亚指数模噪比）。核心技术是用可私有编程伪随机函数处理自适应腐蚀。",
+      "abstractEn": "Threshold cryptography is a standard paradigm for distributing trust in cryptography. In a weighted threshold encryption scheme, the secret key for a public-key encryption scheme is distributed across a group of users. Each user is additionally associated with a weight. Thereafter, anyone can encrypt a message to the group with a target threshold t. Any quorum of users whose total weight is at least t is able to decrypt the ciphertext, while the message should remain computationally hidden from any group of users whose weights total less than t. We are interested in schemes with non-interactive decryption (i.e., any user can decrypt a ciphertext using only their individual secret key to produce a decryption hint) and where the ciphertexts are succinct (i.e., independent of the number of users). Constructing weighted threshold encryption is a challenging problem. All existing constructions with succinct ciphertexts and non-interactive decryption suffer from at least one of two drawbacks: (1) the scheme parameters (e.g., the public key, the user secret keys, or the decryption hints) grow with the magnitude of the weights, so the schemes are limited to polynomial-size weights; or (2) the schemes only satisfy static security, which requires the adversary to declare the set of corrupted users ahead of time. The natural notion of security for threshold encryption is adaptive security, where the adversary can adaptively choose which users to corrupt. Even using heavy tools like witness encryption or indistinguishability obfuscation, we do not have adaptively-secure weighted threshold encryption schemes that can support arbitrary weights (i.e., λ-bit weights where λ is a security parameter). We give the first adaptively-secure weighted threshold encryption scheme that supports arbitrary weights and where all scheme parameters have size that is independent of the weights. Our construction relies on sub-exponentially secure witness encryption together with sub-exponential hardness of the plain learning with errors assumption (with a sub-exponential modulus-to-noise ratio). At the heart of our construction is a new technique of using privately-programmable pseudorandom functions to handle adaptive corruptions.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "门限加密",
+        "自适应安全",
+        "密钥分发",
+        "见证加密"
+      ],
+      "url": "https://eprint.iacr.org/2026/3617",
+      "pdf": "https://eprint.iacr.org/2026/3617.pdf"
+    },
+    {
+      "id": "2026-3589",
+      "title": "Iris: Asymmetric Two-Party ML-DSA Protocol",
+      "authors": [
+        "Li Yao",
+        "Zhenkai Hu",
+        "Haofei Wang",
+        "Kang Yang",
+        "Yu Yu"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "构造客户端资源受限的双方恶意安全 ML-DSA 门限签名协议，无 LLM，对象是后量子钱包式签名。",
+      "abstract": "基于模格的数字签名算法（ML-DSA）已由 NIST 在 FIPS 204 中标准化。门限 ML-DSA 协议让一组参与方联合签名而不泄露签名密钥。现有协议关注各方资源相近的对称多方设定。但实际应用中，门限签名常用于不对称双方设定：资源受限的客户端与强大的服务器交互。本文提出不对称设定下的双方 ML-DSA 协议 Iris，在恶意对手存在时可证明安全。Iris 分三步利用客户端–服务器资源不对称。首先用非对称超球面采样提高客户端本地拒绝接受率，代价是服务器侧接受率更低。其次用经 Merkle 树承诺的服务器侧候选池弥补这一损失，提高至少一名候选通过服务器拒绝检查的机会。最后，当多名候选通过服务器检查时，风险感知选择器按客户端的公开目标分布排序，选出估计失败风险最低的候选。这些技术把候选生成和选择推给服务器，降低通信和客户端计算，代价是服务器计算更多。我们实现了双方协议 Iris，平均生成一个有效 ML-DSA-44 签名需 12.76 KB 通信和 85.92 毫秒。相对目前最好的门限 ML-DSA 协议 Mithril（USENIX Security 2026），Iris 把生成一个有效签名的平均通信和客户端计算效率分别提高 4.34～6.30 倍和 6.02～8.31 倍。吞吐量在局域网提高 3.93～5.19 倍，广域网提高 1.46～2.67 倍。",
+      "abstractEn": "The Module-Lattice-based Digital Signature Algorithm (ML-DSA) has been standardized by NIST in the FIPS 204 standard. Threshold ML-DSA protocols allow a set of parties to jointly sign a message without revealing the information of the signing key. Existing protocols focus on the symmetric multi-party setting where each party has similar resources. However, in real-world applications, threshold signature protocols are often used in the asymmetric two-party setting, where a resource-limited client interacts with a powerful server. In this paper, we present a two-party ML-DSA protocol (called Iris) in the asymmetric setting, which is provably secure in the presence of malicious adversaries. Iris exploits the client–server resource asymmetry in three steps. First, it uses asymmetric hyperspherical sampling to increase the client's local rejection acceptance rate, at the cost of a lower server-side acceptance rate. Second, Iris compensates for this loss with a server-side candidate pool committed via a Merkle tree, increasing the chance that at least one candidate passes the server's rejection check. Finally, when multiple candidates survive in the server-side check, a risk-aware selector ranks them using the client's public target distribution and selects the candidate with the lowest estimated failure risk. Together, these techniques shift candidate generation and selection work toward the server, reducing communication and client computation at the cost of additional server computation. We implemented the two-party protocol Iris, which takes 12.76 KB of communication and 85.92 ms of runtime on average to generate a single valid ML-DSA-44 signature. Compared with the state-of-the-art threshold ML-DSA protocol Mithril (USENIX Security 2026), Iris improves the average communication and client-computation efficiencies for generating one valid signature by a factor of 4.34 ~ 6.30× and 6.02 ~ 8.31×, respectively. Furthermore, Iris improves the throughput by 3.93 ~ 5.19× over LAN and 1.46 ~ 2.67× over WAN.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "ML-DSA",
+        "门限签名",
+        "后量子",
+        "双方协议"
+      ],
+      "url": "https://eprint.iacr.org/2026/3589",
+      "pdf": "https://eprint.iacr.org/2026/3589.pdf"
+    }
+  ]
+}
