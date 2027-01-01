@@ -1,0 +1,226 @@
+{
+  "date": "2027-01-01",
+  "papers": [
+    {
+      "id": "2612.50929",
+      "title": "EviFix: Strategy-Constrained Evidence Reasoning for Automated Vulnerability Repair",
+      "authors": [
+        "Fujie Zhou",
+        "Yang Wang",
+        "Lyuye Zhang",
+        "Hui Li",
+        "Wei Wang",
+        "Haoye Tian"
+      ],
+      "year": 2026,
+      "venue": "ICSE 2027",
+      "abstractOneWord": "用策略约束的证据推理智能体做自动漏洞修复，对象是真实 C/C++ 漏洞。",
+      "abstract": "在自动漏洞修复（AVR）上，基于大模型的方法已经比较有前景，但仍有根本限制：多数方法缺少专门面向安全修复的结构化领域知识，又过度依赖事先静态抽出的上下文，难以在推理过程中主动利用仓库级信息。我们提出 EviFix，这是一套面向 AVR、受策略约束的证据推理框架，修复决策建立在锚定到源码的事实和一套整理过的策略空间上。输入只需 sanitizer 崩溃日志和有漏洞的源码。EviFix 有两个互相配合的部分：一个策略库，把领域专家知识整理成从十条安全不变量到具体修复策略的分层映射，每条策略都带可证伪的适用条件；以及一个证据探索智能体，在代码属性图上主动浏览代码库，每一步都针对确认或否定某一适用条件，收集把错误症状和结构性根因连起来的、锚定到源码的事实。智能体同时产出结构化证据包和按优先级排序的修复计划。随后独立的生成智能体把每条计划写成候选补丁，再通过编译和 PoC 复现来验证。在 Vul4C 基准的真实 C/C++ 漏洞上，EviFix 正确修复了 82.8%，比最强基线高 17.1 个百分点。在大模型训练截止日期之后披露的 30 个无污染漏洞上，它正确修复了 70.0%，与最强基线持平，但 token 开销大约只有其四分之一。这些结果说明，受策略约束的证据推理可以做成成本更低、更有针对性的修复，并且能修未见过的漏洞，而不依赖记住的补丁。",
+      "abstractEn": "In light of automated vulnerability repair (AVR), LLM-based approaches have emerged as a promising direction, yet they remain fundamentally limited: most existing approaches lack structured domain knowledge tailored to security repair, and rely heavily on statically pre-extracted context, limiting their ability to actively exploit repository-level information during reasoning. We present EviFix, a strategy-constrained evidence reasoning framework for AVR that grounds repair decisions in source-anchored facts and a curated strategy space. Taking only a sanitizer crash log and the vulnerable source code as input, EviFix centers on two interlocking components: a strategy database that encodes domain-expert knowledge as a hierarchical mapping from ten security invariants to concrete repair strategies, where each strategy carries a falsifiable applicability condition; and an evidence-exploration agent that actively navigates the codebase over Code Property Graph, with each step directed at confirming or falsifying one such condition, to collect source-anchored facts linking error symptoms to structural root causes. The agent jointly produces a structured evidence package and a set of priority-ranked repair plans. Independent generation agents then instantiate each plan into a candidate patch and validate it through compilation and PoC re-execution. Evaluated on real-world C/C++ vulnerabilities from the Vul4C benchmark, EviFix correctly repairs 82.8% of them, 17.1 percentage points above the strongest baseline. On a contamination-free set of 30 vulnerabilities disclosed after the LLM training cutoff, it correctly repairs 70.0% of them, matching the strongest baseline at about a quarter of its token cost. These results position strategy-constrained evidence reasoning as cost-efficient, targeted repair, and show that it repairs unseen vulnerabilities without relying on memorized patches.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "漏洞修复",
+        "证据推理",
+        "C/C++",
+        "智能体"
+      ],
+      "url": "https://arxiv.org/abs/2612.50929",
+      "pdf": "https://arxiv.org/pdf/2612.50929"
+    },
+    {
+      "id": "2612.49728",
+      "title": "VulnCage-Web: A Platform for Evaluating Agents on White-Box Web Vulnerability Discovery in a Realistic Setting",
+      "authors": [
+        "Haotian Luo",
+        "Linxi Jiang",
+        "Xinyou Huang",
+        "Zhijie Liu",
+        "Zhiqiang Lin"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用可自动打分的平台评测智能体白盒发现并利用 Web 漏洞的能力，对象是带已公开 CVE 的 Web 应用。",
+      "abstract": "基准会引导用于发现并利用 Web 漏洞的大模型智能体的研发。但现有基准不够贴近实际、也不够可靠，结果未必反映智能体在真实场景里发现漏洞的能力。我们提出 VulnCage-Web，这是一套评测智能体白盒发现 Web 漏洞的平台：任务来自已披露 CVE，并自动打分，因此可以用新披露的 CVE 持续刷新任务。核心是一个能可靠验证任意 CVE 利用的通用判定器，用来确认同一应用中哪些 CVE 同时存在，并如实给智能体提交打分。我们在 VulnCage-Web 的首个发布上，用 Claude Code 搭配四个前沿模型评测，即使最好的智能体也只利用了 36.2% 的 CVE。我们进一步分析失败位置，给出若干改进大模型智能体做 Web 漏洞发现的观察。",
+      "abstractEn": "Benchmarks guide the development of large language model (LLM) agents that find and exploit web vulnerabilities. However, existing benchmarks fall short of being realistic and reliable, so their results may not reflect how well agents discover vulnerabilities in practice. We present VulnCage-Web, a platform for evaluating agentic white-box web vulnerability discovery that builds realistic tasks from disclosed CVEs and scores agents on them automatically, so it can keep refreshing its tasks with newly disclosed CVEs. It centers on a general oracle that reliably verifies exploits of any CVE, which lets it confirm which CVEs coexist in an application and score agents' submissions faithfully. Evaluating Claude Code with four frontier models on the first release of VulnCage-Web, we find that even the best agent exploits only 36.2% of the CVEs. Our further analysis of where agents fail offers several insights for improving LLM agents in web vulnerability discovery.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "Web漏洞",
+        "智能体评测",
+        "CVE",
+        "白盒审计"
+      ],
+      "url": "https://arxiv.org/abs/2612.49728",
+      "pdf": "https://arxiv.org/pdf/2612.49728"
+    },
+    {
+      "id": "2612.49650",
+      "title": "Spire: Agentic Verification for Stronger Guarantees in Real-World Rust Systems",
+      "authors": [
+        "Ruize Tang",
+        "Tianyu Chen",
+        "Chris Hawblitzel",
+        "Jacob R. Lorch",
+        "Shan Lu",
+        "Pedro Henrique Penna",
+        "Jinlang Wang",
+        "Fan Yang",
+        "Xian Zhang",
+        "Lidong Zhou"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用无需中途人工监督的智能体框架做形式化验证并加强规约，对象是真实 Rust 系统。",
+      "abstract": "系统验证不仅要构造能通过验证器的证明，还要把该证明的问题定义清楚。验证器反馈大体是二元的，问题质量却是连续变化的：如果不加设计，智能体可能用弱规约、对可信计算基（TCB）的错误假设、有害的代码绕过，或局部且脆弱的证明来通过验证器，不能一通过就停。我们提出 Spire，这是一套智能体验证框架，在无需中途人工监督的情况下，同时把问题定义和证明往更强的正确性保证推进。Spire 把智能体的快速迭代，和把判断落到可机检证据上的机械检查结合起来，覆盖问题定义、缺陷修复和证明开发。我们在 Verus 上评测了九个真实 Rust 系统，其中七个此前从未写过规约或做过验证。Spire 达到较高的已验证代码覆盖、加强后的规约和更稳健的证明，并在这些系统中发现了 200 多个此前未知的缺陷，还发现了专家已验证的 Anvil 和 Verified Storage 中的规约与 TCB 问题，以及 Verus 自身的可靠性问题。",
+      "abstractEn": "System verification requires not only constructing proofs that pass the verifier, but also defining the right problem to prove. Because verifier feedback is largely binary whereas problem quality lies on a spectrum, agents cannot simply stop once the verifier passes: without careful design, they may satisfy the verifier with weak specifications, flawed assumptions about the trusted computing base (TCB), harmful code workarounds, or partial and brittle proofs. We present Spire, an agentic verification framework that iteratively drives both parts toward stronger correctness guarantees without mid-run human supervision. Spire pairs rapid agent iteration with mechanical checks that back AI judgment with machine-checkable evidence across problem definition, bug fixes, and proof development. Evaluated across nine real-world Rust systems in Verus, including seven never previously specified or verified, Spire delivers high verified-code coverage, strengthened specifications, and robust proofs, uncovering over 200 previously unknown bugs in these systems, specification and TCB flaws in expert-verified Anvil and Verified Storage, and soundness bugs in Verus itself.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "形式化验证",
+        "Rust",
+        "智能体",
+        "TCB"
+      ],
+      "url": "https://arxiv.org/abs/2612.49650",
+      "pdf": "https://arxiv.org/pdf/2612.49650"
+    },
+    {
+      "id": "2612.49781",
+      "title": "Cryptographic Engineering Last Exam (CELE): Benchmarking Cryptographic Reasoning and Agentic Execution in Foundation Models",
+      "authors": [
+        "Jiale Cui",
+        "Tianhao Liu",
+        "Yueyao Yuan",
+        "Weishuo Yuan",
+        "Weixiang Zhou",
+        "Jiaqi Tang",
+        "Yunhai Ye",
+        "Zhanbo Hua",
+        "Qi Chen",
+        "Lu Zhou",
+        "Jiafei Wu",
+        "Zhe Liu",
+        "Xiaogang Xu"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用面向实操的基准评测基础模型和智能体能否审计、加固并迁移密码实现，对象是已部署密码系统与 PQC 迁移任务。",
+      "abstract": "针对已部署密码系统的 AI 辅助威胁，再加上量子攻击的前景，让后量子密码（PQC）迁移更紧迫。除了密码专家，AI 智能体也可能帮忙，但其实际工程能力需要被衡量。我们提出 Cryptographic Engineering Last Exam（CELE），这是一套面向实操的综合基准，主要分三类任务：系统级弱点审计与加固、安全系统集成与生命周期运维、以及 PQC 迁移。这三类覆盖当前密码工程最需要的能力。CELE 在贴近真实的系统级任务上评测推理和智能体执行，并对最终结果和中间证据做核验。我们评测了多数可公开访问的前沿基础模型，发现没有一个能在没有人工运维协助的情况下稳定完成这些任务。结果说明，密码数学上的进展，和模型真正实现安全改动的能力之间仍有差距，需要发展能协助专家审计、加固并迁移密码系统的智能体。",
+      "abstractEn": "AI-assisted threats to deployed cryptography are adding urgency to post-quantum cryptography (PQC) migration, already required by the prospect of quantum attacks. Alongside cryptographic experts, AI agents could help meet this demand, while their practical engineering capability must be measured. We introduce Cryptographic Engineering Last Exam (CELE), a comprehensive, practice-oriented benchmark organized mainly around three task families: System-Level Weakness Auditing & Hardening; Secure System Integration & Lifecycle Operations; and PQC Migration. Together, these families span the principal capabilities currently needed in cryptographic engineering. CELE evaluates reasoning and agentic execution on realistic system-level tasks, with verifiers for final outcomes and intermediate evidence. We evaluate most of the leading publicly accessible foundation models and find that none reliably completes these tasks without human operational assistance. The results expose a gap between progress in cryptographic mathematics and models' ability to implement secure changes, underscoring the need to develop agents that can help experts audit, harden, and migrate cryptographic systems.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "密码工程",
+        "智能体评测",
+        "PQC",
+        "安全审计"
+      ],
+      "url": "https://arxiv.org/abs/2612.49781",
+      "pdf": "https://arxiv.org/pdf/2612.49781"
+    },
+    {
+      "id": "2612.45145",
+      "title": "Bitcoin MEV at the Weakest Link: Measuring and Demonstrating Taproot Script-Path Reuse on Mainnet",
+      "authors": [
+        "Aaron Zhang",
+        "Baixing Liu",
+        "Ramble Lan"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "测量并在主网演示 Bitcoin Taproot 脚本路径复用带来的 MEV，对象是 Bitcoin Taproot 地址。",
+      "abstract": "人们普遍认为 Bitcoin 几乎没有可抽取最大价值（MEV）。本文指出，Taproot 给 Bitcoin 带来了一个真实但被忽视的 MEV 面。Taproot 地址隐藏多条花费规则，首次花费时只揭示实际用到的那一条。如果这条规则不需要签名，任何人都可以拿走该地址上现在和以后的全部币。因此地址的安全性取决于最弱的那条规则，此前还没有工作测量过这一风险。我们做了端到端研究。经节点核验的普查显示，在揭示了无签名规则的地址里，“任何人可花费”是常态（99.99%），但这些地址上的余额接近零。这并不是安全，而是幸存者偏差：超过很小经济阈值的资金一出现就会被扫走。主网实验证实了这一点：一个自主机器人在几分钟内扫走了我们故意暴露的资金，而同一套代码在 signet 测试网上无人理会。我们还做了一个只靠公开数据标记风险地址的审计器。因此 Bitcoin 并非没有 MEV，后续 covenant 设计应考虑这种因揭示而产生的复用面。",
+      "abstractEn": "Bitcoin is widely believed to have almost no maximal extractable value (MEV). In this work, we show that Taproot has introduced a real, yet overlooked, MEV surface on Bitcoin. A Taproot address hides several spending rules and reveals only the one it uses on its first spend. If that rule needs no signature, anyone can take every coin at the address, now and in the future. The address is therefore only as safe as its weakest rule, yet no prior work has measured this risk. We study the problem end to end. A node-verified census shows that \"anyone-can-spend\" is the norm (99.99% of addresses with a signature-free reveal), yet balances at these addresses are near zero. This is not safety but survivorship bias, because any value above a small economic threshold is swept as soon as it appears. A live mainnet experiment confirms this. An autonomous bot swept our exposed funds within minutes, while identical code on the signet test network stayed untouched. We also build an auditor that flags at-risk addresses from public data alone. Bitcoin is therefore not MEV-free, and future Bitcoin covenant designs should account for this reveal-driven reuse surface.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "MEV",
+        "Bitcoin",
+        "Taproot",
+        "脚本路径"
+      ],
+      "url": "https://arxiv.org/abs/2612.45145",
+      "pdf": "https://arxiv.org/pdf/2612.45145"
+    },
+    {
+      "id": "2026-3707",
+      "title": "Fast Proofs for General Boolean Circuits",
+      "authors": [
+        "Jonathan Bootle",
+        "Benedikt Bünz",
+        "Jessica Chen",
+        "Ron D. Rothblum"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "为一般布尔电路构造接近线性证明者、亚线性验证者的公开硬币论证，对象是电路可满足性证明系统。",
+      "abstract": "我们为一般布尔电路的可满足性构造了两种新的公开硬币论证，都建立在新的排列检查上。在存在可用线性规模布尔电路计算的抗碰撞哈希函数的前提下，我们得到：（1）对规模满足 λ^{5/2} ≤ n ≤ poly(λ) 的布尔电路，一种常数可靠性误差的交互论证：验证者规模为 λ·polylog(n)，证明者规模为 O(n)。协议需要规模 O(n^{1+γ}) 的公开、可复用预处理（γ>0 可任取）。这改进了 Ron-Zewi 和 Rothblum（JACM'25）需要线性验证的结果。（2）对规模满足 ℓ^3 ≤ n ≤ poly(λ) 的布尔电路（ℓ=Θ(λ) 为域扩张次数），一种可忽略可靠性误差的交互论证：证明者规模为 n log(n)·polylog(λ)，验证者规模为 poly(λ, log n)。此前最好结果来自 Holmgren 和 Rothblum（CRYPTO'22），证明者规模为 n·polylog(λ)，但只适用于结构化计算；对一般电路，已知最好证明者规模是 O(nλ)，在 λ 足够大时更差。第一种协议用了处理大而稀疏消息承诺的新技术。第二种协议用了在扩张域点上计算基域多项式的新技术。",
+      "abstractEn": "We construct two new public-coin arguments for the satisfiability of general Boolean circuits, both based on new permutation checks. Assuming the existence of collision-resistant hash functions computable by linear-size Boolean circuits, we obtain: 1. An interactive argument with constant soundness error for Boolean circuits of size λ^{5/2}≤n≤poly(λ), with a verifier of size λ·polylog(n) and a prover of size O(n). The protocol requires a public, reusable preprocessing phase of size O(n^{1+γ}), for any desired constant γ>0. This improves over the prior work of Ron-Zewi and Rothblum (JACM'25), which requires linear verification. 2. An interactive argument with negligible soundness error for Boolean circuits of size ℓ^3≤n≤poly(λ) (where ℓ=Θ(λ) is the field extension degree), with a prover of size n log(n)·polylog(λ) and a verifier of size poly(λ,log n). The prior state of the art, due to Holmgren and Rothblum (CRYPTO'22), achieves an n·polylog(λ)-size prover, but only for structured computations; for general circuits, the best known prover has size O(n λ), which is worse for sufficiently large λ. The first protocol relies on new techniques for handling commitments to large but sparse messages. The second protocol uses new techniques for evaluating base-field polynomials at an extension-field point.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "零知识证明",
+        "布尔电路",
+        "证明系统",
+        "排列检查"
+      ],
+      "url": "https://eprint.iacr.org/2026/3707",
+      "pdf": "https://eprint.iacr.org/2026/3707.pdf"
+    },
+    {
+      "id": "2026-3671",
+      "title": "Finite-Size Powers Batching for Reed–Solomon Codes and Adaptive Soundness in WHIR",
+      "authors": [
+        "Qian Peng",
+        "Peiwei Wu"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "给出 Reed–Solomon 批量混合的互相关一致性计数界，并据此收紧 WHIR 的自适应可靠性，对象是哈希型证明系统。",
+      "abstract": "考虑用系数 1, z, …, z^r（z 为均匀随机域元素）把 r+1 个固定字批量混合。我们统计这样的种子：混合结果在至少 A 个位置上与某个 Reed–Solomon 码字一致，但某个输入在同一位置集合上没有拟合。对维数 k 和 N 个不同求值点，互相关一致性的例外个数有显式整数检验：当 2A≤N+k 时上界为 2r(N−A+1)，当 2A>N+k 时上界为 r(N−A+1)。对长度 65,536、维数 2048 的四个字，把 A 从 33,792 提到 33,793，上界从 190,470 降到 95,232。这两个计数在 BabyBear 五次扩张上的求值子群是紧的。若光滑域上四个输入在 33,792 个位置上没有公共拟合，则在我们带两批各 200 次询问的六轮公开硬币 WHIR 博弈中，任意自适应证明者成功概率至多为 2(33/64)^{200}+238293/q（q 为域大小）。在六个指定域上这不超过 2^{−128}。Lean 4 验证了计数界、同集合等价、博弈上界，以及 36 个子群例子中 34 个的可达性。另外两个例子用分裂三次式解析证明。",
+      "abstractEn": "Consider r+1 fixed words batched with coefficients 1,z,…,z^r for a uniform field element z. We count the seeds for which the mixture agrees with a Reed–Solomon codeword on a set of at least A positions, yet some input has no fit on that same set. For dimension k and N distinct evaluation points, explicit integer tests bound the number of these exceptions to mutual correlated agreement by 2r(N-A+1) when 2A≤N+k and by r(N-A+1) when 2A>N+k. For four words of length 65,536 at dimension 2048, raising A from 33,792 to 33,793 cuts the bound from 190,470 to 95,232. Both counts are sharp on the evaluation subgroup over the degree-five extension of BabyBear. Suppose the four inputs on a smooth domain have no common fit on 33,792 positions. In our six-round public-coin WHIR game with two batches of 200 queries, every adaptive prover succeeds with probability at most 2(33/64)^{200}+238293/q, where q is the field size. This is at most 2^{-128} in six specified fields. Lean 4 verifies the counting bounds, the same-set equivalence, the game bound and attainment in 34 of 36 subgroup examples. A split cubic proves the other two cases analytically.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "WHIR",
+        "可靠性",
+        "Reed-Solomon",
+        "多项式承诺"
+      ],
+      "url": "https://eprint.iacr.org/2026/3671",
+      "pdf": "https://eprint.iacr.org/2026/3671.pdf"
+    },
+    {
+      "id": "2026-3654",
+      "title": "Near-Capacity List-Decoding and Polynomial Commitment Schemes via Augmented and Projected Reed-Solomon Codes",
+      "authors": [
+        "Venkatesan Guruswami",
+        "Kai Zhe Zheng"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "用增强和投影 Reed–Solomon 码做接近容量的列表译码，并改进哈希型 SNARK 的多项式承诺，对象是证明系统编码。",
+      "abstract": "我们构造了两类可高效编码、接近容量可列表译码的码：增强 Reed–Solomon 码和投影 Reed–Solomon 码。两者都通过对 Reed–Solomon 码做随机修改得到，分析建立在 Guruswami–Kopparty 以及 Guruswami、Xing、Yuan 的子空间设计上。对任意固定的与容量的间隙 ε>0，两种构造都以高概率给出码率 R、可列表译码到半径 1−R−ε、编码复杂度为 O(n log n) 次域运算的码。我们分别在素域和二元域上给出构造，求值点分别取自乘法子群和椭圆曲线群。此外，对任意固定窗口宽度 w，投影 Reed–Solomon 码以高概率可列表译码到半径 w/(w+1)(1−R)−ε，列表大小为 w，逼近广义 Singleton 界。为此我们研究了普通子空间设计的加强形式，用来约束随机子空间总秩损失的指数矩。我们给出哈希型 SNARK 关心参数下的具体列表译码保证。例如在码率 1/4、码长 2^{16}、域 F_{2^{128}} 上，椭圆曲线增强 Reed–Solomon 码译码半径 73.7%、列表大小至多 2^{521}；投影 Reed–Solomon 码译码半径 70.8%、列表大小至多 24。我们用这些码和域外采样，对基于 Ligerito 的多项式承诺方案做基准，目标是 100 比特逐轮可靠性。对 2^{24} 个域元素的消息，把初始码率 1/4 的我们的码，和初始码率 1/16 的标准 Reed–Solomon 码比较。椭圆曲线增强 Reed–Solomon 码（ARS）把证明大小降低 6%、证明者时间降低 61%。投影 Reed–Solomon 码配合优化的码率与窗口调度（PRS*）把证明大小降低 15%、证明者时间降低 46%。PRS* 验证者是多项式对数时间，对该消息长度耗时 1.22 ms。",
+      "abstractEn": "We construct two new classes of efficiently encodable codes that are list-decodable near capacity, called augmented Reed–Solomon codes and projected Reed–Solomon codes. Both codes are obtained through random modifications of Reed–Solomon codes, and their analyses build on the subspace designs of Guruswami and Kopparty and Guruswami, Xing, and Yuan. For any fixed gap ε>0 to capacity, both constructions yield rate-R codes that are, with high probability, list-decodable up to radius 1-R-ε and encodable in O(n log n) field operations. We give constructions over both prime and binary fields, using multiplicative subgroups and elliptic-curve groups, respectively, to choose the evaluation points. Moreover, for any fixed window width w, our projected Reed–Solomon codes are, with high probability, list-decodable with list size w up to radius w/(w+1)(1-R)-ε, approaching the generalized Singleton bound. To obtain this result, we study a strengthening of the usual subspace design property that bounds the exponential moment of the total rank loss of a random subspace. We obtain concrete list-decoding guarantees at parameters of interest for hash-based SNARKs. For example, at rate 1/4 and blocklength 2^{16} over F_{2^{128}}, our elliptic-curve augmented Reed–Solomon codes achieve a decoding radius of 73.7% with list size at most 2^{521}, while our projected Reed–Solomon codes achieve a decoding radius of 70.8% with list size at most 24. We benchmark a Ligerito-based polynomial commitment scheme using our codes and out-of-domain sampling, targeting 100 bits of round-by-round soundness. For messages of 2^{24} field elements, we compare our codes at initial rate 1/4 with standard Reed–Solomon codes at initial rate 1/16. With elliptic-curve augmented Reed–Solomon codes (ARS), we reduce proof size by 6% and prover time by 61%. With projected Reed–Solomon codes and an optimized schedule of rates and window widths (PRS*), we reduce proof size by 15% and prover time by 46%. The PRS* verifier runs in polylogarithmic time and takes 1.22 ms for this message length.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "多项式承诺",
+        "SNARK",
+        "列表译码",
+        "Reed-Solomon"
+      ],
+      "url": "https://eprint.iacr.org/2026/3654",
+      "pdf": "https://eprint.iacr.org/2026/3654.pdf"
+    }
+  ]
+}
