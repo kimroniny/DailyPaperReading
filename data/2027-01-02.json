@@ -1,0 +1,131 @@
+{
+  "date": "2027-01-02",
+  "papers": [
+    {
+      "id": "10.1109-tse.2026.3769859",
+      "title": "Confidence Trap: Calibrating Overconfident LLMs via Identity Preference Optimization in Vulnerability Detection",
+      "authors": [
+        "Yuke Wang",
+        "Xiaohui Li",
+        "Ninghao Liu",
+        "Junpeng Yao"
+      ],
+      "year": 2027,
+      "venue": "TSE",
+      "abstractOneWord": "用身份偏好优化校准过自信的大模型，对象是软件漏洞检测。",
+      "abstract": "大语言模型越来越多地用于自动软件漏洞检测，但部署时的可靠性会受过自信错误的限制。在高度不平衡的漏洞数据集上用标准交叉熵损失微调时，这类检测器不仅会对正确预测给出接近饱和的置信度，也会对关键的错误预测给出同样高的置信度。在实际安全研判里，这类过自信错误特别危险：把有漏洞的代码自信地判成安全，后续审查就可能降优先级或直接跳过。我们把这一现象称为置信度陷阱。本文分析了造成该陷阱的因素，并指出当前把漏洞检测做成逐点二分类的做法是重要原因。在类别严重不平衡时，交叉熵优化会把预测概率推向极端，从而在错误预测上给出过高置信度。为此我们提出 IPOVD，这是一套基于身份偏好优化的漏洞检测框架。它不再拟合孤立的二分类标签，而是从有漏洞与安全候选中自动构造偏好对，并把相对偏好间隔约束到正确预测与错误预测之间的有限目标上。通过学习相对偏好而不是无约束的逐点预测，IPOVD 能减轻模型给出过自信错误的倾向，同时保持、在多数情况下还能提高检测性能。实验显示，相对所评基线，IPOVD 的 F1 提升在 1.13% 到 235.31% 之间，并明显减少高置信错误。",
+      "abstractEn": "Large Language Models (LLMs) are increasingly adopted for automated software vulnerability detection, yet their reliability in deployment is constrained by overconfident errors. When fine-tuned with standard cross-entropy loss on highly imbalanced vulnerability datasets, such detectors can assign near-saturated confidence not only to correct predictions, but also to security-critical erroneous predictions. In practical security triage, these overconfident errors are especially dangerous: vulnerable code confidently predicted as safe is likely to be deprioritized or bypassed by further scrutiny. We term this phenomenon the confidence trap. This work investigates the factors contributing to the confidence trap and identifies the prevailing pointwise binary classification formulation of vulnerability detection as an important factor. Under severe class imbalance, cross-entropy optimization can encourage overly extreme prediction probabilities, which may result in excessive confidence in erroneous predictions. To fill this gap, we introduce IPOVD, a vulnerability detection framework based on Identity Preference Optimization. Rather than fitting isolated binary labels, IPOVD automatically constructs preference pairs from vulnerable and safe candidates and regularizes the relative preference margin toward a finite target between correct and incorrect predictions. By learning relative preferences instead of unconstrained pointwise predictions, IPOVD mitigates the tendency of models to produce overconfident errors while preserving, and in many cases improving, detection performance. Experimental results demonstrate that IPOVD achieves F1-score improvements ranging from 1.13% to 235.31% over the evaluated baselines, while substantially reducing the incidence of high-confidence errors.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "漏洞检测",
+        "置信度校准",
+        "偏好优化",
+        "LLM"
+      ],
+      "url": "https://doi.org/10.1109/tse.2026.3769859",
+      "pdf": "https://doi.org/10.1109/tse.2026.3769859"
+    },
+    {
+      "id": "2612.44823",
+      "title": "TinyCAN-LLM: A Lightweight Language Model Framework for CAN Bus Intrusion Detection in Internet of Vehicles",
+      "authors": [
+        "Abdelaziz Amara Korba",
+        "Raja Wasseem Anwar"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用轻量语言模型对连续 CAN 报文做入侵检测，对象是车联网 CAN 总线。",
+      "abstract": "车联网依赖安全的车内通信和车与基础设施通信来支撑联网服务。但控制器局域网（CAN）总线仍容易受到网络攻击，进而影响车辆运行的可靠性。传统机器学习已广泛用于 CAN 总线入侵检测，多数方法把每条 CAN 记录当成独立数值样本，难以显式建模连续报文之间的上下文依赖，也难以给出可解释的安全告警。为此我们提出 TinyCAN-LLM，这是一套面向车联网 CAN 总线安全的轻量语言模型辅助入侵检测框架。核心做法是把 CAN 标识符和数据字节表示成紧凑的结构化 token 序列，让小型语言模型在连续报文的滑动窗口上学习字节级和报文级的上下文模式。框架在 Qwen2.5-0.5B 上用 4-bit 量化和 LoRA 做微调，可训练参数只占总参数的 0.173%。实验在 CICIoV2024 上进行，覆盖一个良性类别和五个攻击类别。TinyCAN-LLM 的准确率和宏平均 F1 均为 99.80%，宏平均误报率为 0.04%。结果表明，CAN 流量可以有效建模成结构化 token 序列，为车联网入侵检测提供轻量、带上下文的基础。",
+      "abstractEn": "The Internet of Vehicles (IoV) relies on secure invehicle and vehicle-to-infrastructure communication to support connected vehicular services. However, the Controller Area Network (CAN) bus remains vulnerable to cyberattacks that can compromise the reliability of vehicular operations. Although conventional machine learning models have been widely used for CAN bus intrusion detection, most existing approaches process CAN records as independent numerical samples, limiting their ability to explicitly model contextual dependencies among consecutive messages and to support interpretable security alerts. To address this gap, this paper proposes TinyCAN-LLM, a lightweight language-model-assisted intrusion detection framework for CAN bus security in IoV-enabled vehicular environments. The key idea is to represent CAN identifiers and data bytes as compact structured token sequences, allowing a tiny language model to learn contextual byte-level and message-level patterns through sliding windows of consecutive CAN messages. The proposed framework fine-tunes a Qwen2.5-0.5B-based tiny language model using 4-bit quantization and LoRA adaptation, with only 0.173% of the parameters being trainable. Experiments are conducted on the CICIoV2024 dataset, covering one benign class and five attack-specific classes. The results show that TinyCAN-LLM achieves 99.80% accuracy, 99.80% macro F1-score, and a macro false positive rate of 0.04%. These findings demonstrate that CAN traffic can be effectively modeled as structured token sequences, providing a lightweight and context-aware foundation for intrusion detection in IoV environments.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "入侵检测",
+        "CAN 总线",
+        "车联网",
+        "轻量语言模型"
+      ],
+      "url": "https://arxiv.org/abs/2612.44823",
+      "pdf": "https://arxiv.org/pdf/2612.44823"
+    },
+    {
+      "id": "2612.42759",
+      "title": "Towards Cutting Down on False Negatives with Agentic Threat Modeling",
+      "authors": [
+        "Gloria Isedu",
+        "Alexander Serebrenik",
+        "Katja Tuma"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "abstractOneWord": "用大模型和 LLM-as-a-judge 做软件威胁建模，用来减少漏报。",
+      "abstract": "背景与动机：安全专家用威胁建模手工识别软件安全威胁，并规划对应防护。问题：这个过程费力，而且难以确定有没有漏掉的威胁（假阴性）。大语言模型有望扩大威胁生成的规模，但现有工作还没有考察 LLM-as-a-judge 能在多大程度上帮人找出漏报。想法与结果：我们的目标是设计一套经验评测，比较大模型辅助威胁建模产出的独特威胁。我们发现大模型能生成独特且有效的威胁，但约三分之一偏泛。与只提示单个大模型相比，LLM-as-a-judge 生成的威胁更少，描述更长。最后，相对人工判定，BERT、AttackBERT、CySecBERT、SecureBERT 这类保持语义的距离模型都无法用来识别等价威胁和独特威胁。贡献：我们给出了评估威胁的定性指南、对语义距离模型的评测，以及零样本大模型与零样本 LLM-as-a-judge 的对比。结果仍是初步的，但说明对研究大模型做安全威胁分析可靠性的经验工作是有用的。",
+      "abstractEn": "Context and motivation: Security experts use threat modeling to manually identify software security threats and plan for appropriate countermeasures. Problem: This is an effort-intensive process and leaves room for uncertainty about potential false negatives (threats that have gone unnoticed). Large language models (LLMs) promise to help scale threat generation, but no existing work investigates to what extent LLM-as-a judge help unearthing false negatives. Ideas/Results: Our goal is to design an empirical evaluation for comparing unique threats generated by LLM-assisted threat modeling. We found that LLMs can generate unique and valid threats, albeit one third were generic. Compared to prompting one LLM, LLM-as-a-judge solution generated less threats with more verbose threat descriptions. Finally, compared to manual assessment, none of the semantic-preserving distance models (BERT, AttackBERT, CySecBERT, SecureBERT) could be used to detect equivalent and unique threats. Contribution: We developed a qualitative guide for assessing threats, an evaluation of semantic distance models, and conducted a comparative evaluation of zero-shot LLM against zero-shot LLM-as-a-judge. Our results are preliminary, but this work demonstrates added value for empirical researchers investigating reliability of using LLMs for security threat analysis.",
+      "topics": [
+        "C"
+      ],
+      "aliases": [
+        "威胁建模",
+        "漏报",
+        "LLM-as-a-judge",
+        "软件安全"
+      ],
+      "url": "https://arxiv.org/abs/2612.42759",
+      "pdf": "https://arxiv.org/pdf/2612.42759"
+    },
+    {
+      "id": "10.1109-tdsc.2026.3769381",
+      "title": "A Publicly Verifiable EVM-Based Smart Contract Cross-Language Implementation Scheme for Polynomial Calculation",
+      "authors": [
+        "Yunhua He",
+        "Yuhang Cheng",
+        "Bin Wu",
+        "Ke Xiao",
+        "Chao Wang",
+        "Xiuzhen Cheng"
+      ],
+      "year": 2027,
+      "venue": "TDSC",
+      "abstractOneWord": "在 EVM 智能合约上做可公开验证的多项式外包计算，保证链下结果正确且不泄露数据。",
+      "abstract": "智能合约已广泛用于保险、预测市场和密码学等领域，需要处理包含多项式运算的复杂业务。但在基于 EVM 的智能合约平台上做复杂多项式计算仍然困难，原因是分布式安全环境带来的限制。把复杂计算放到链下可以提高效率，但结果的正确性和安全性不容易保证。本文提出一套基于 EVM 智能合约的跨语言实现模型：把复杂计算外包给跨语言程序，由智能合约以较低 Gas 开销完成验证。我们还设计了跨语言交互流程，保证用户的敏感计算数据不会泄露。我们给出可公开验证的计算算法，支持用智能合约公开核验多项式计算结果的正确性。理论证明说明了方案的正确性与安全性。实验显示，该方案可以在 22 毫秒内验证平均函数的计算结果，并明显降低智能合约的 Gas 开销。",
+      "abstractEn": "With the widespread applications of smart contracts in areas such as insurance, prediction market, and cryptography, smart contract needs to handle complex business scenarios, which involve polynomial computation operations. However, performing complex polynomial computation tasks on EVM-based smart contract platforms remains a challenge due to the limitations of a distributed security environment. When complex computational tasks are executed off-chain, although the computational efficiency is improved, the correctness and security of the computation are difficult to be guaranteed. Therefore, in this paper, we propose an EVM-based smart contract cross-language implementation model, which enables outsourcing of complex computational tasks to cross-language programs, and the smart contract performs the verification work with low Gas overhead. Moreover, we develop a cross-language interaction process, which ensures that the user's sensitive computed data is not leaked. We design a publicly verifiable computation algorithm, which supports public verification of the correctness of polynomial computation with smart contract. Theoretical proof formally shows the correctness and security of our proposed scheme. Experimental results show that our scheme can verify the computation results of the average function within 22 ms, and can significantly reduce the gas overhead of smart contract.",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "智能合约",
+        "可验证计算",
+        "EVM",
+        "多项式"
+      ],
+      "url": "https://doi.org/10.1109/tdsc.2026.3769381",
+      "pdf": "https://doi.org/10.1109/tdsc.2026.3769381"
+    },
+    {
+      "id": "2026-3730",
+      "title": "Three-Partial-Round Degree Annihilation on Reduced-Round Poseidon: Decoupled Constant Annihilation and Cube-Root Collapse",
+      "authors": [
+        "Chucheng Xiang"
+      ],
+      "year": 2026,
+      "venue": "ePrint",
+      "abstractOneWord": "对缩轮 Poseidon 哈希做三部分轮次数消元攻击，对象是 zk 友好置换。",
+      "abstract": "Sanso 与 Vitto（IACR ePrint 2026/1254）为缩轮三次 Poseidon（t=16, α=3, R_F=6）引入了一元次数消元，在 KoalaBear 等素域上解决了两轮部分轮配置 ((3,2),[3])，消元式次数为 117，输出次数 δ=3^{R_P+2}，但把三轮部分轮配置 ((3,3),[3]) 留作公开问题：这是 10 个变量上 10 个三次方程的耦合系统，Bézout 界为 3^{10}=59049。我们在任意固定 MDS 矩阵上完整解决 ((3,3),[3])，不依赖定制或轮常数相关的矩阵：强制第一个活跃部分轮输入 a_0(X) 为常数（deg_X(a_0)≤0），即可打断此前阻碍消元的嵌套三次耦合。由此得到两种代数构造。第一种是纯常数消元，把问题拆成与轮常数无关的三个斜率三次式、三个偏移的线性消元，以及次数不超过 6 的二元系统，为 t=16 的 CICO-1 提供 p^5 条曲线族，为 t=24 的 CICO-2 提供 p^8 条曲线族。第二种是带一维参数 T 的立方根塌缩，在非退化轨迹上得到次数不超过 648 的一元结式，输出次数精确为 δ=3^{R_P+1}：相对 ((3,2),[3]) 次数降为三分之一（多一轮部分轮），相对一元 ((3,1),[3]) 降为九分之一。我们还给出每次试验控制结式的算术复杂度分析，并划定线性前缀置换、R_F=8 以及 k=4 输入约束下的适用边界。全部定理与次数界都在标准 Cauchy 和循环 MDS 实例上、在 R_P∈{3,4,5,6,7,8,10,12,13} 做了实验核验。",
+      "abstractEn": "Sanso and Vitto (IACR ePrint 2026/1254) introduced univariate degree annihilation for reduced-round cubic Poseidon (t = 16, α = 3, R_F = 6) over prime fields such as the 31-bit KoalaBear field (p = 2^{31} - 2^{24} + 1), resolving the two-partial-round configuration ((3, 2), [3]) via a degree-117 eliminant to obtain output degree δ = 3^{R_P + 2}, while explicitly leaving the three-partial-round configuration ((3, 3), [3]) (a coupled system of 10 cubics in 10 variables with Bézout bound 3^{10} = 59,049, expanded from 6 equations of Bézout bound 3^{12} = 531,441) as an open problem (Sections 3.3 and 5). We resolve the ((3, 3), [3]) configuration in full generality for any fixed MDS matrix, requiring no custom or round-constant-dependent matrix, by showing that forcing the first active partial-round input a_0(X) to be constant (deg_X(a_0) ≤ 0) breaks the nested cubic coupling that obstructed prior elimination. This yields two algebraic constructions. First, pure constant annihilation (deg_X(a_0, a_1) ≤ (0, 0), deg_X(a_2) ≤ 1) decouples into a round-constant-independent system of three cubics in the slope parameters (univariate resultant degree ≤ 81) followed by linear elimination of the three offset parameters and a bivariate system of degree ≤ 6 (resultant degree ≤ 36), supplying p^5 curve families for t = 16 CICO-1 and p^8 families for t = 24 CICO-2, and approximately 1 curve per disjoint (3,3,3,3,4) partition on t = 16 CICO-2 (empirically 1.200 across 60 partitions). Second, a 1-parameter T-indexed cube-root collapse (deg_X(a_0) ≤ 0, deg_X(a_1, a_2) ≤ (1, 1)) frees an external slope T = L_1 ∈ F_p on a single support partition, solves two round-constant-independent slope cubics (resultant degree ≤ 9), eliminates two offsets linearly, and collapses [X^3]a_2 = 0 from degree 9 to degree 2 via a unique cube root over F_p (gcd(3, p-1) = 1). On the non-degenerate locus (det J ≠ 0, α_0 ≠ 0, D ≠ 0), rational elimination of the remaining offset produces an inversion-free bivariate system (G_5, G_7) of degrees (12, 54) whose univariate resultant Res_{S_2}(G_5, G_7) has degree ≤ 648 (generically 648, dropping to 360 on the special branch p_1^* = 0). Distinct choices of T yield provably non-reparameterizable 1D curves (heuristically ≈ p per partition) of exact output degree δ = 3^{R_P + 1}: a 3× degree reduction (+1 partial round) over ((3, 2), [3]) and 9× (+2 partial rounds) over univariate ((3, 1), [3]), matching the R_P = 12 degree 3^{14} = 4,782,969 of ePrint 2026/1254 at R_P = 13. We also provide an explicit arithmetic complexity analysis of the per-trial control resultant (2.37 × 10^7 field multiplications on a 1024 × 64 NTT grid), establishing that this overhead dominates at small R_P ≤ 7 (54.2% to 91.3%) but becomes negligible in the frontier regime (3.34% at R_P = 10, 0.39% at R_P = 12, and 0.10% at R_P = 13), and we delineate the exact applicability boundaries with respect to linear-prefixed permutations, R_F = 8, and k = 4 input constraints. All theorems and degree bounds are verified experimentally on both standard Cauchy and circulant MDS instantiations across R_P ∈ {3, 4, 5, 6, 7, 8, 10, 12, 13}, including concrete y_0 = 0 roots over KoalaBear at R_P ∈ {3, 5} and a complete two-coordinate feed-forward root witness over F_{101} (R_F = 6, R_P = 3).",
+      "topics": [
+        "A"
+      ],
+      "aliases": [
+        "Poseidon",
+        "代数攻击",
+        "zk 哈希",
+        "次数消元"
+      ],
+      "url": "https://eprint.iacr.org/2026/3730",
+      "pdf": "https://eprint.iacr.org/2026/3730.pdf"
+    }
+  ]
+}
